@@ -6,7 +6,8 @@ const startServer = async (): Promise<void> => {
   try {
     await connectDB(env.MONGO_URI);
   } catch (error) {
-    console.error('Failed to connect to MongoDB. Continuing to start server...', error);
+    console.error('Failed to connect to MongoDB:', error);
+    process.exit(1);
   }
 
   const PORT = Number(env.PORT) || 5000;
@@ -16,4 +17,3 @@ const startServer = async (): Promise<void> => {
 };
 
 startServer();
-
