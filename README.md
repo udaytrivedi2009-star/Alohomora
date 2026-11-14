@@ -1,0 +1,2 @@
+# Project1_intership
+This project is a multi-vendor e-commerce marketplace where several sellers list and manage their products in one shared storefront. Customers can browse, filter, add items to a cart and check out, and orders are split by vendor so each seller handles only their own items. It is built with React, TypeScript, Node.js, Express and MongoDB. The backend follows Clean Architecture, with JWT authentication and role-based access for Admin, Vendor and Customer.
