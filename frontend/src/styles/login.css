@@ -1,0 +1,400 @@
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+  background: #F5F5F5;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 1050px;
+  min-height: 620px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  background: #FFFFFF;
+  border: 1.5px solid #292D73;
+  border-radius: 24px;
+}
+
+/* LEFT PANEL */
+
+.auth-welcome {
+  min-height: 585px;
+  padding: 38px 30px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+  background: #FFC928;
+  border-radius: 17px;
+}
+
+.welcome-tag {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: #705300;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.welcome-content h1 {
+  font-size: 39px;
+  line-height: 1.12;
+  color: #222222;
+}
+
+.welcome-content h3 {
+  margin-top: 12px;
+  font-size: 22px;
+  color: #222222;
+}
+
+.welcome-line {
+  width: 100%;
+  height: 1px;
+  margin: 19px 0;
+  background: rgba(34, 34, 34, 0.3);
+}
+
+.welcome-content p {
+  max-width: 340px;
+  color: #3D351E;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* SHOPPING ILLUSTRATION */
+
+.shopping-illustration {
+  min-height: 230px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shopping-cart-art {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 205px;
+  height: 180px;
+  color: #292D73;
+  transform: rotate(-5deg);
+}
+
+.illustration-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.circle-one {
+  width: 190px;
+  height: 190px;
+}
+
+.circle-two {
+  width: 135px;
+  height: 135px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.floating-package {
+  position: absolute;
+  z-index: 3;
+  top: 15px;
+  right: 35px;
+  color: #9B6D00;
+}
+
+.floating-sparkle {
+  position: absolute;
+  left: 35px;
+  top: 30px;
+  color: #292D73;
+}
+
+.welcome-footer {
+  padding-top: 13px;
+  border-top: 1px solid rgba(34, 34, 34, 0.25);
+  color: #51431C;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* RIGHT LOGIN PANEL */
+
+.auth-form-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 35px 45px;
+}
+
+.auth-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 23px;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  background: #FFC928;
+  color: #222222;
+  border-radius: 50%;
+}
+
+.auth-brand span {
+  color: #292D73;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.auth-heading {
+  margin-bottom: 27px;
+  text-align: center;
+}
+
+.auth-heading h2 {
+  margin-bottom: 8px;
+  color: #292D73;
+  font-size: 27px;
+}
+
+.auth-heading p {
+  color: #666666;
+  font-size: 13px;
+}
+
+/* INPUT FIELDS */
+
+.auth-field {
+  margin-bottom: 17px;
+}
+
+.auth-field label {
+  display: block;
+  margin-bottom: 7px;
+  color: #292D73;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.auth-input {
+  width: 100%;
+  height: 45px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #B7B7B7;
+  border-radius: 8px;
+  color: #666666;
+}
+
+.auth-input:focus-within {
+  border-color: #292D73;
+}
+
+.auth-input input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #222222;
+  font-size: 12px;
+}
+
+.auth-input input::placeholder {
+  color: #999999;
+}
+
+.password-eye {
+  display: flex;
+  align-items: center;
+  border: none;
+  background: transparent;
+  color: #292D73;
+}
+
+/* FORGOT PASSWORD */
+
+.forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: -5px 0 18px;
+}
+
+.forgot-row a {
+  color: #292D73;
+  font-size: 11px;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.auth-error {
+  margin: -7px 0 12px;
+  color: #C62828;
+  font-size: 12px;
+}
+
+/* LOGIN BUTTON */
+
+.auth-submit {
+  width: 100%;
+  height: 44px;
+  border: 1px solid #B18A00;
+  border-radius: 8px;
+  background: #FFC928;
+  color: #222222;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.auth-submit:hover {
+  background: #F0B900;
+}
+
+/* SOCIAL LOGIN */
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 15px;
+}
+
+.auth-divider span {
+  height: 1px;
+  flex: 1;
+  background: #D6D6D6;
+}
+
+.auth-divider p {
+  color: #666666;
+  font-size: 11px;
+}
+
+.social-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.social-buttons button {
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid #B7B7B7;
+  border-radius: 7px;
+  background: #FFFFFF;
+  color: #222222;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.google-symbol {
+  color: #4285F4;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.facebook-symbol {
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #1877F2;
+  color: #FFFFFF;
+  font-weight: 800;
+}
+
+/* SIGN UP */
+
+.auth-signup {
+  margin-top: 19px;
+  text-align: center;
+  color: #666666;
+  font-size: 11px;
+}
+
+.auth-signup a {
+  color: #292D73;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .auth-card {
+    max-width: 760px;
+    gap: 20px;
+  }
+
+  .auth-form-section {
+    padding: 25px 20px;
+  }
+
+  .auth-welcome {
+    padding: 30px 22px 18px;
+  }
+
+  .welcome-content h1 {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 620px) {
+  .auth-page {
+    padding: 12px;
+  }
+
+  .auth-card {
+    max-width: 450px;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 10px;
+  }
+
+  .auth-welcome {
+    min-height: 390px;
+  }
+
+  .shopping-illustration {
+    min-height: 150px;
+  }
+
+  .shopping-cart-art {
+    height: 140px;
+  }
+
+  .auth-form-section {
+    padding: 25px 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .social-buttons {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,10 +1,24 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.tsx'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import "./styles/support.css";
+import "./styles/global.css";
+import "./styles/customer-components.css";
+import "./styles/home.css";
+import "./styles/products.css";
+import "./styles/cart.css";
+import "./styles/checkout.css";
+import "./styles/account.css";
+import "./styles/wishlist.css";
+import "./styles/orders.css";
+
+import App from "./App";
+
+ReactDOM.createRoot(document.getElementById("root")!).render(
+  <React.StrictMode>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </React.StrictMode>
+);
