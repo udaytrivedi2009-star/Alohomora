@@ -1,6 +1,7 @@
 import express, { Application, Request, Response } from 'express';
 import cors from 'cors';
 import authRoutes from './interfaces/routes/auth.routes';
+import productRoutes from './interfaces/routes/product.routes';
 import demoRoutes from './interfaces/routes/demo.routes';
 import { errorHandler } from './interfaces/middleware/errorHandler';
 
@@ -14,6 +15,7 @@ app.get('/api/health', (_req: Request, res: Response) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/products', productRoutes);
 app.use('/api/demo', demoRoutes);
 
 app.use(errorHandler);
