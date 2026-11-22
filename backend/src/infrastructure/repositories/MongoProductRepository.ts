@@ -5,6 +5,7 @@ import {
   CreateProductDTO,
   UpdateProductDTO,
   ProductFilter,
+  PaginatedProducts,
 } from '../../domain/repositories/IProductRepository';
 import { ProductModel, IProductDocument } from '../models/ProductModel';
 
@@ -57,9 +58,10 @@ export class MongoProductRepository implements IProductRepository {
     return docs.map((doc) => this.mapToEntity(doc));
   }
 
-  async findAll(filter?: ProductFilter): Promise<Product[]> {
+  async findAll(filter?: ProductFilter): Promise<PaginatedProducts> {
     const query: Record<string, unknown> = {};
 
+    // Basic filters
     if (filter?.category) {
       query.category = filter.category;
     }
@@ -76,8 +78,41 @@ export class MongoProductRepository implements IProductRepository {
       ];
     }
 
-    const docs = await ProductModel.find(query).sort({ createdAt: -1 }).exec();
-    return docs.map((doc) => this.mapToEntity(doc));
+    // Price range filters
+    if (filter?.minPrice !== undefined || filter?.maxPrice !== undefined) {
+      const priceFilter: Record<string, number> = {};
+      if (filter.minPrice !== undefined) priceFilter.$gte = filter.minPrice;
+      if (filter.maxPrice !== undefined) priceFilter.$lte = filter.maxPrice;
+      query.price = priceFilter;
+    }
+
+    // Sorting
+    const sortField = filter?.sortBy ?? 'createdAt';
+    const sortDirection = filter?.order === 'asc' ? 1 : -1;
+    const sortQuery: Record<string, 1 | -1> = { [sortField]: sortDirection };
+
+    // Pagination
+    const page = filter?.page ?? 1;
+    const limit = filter?.limit ?? 20;
+    const skip = (page - 1) * limit;
+
+    // Run count + data fetch in parallel for efficiency
+    const [total, docs] = await Promise.all([
+      ProductModel.countDocuments(query).exec(),
+      ProductModel.find(query).sort(sortQuery).skip(skip).limit(limit).exec(),
+    ]);
+
+    return {
+      products: docs.map((doc) => this.mapToEntity(doc)),
+      total,
+      page,
+      limit,
+      totalPages: Math.ceil(total / limit),
+    };
+  }
+
+  async getCategories(): Promise<string[]> {
+    return ProductModel.distinct('category').exec();
   }
 
   async update(id: string, data: UpdateProductDTO): Promise<Product | null> {

@@ -38,6 +38,7 @@ router.get('/vendor/me', authenticate, rbac('vendor'), productController.getMyLi
 
 // General product routes
 router.post('/', authenticate, rbac('vendor'), validate(createProductSchema), productController.create);
+router.get('/categories', productController.getCategories);
 router.get('/', productController.getAll);
 router.get('/:id', productController.getById);
 router.put('/:id', authenticate, rbac('vendor'), validate(updateProductSchema), productController.update);

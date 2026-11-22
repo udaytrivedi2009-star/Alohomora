@@ -1,7 +1,10 @@
 import { Request, Response, NextFunction } from 'express';
 import { ProductService } from '../../application/services/ProductService';
 import { AppError } from '../../application/errors/AppError';
-import { ProductStatus } from '../../domain/entities/Product';
+import { ProductStatus, } from '../../domain/entities/Product';
+import type { SortableField, SortOrder } from '../../domain/repositories/IProductRepository';
+// Ensure Express Request augmentation (req.user) is included in this compilation unit
+import '../../interfaces/middleware/auth';
 
 export class ProductController {
   constructor(private readonly productService: ProductService) {}
@@ -43,19 +46,53 @@ export class ProductController {
 
   getAll = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      const { category, vendorId, search, status } = req.query;
+      const { category, vendorId, search, status, minPrice, maxPrice, sortBy, order, page, limit } = req.query;
+
       const validStatus =
         typeof status === 'string' && ['active', 'draft', 'out_of_stock'].includes(status)
           ? (status as ProductStatus)
           : undefined;
 
-      const products = await this.productService.getAllProducts({
+      const allowedSortFields: SortableField[] = ['price', 'createdAt', 'name', 'stock'];
+      const validSortBy =
+        typeof sortBy === 'string' && allowedSortFields.includes(sortBy as SortableField)
+          ? (sortBy as SortableField)
+          : undefined;
+
+      const validOrder =
+        typeof order === 'string' && ['asc', 'desc'].includes(order)
+          ? (order as SortOrder)
+          : undefined;
+
+      const parsedMinPrice = typeof minPrice === 'string' ? Number(minPrice) : undefined;
+      const parsedMaxPrice = typeof maxPrice === 'string' ? Number(maxPrice) : undefined;
+      const parsedPage = typeof page === 'string' ? Math.max(1, parseInt(page, 10)) : undefined;
+      const parsedLimit =
+        typeof limit === 'string' ? Math.min(100, Math.max(1, parseInt(limit, 10))) : undefined;
+
+      const result = await this.productService.getAllProducts({
         category: typeof category === 'string' ? category : undefined,
         vendorId: typeof vendorId === 'string' ? vendorId : undefined,
         search: typeof search === 'string' ? search : undefined,
         status: validStatus,
+        minPrice: Number.isFinite(parsedMinPrice) ? parsedMinPrice : undefined,
+        maxPrice: Number.isFinite(parsedMaxPrice) ? parsedMaxPrice : undefined,
+        sortBy: validSortBy,
+        order: validOrder,
+        page: parsedPage,
+        limit: parsedLimit,
       });
-      res.status(200).json({ products });
+
+      res.status(200).json(result);
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  getCategories = async (_req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const categories = await this.productService.getCategories();
+      res.status(200).json({ categories });
     } catch (error) {
       next(error);
     }

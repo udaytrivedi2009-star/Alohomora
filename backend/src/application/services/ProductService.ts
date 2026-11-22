@@ -3,6 +3,7 @@ import {
   CreateProductDTO,
   UpdateProductDTO,
   ProductFilter,
+  PaginatedProducts,
 } from '../../domain/repositories/IProductRepository';
 import { Product, ProductStatus } from '../../domain/entities/Product';
 import { AppError } from '../errors/AppError';
@@ -127,7 +128,14 @@ export class ProductService {
   /**
    * Retrieves all products with optional filters (e.g. for customer storefront / marketplace).
    */
-  async getAllProducts(filter?: ProductFilter): Promise<Product[]> {
+  async getAllProducts(filter?: ProductFilter): Promise<PaginatedProducts> {
     return this.productRepository.findAll(filter);
+  }
+
+  /**
+   * Returns all distinct category names that exist across all products.
+   */
+  async getCategories(): Promise<string[]> {
+    return this.productRepository.getCategories();
   }
 }
