@@ -39,6 +39,47 @@ router.get('/vendor/me', auth, rbac('vendor'), productController.getMyListings);
 // General product routes
 router.post('/', auth, rbac('vendor'), validate(createProductSchema), productController.create);
 router.get('/categories', productController.getCategories);
+/**
+ * @swagger
+ * /api/products:
+ *   get:
+ *     summary: Get products with advanced filtering
+ *     description: Filter products by price range and vendor ID. Filters can also be combined.
+ *     tags:
+ *       - Products
+ *     parameters:
+ *       - in: query
+ *         name: minPrice
+ *         required: false
+ *         schema:
+ *           type: number
+ *           minimum: 0
+ *         description: Minimum product price (inclusive)
+ *         example: 1000
+ *       - in: query
+ *         name: maxPrice
+ *         required: false
+ *         schema:
+ *           type: number
+ *           minimum: 0
+ *         description: Maximum product price (inclusive)
+ *         example: 5000
+ *       - in: query
+ *         name: vendorId
+ *         required: false
+ *         schema:
+ *           type: string
+ *           pattern: '^[a-fA-F0-9]{24}$'
+ *         description: Filter products belonging to a specific vendor
+ *         example: '6b047143194c515df99aab2d'
+ *     responses:
+ *       200:
+ *         description: Products retrieved successfully
+ *       400:
+ *         description: Invalid price range or vendor ID
+ *       500:
+ *         description: Internal server error
+ */
 router.get('/', productController.getAll);
 router.get('/:id', productController.getById);
 router.put('/:id', auth, rbac('vendor'), validate(updateProductSchema), productController.update);

@@ -64,8 +64,46 @@ export class ProductController {
           ? (order as SortOrder)
           : undefined;
 
-      const parsedMinPrice = typeof minPrice === 'string' ? Number(minPrice) : undefined;
-      const parsedMaxPrice = typeof maxPrice === 'string' ? Number(maxPrice) : undefined;
+      // Week 3: Price range validation
+const parsePrice = (value: unknown, field: string): number | undefined => {
+  if (value === undefined) {
+    return undefined;
+  }
+
+  if (typeof value !== 'string' || value.trim() === '') {
+    throw new AppError(400, `${field} must be a valid number`);
+  }
+
+  const price = Number(value);
+
+  if (!Number.isFinite(price) || price < 0) {
+    throw new AppError(400, `${field} must be a non-negative number`);
+  }
+
+  return price;
+};
+
+const parsedMinPrice = parsePrice(minPrice, 'minPrice');
+const parsedMaxPrice = parsePrice(maxPrice, 'maxPrice');
+
+if (
+  parsedMinPrice !== undefined &&
+  parsedMaxPrice !== undefined &&
+  parsedMinPrice > parsedMaxPrice
+) {
+  throw new AppError(400, 'minPrice cannot be greater than maxPrice');
+}
+
+// Week 3: Vendor ID validation
+if (
+  vendorId !== undefined &&
+  (
+    typeof vendorId !== 'string' ||
+    !/^[a-fA-F0-9]{24}$/.test(vendorId)
+  )
+) {
+  throw new AppError(400, 'Invalid vendor ID');
+}
       const parsedPage = typeof page === 'string' ? Math.max(1, parseInt(page, 10)) : undefined;
       const parsedLimit =
         typeof limit === 'string' ? Math.min(100, Math.max(1, parseInt(limit, 10))) : undefined;
