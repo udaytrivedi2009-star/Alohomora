@@ -12,6 +12,8 @@ import "./styles/checkout.css";
 import "./styles/account.css";
 import "./styles/wishlist.css";
 import "./styles/orders.css";
+import "./styles/alohomora-customer.css";
+import "./styles/alohomora-customer.css";
 
 import App from "./App";
 

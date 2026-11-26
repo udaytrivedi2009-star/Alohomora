@@ -1,151 +1,145 @@
 
-import { Link, useNavigate } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import Navbar from "../../../components/Navbar";
 import Footer from "../../../components/Footer";
 import ProductCard from "../../../components/ProductCard";
 import { products } from "../../../data/products";
 
-const categoryIcons: Record<string, string> = {
-  Electronics: "💻",
-  Fashion: "👕",
-  "Home & Living": "🏠",
-  Beauty: "✨",
-  Sports: "⚽",
-  Books: "📚",
-};
+const categories = [
+  { name: "FASHION", icon: "♧", category: "Fashion" },
+  { name: "ELECTRONICS", icon: "♬", category: "Electronics" },
+  { name: "HOME & LIVING", icon: "⌂", category: "Home & Living" },
+  { name: "BEAUTY & CARE", icon: "❀", category: "Beauty" },
+  { name: "BOOKS & STATIONERY", icon: "▤", category: "Books" },
+  { name: "SPORTS & FITNESS", icon: "⚒", category: "Sports" },
+  { name: "Toys & Games", icon: "♟", category: "Toys & Games" },
+  { name: "Gift & More", icon: "🎁", category: "Gift & More" },
+];
 
 export default function HomePage() {
-  const navigate = useNavigate();
-
-  const categories = Array.from(
-    new Set(products.map((product) => product.category))
-  );
-
-  const featuredProducts = products
-    .filter((product) => product.featured)
-    .slice(0, 4);
-
-  const latestProducts = products
-    .filter((product) => product.isNew)
-    .slice(0, 4);
+  const trending = products.slice(0, 5);
 
   return (
-    <div className="home-page">
+    <div className="site-shell page-home">
       <Navbar />
 
-      <main>
-        {/* Welcome Banner */}
+      <main className="page-content">
+
+        {/* HERO SECTION */}
         <section className="home-hero">
-          <div className="hero-content">
-            <span className="hero-tag">WELCOME TO YOUR SHOPPING DESTINATION</span>
+          <div
+            className="home-hero-main"
+            style={{
+              backgroundImage:
+                "url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1400')",
+            }}
+          >
+            <div className="hero-copy">
+              <h1>
+                A Sustainable
+                <br />
+                Lifestyle Marketplace
+              </h1>
 
-            <h1>
-              Everything You Need,
-              <br />
-              <span>All in One Place.</span>
-            </h1>
+              <p>
+                DISCOVER UNIQUE PRODUCTS FROM TRUSTED VENDORS
+              </p>
 
-            <p>
-              Explore a wide collection of products across your
-              favourite categories. Discover something you love
-              and enjoy a simple shopping experience.
-            </p>
+              <p>
+                ACROSS FASHION, HOME, BEAUTY, TECH AND MORE.
+              </p>
 
-            <button
-              className="hero-button"
-              onClick={() => navigate("/products")}
+              <div className="hero-buttons">
+                <Link to="/shop" className="alo-button dark">
+                  SHOP NOW →
+                </Link>
+
+                <Link to="/vendors" className="alo-button">
+                  EXPLORE VENDORS
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          <div className="hero-benefits">
+            <div className="benefit">
+              <span className="benefit-icon">♧</span>
+              <div>
+                <strong>Multi-Vendor</strong>
+                <small>Shop from verified sellers</small>
+              </div>
+            </div>
+
+            <div className="benefit">
+              <span className="benefit-icon">♢</span>
+              <div>
+                <strong>Secure Payments</strong>
+                <small>Safe and trusted transactions</small>
+              </div>
+            </div>
+
+            <div className="benefit">
+              <span className="benefit-icon">♧</span>
+              <div>
+                <strong>Fast Delivery</strong>
+                <small>Across India</small>
+              </div>
+            </div>
+
+            <div className="benefit">
+              <span className="benefit-icon">↻</span>
+              <div>
+                <strong>Easy Returns</strong>
+                <small>Hassle-free shopping</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CATEGORY SECTION */}
+        <section className="category-strip">
+          {categories.map((category) => (
+            <Link
+              to={`/shop?category=${encodeURIComponent(category.category)}`}
+              className="category-tile"
+              key={category.name}
             >
-              Shop Now <ArrowRight size={18} />
-            </button>
-          </div>
+              <span className="category-icon">
+                {category.icon}
+              </span>
 
-          <div className="hero-visual">
-            <div className="hero-circle">
-              <span>🛍️</span>
-            </div>
-            <div className="hero-small-card">
-              Find Your Favourite Things
-            </div>
-          </div>
+              <span>{category.name}</span>
+            </Link>
+          ))}
         </section>
 
-        {/* Categories */}
-        <section className="home-section" id="categories">
+        {/* TRENDING PRODUCTS */}
+        <section className="trending-section">
           <div className="section-heading">
-            <div>
-              <span className="section-eyebrow">EXPLORE OUR COLLECTION</span>
-              <h2>Shop by Categories</h2>
-              <p>Browse through different product categories.</p>
-            </div>
+            <h2>🌿 Trending This Week</h2>
 
-            <Link to="/products" className="section-link">
-              View All <ArrowRight size={16} />
+            <Link to="/shop" className="view-all">
+              View All →
             </Link>
           </div>
 
-          <div className="category-grid">
-            {categories.map((category) => (
-              <button
-                className="category-card"
-                key={category}
-                onClick={() =>
-                  navigate(
-                    `/products?category=${encodeURIComponent(category)}`
-                  )
-                }
-              >
-                <span className="category-icon">
-                  {categoryIcons[category] || "🛍️"}
-                </span>
-                <span className="category-name">{category}</span>
-                <ArrowRight size={18} className="category-arrow" />
-              </button>
+          <div className="trending-row">
+            {trending.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                buttonLabel="ADD TO CART"
+              />
             ))}
           </div>
+
+          {trending.length === 0 && (
+            <p className="empty-products">
+              Products will appear here soon.
+            </p>
+          )}
         </section>
 
-        {/* Featured Products */}
-        <section className="home-section featured-section">
-          <div className="section-heading">
-            <div>
-              <span className="section-eyebrow">OUR SELECTION</span>
-              <h2>Featured Products</h2>
-              <p>Popular picks selected for you.</p>
-            </div>
-
-            <Link to="/products" className="section-link">
-              View All <ArrowRight size={16} />
-            </Link>
-          </div>
-
-          <div className="home-product-grid">
-            {featuredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        </section>
-
-        {/* Latest Products */}
-        <section className="home-section">
-          <div className="section-heading">
-            <div>
-              <span className="section-eyebrow">FRESH ARRIVALS</span>
-              <h2>Latest Products</h2>
-              <p>Discover the newest additions to our collection.</p>
-            </div>
-
-            <Link to="/products" className="section-link">
-              View All <ArrowRight size={16} />
-            </Link>
-          </div>
-
-          <div className="home-product-grid">
-            {latestProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        </section>
       </main>
 
       <Footer />

@@ -1,0 +1,688 @@
+
+/* ==========================================
+   ALOHOMORA STOREFRONT THEME
+========================================== */
+
+:root {
+  --alo-forest: #244b3d;
+  --alo-dark: #19382e;
+  --alo-sage: #8ca895;
+  --alo-mint: #e8f0e9;
+  --alo-cream: #faf8f0;
+  --alo-white: #ffffff;
+  --alo-text: #293b32;
+  --alo-muted: #758278;
+  --alo-border: #e3e9e2;
+  --alo-shadow: 0 12px 35px rgba(36, 75, 61, 0.09);
+}
+
+.alo-navbar,
+.alo-navbar *,
+.alo-footer,
+.alo-footer *,
+.alo-page-banner,
+.alo-page-banner *,
+.alo-product-card,
+.alo-product-card * {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   NAVBAR
+========================================== */
+
+.alo-navbar {
+  position: relative;
+  z-index: 50;
+  width: 100%;
+  background: var(--alo-white);
+  border-bottom: 1px solid var(--alo-border);
+}
+
+.alo-topbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 30px;
+  padding: 6px 15px;
+  background: var(--alo-forest);
+  color: white;
+  text-align: center;
+}
+
+.alo-topbar p {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 1.1px;
+}
+
+.alo-navbar-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  max-width: 1400px;
+  margin: auto;
+  padding: 20px 5%;
+}
+
+.alo-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+  color: var(--alo-forest);
+  text-decoration: none;
+}
+
+.alo-brand-icon {
+  display: flex;
+  align-items: center;
+}
+
+.alo-brand-name {
+  font-family: Georgia, serif;
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.alo-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  max-width: 480px;
+  min-width: 180px;
+  height: 45px;
+  padding-left: 15px;
+  border: 1px solid var(--alo-border);
+  border-radius: 30px;
+  background: var(--alo-cream);
+  color: var(--alo-muted);
+}
+
+.alo-search input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--alo-text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.alo-search button {
+  align-self: stretch;
+  padding: 0 20px;
+  border: none;
+  border-radius: 30px;
+  background: var(--alo-forest);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.alo-search button:hover {
+  background: var(--alo-dark);
+}
+
+.alo-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.alo-action-link,
+.alo-account-link,
+.alo-logout {
+  color: var(--alo-forest);
+  text-decoration: none;
+}
+
+.alo-action-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.alo-count {
+  position: absolute;
+  top: -9px;
+  right: -10px;
+  display: grid;
+  place-items: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 50%;
+  background: var(--alo-sage);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.alo-account-link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+}
+
+.alo-logout,
+.alo-mobile-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.alo-mobile-toggle {
+  display: none;
+  color: var(--alo-forest);
+}
+
+.alo-navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 43px;
+  min-height: 48px;
+  padding: 8px 20px;
+  border-top: 1px solid #f0f2ee;
+}
+
+.alo-navigation a {
+  position: relative;
+  padding: 8px 0;
+  color: var(--alo-text);
+  font-size: 13px;
+  font-weight: 550;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.alo-navigation a:hover,
+.alo-navigation a.active {
+  color: var(--alo-sage);
+}
+
+.alo-navigation a.active::after {
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  left: 0;
+  height: 2px;
+  background: var(--alo-sage);
+  content: "";
+}
+
+/* ==========================================
+   PAGE BANNER
+========================================== */
+
+.alo-page-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 245px;
+  overflow: hidden;
+  padding: 55px 9%;
+  background: var(--alo-mint);
+}
+
+.alo-banner-content {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+}
+
+.alo-banner-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: var(--alo-forest);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.alo-banner-content h1 {
+  margin: 0 0 12px;
+  color: var(--alo-forest);
+  font-family: Georgia, serif;
+  font-size: clamp(35px, 5vw, 55px);
+  font-weight: 600;
+}
+
+.alo-banner-content p {
+  max-width: 540px;
+  margin: 0;
+  color: var(--alo-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.alo-banner-decoration {
+  position: absolute;
+  right: 10%;
+  bottom: -25px;
+  color: rgba(36, 75, 61, 0.12);
+  transform: rotate(-25deg);
+}
+
+/* ==========================================
+   PRODUCT CARDS
+========================================== */
+
+.alo-product-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--alo-border);
+  border-radius: 15px;
+  background: var(--alo-white);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.alo-product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--alo-shadow);
+}
+
+.alo-product-image {
+  position: relative;
+  height: 245px;
+  overflow: hidden;
+  background: var(--alo-cream);
+}
+
+.alo-product-image-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.alo-product-image-link img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 15px;
+  object-fit: contain;
+  transition: transform 0.45s ease;
+}
+
+.alo-product-card:hover .alo-product-image-link img {
+  transform: scale(1.06);
+}
+
+.alo-product-badge,
+.alo-discount-badge {
+  position: absolute;
+  z-index: 1;
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.alo-product-badge {
+  top: 13px;
+  left: 13px;
+  background: var(--alo-sage);
+  color: white;
+}
+
+.alo-discount-badge {
+  bottom: 13px;
+  left: 13px;
+  background: var(--alo-forest);
+  color: white;
+}
+
+.alo-wishlist-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border: 1px solid var(--alo-border);
+  border-radius: 50%;
+  background: white;
+  color: var(--alo-forest);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.alo-wishlist-button:hover,
+.alo-wishlist-button.active {
+  background: #f9e9e9;
+  color: #c94d5a;
+}
+
+.alo-product-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 17px;
+}
+
+.alo-product-category {
+  margin-bottom: 7px;
+  color: var(--alo-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.alo-product-name {
+  min-height: 42px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  color: var(--alo-text);
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.alo-product-name:hover {
+  color: var(--alo-sage);
+}
+
+.alo-product-rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 11px;
+  color: #d5a844;
+  font-size: 12px;
+}
+
+.alo-product-pricing {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 15px;
+}
+
+.alo-product-pricing strong {
+  color: var(--alo-forest);
+  font-size: 19px;
+}
+
+.alo-product-pricing del {
+  color: #a4aaa4;
+  font-size: 12px;
+}
+
+.alo-add-cart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 43px;
+  margin-top: auto;
+  padding: 10px;
+  border: 1px solid var(--alo-forest);
+  border-radius: 7px;
+  background: var(--alo-forest);
+  color: white;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.alo-add-cart:hover:not(:disabled) {
+  background: var(--alo-dark);
+  transform: translateY(-2px);
+}
+
+.alo-add-cart:disabled {
+  border-color: #ccc;
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.alo-footer {
+  margin-top: 70px;
+  padding: 55px 7% 20px;
+  background: #edf2eb;
+  color: var(--alo-text);
+}
+
+.alo-footer-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 45px;
+  max-width: 1300px;
+  margin: auto;
+}
+
+.alo-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--alo-forest);
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.alo-footer-about p {
+  max-width: 350px;
+  margin: 17px 0;
+  color: var(--alo-muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.alo-footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.alo-footer-column h4 {
+  margin: 4px 0 8px;
+  color: var(--alo-forest);
+  font-family: Georgia, serif;
+  font-size: 17px;
+}
+
+.alo-footer-column a,
+.alo-footer-column p {
+  margin: 0;
+  color: var(--alo-muted);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.alo-footer-column a:hover {
+  color: var(--alo-forest);
+}
+
+.alo-footer-socials {
+  display: flex;
+  gap: 12px;
+}
+
+.alo-footer-socials a {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  background: var(--alo-forest);
+  color: white;
+  transition: transform 0.2s ease;
+}
+
+.alo-footer-socials a:hover {
+  transform: translateY(-3px);
+}
+
+.alo-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  max-width: 1300px;
+  margin: 40px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid #d7e0d6;
+  color: var(--alo-muted);
+  font-size: 12px;
+}
+
+.alo-footer-bottom p {
+  margin: 0;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 950px) {
+  .alo-navbar-main {
+    gap: 16px;
+    padding-right: 4%;
+    padding-left: 4%;
+  }
+
+  .alo-brand-name {
+    font-size: 24px;
+  }
+
+  .alo-nav-actions {
+    gap: 13px;
+  }
+
+  .alo-navigation {
+    gap: 25px;
+  }
+
+  .alo-footer-content {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .alo-navbar-main {
+    flex-wrap: wrap;
+    padding: 14px 18px;
+  }
+
+  .alo-brand-name {
+    font-size: 25px;
+  }
+
+  .alo-search {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .alo-account-link span {
+    display: none;
+  }
+
+  .alo-mobile-toggle {
+    display: flex;
+  }
+
+  .alo-navigation {
+    display: none;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 22px 15px;
+  }
+
+  .alo-navigation.open {
+    display: flex;
+  }
+
+  .alo-navigation a {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--alo-border);
+  }
+
+  .alo-navigation a.active::after {
+    display: none;
+  }
+
+  .alo-page-banner {
+    min-height: 210px;
+    padding: 40px 7%;
+  }
+
+  .alo-banner-decoration {
+    right: -20px;
+    opacity: 0.7;
+  }
+
+  .alo-product-image {
+    height: 190px;
+  }
+
+  .alo-product-info {
+    padding: 12px;
+  }
+
+  .alo-product-name {
+    font-size: 14px;
+  }
+
+  .alo-footer-content {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 20px;
+  }
+
+  .alo-footer-bottom {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 420px) {
+  .alo-footer-content {
+    grid-template-columns: 1fr;
+  }
+
+  .alo-product-image {
+    height: 170px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alo-product-card,
+  .alo-product-image-link img,
+  .alo-add-cart,
+  .alo-wishlist-button,
+  .alo-footer-socials a {
+    transition: none;
+  }
+
+  .alo-product-card:hover,
+  .alo-product-card:hover .alo-product-image-link img {
+    transform: none;
+  }
+}

@@ -3,35 +3,43 @@ import { Link } from "react-router-dom";
 
 export default function Footer() {
   return (
-    <footer className="customer-footer">
-      <div className="footer-content">
-        <div className="footer-about">
-          <h3>About Us</h3>
-          <p>
-            A convenient place to discover and shop products
-            across different categories.
-          </p>
-        </div>
+    <footer
+      id="about"
+      style={{
+        padding: "25px",
+        background: "#b9dfd2",
+        textAlign: "center",
+      }}
+    >
+      <h2 style={{ margin: "0 0 8px", color: "#315b3d" }}>
+        Alohomora
+      </h2>
 
-        <div>
-          <h4>Quick Links</h4>
-          <Link to="/">Home</Link>
-          <Link to="/products">Products</Link>
-          <Link to="/cart">Shopping Cart</Link>
-          <Link to="/orders">My Orders</Link>
-        </div>
+      <p>
+        Your multi-vendor marketplace for fashion, home, beauty,
+        technology and more.
+      </p>
 
-        <div>
-          <h4>Customer Support</h4>
-          <Link to="/login">My Account</Link>
-          <a href="mailto:support@example.com">Contact Us</a>
-          <a href="mailto:support@example.com">Help & Support</a>
-        </div>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          flexWrap: "wrap",
+          gap: "20px",
+          margin: "18px 0",
+        }}
+      >
+        <Link to="/">Home</Link>
+        <Link to="/shop">Shop</Link>
+        <Link to="/vendors">Vendors</Link>
+        <Link to="/orders">My Orders</Link>
+        <Link to="/wishlist">Wishlist</Link>
+        <Link to="/login">My Account</Link>
       </div>
 
-      <div className="footer-bottom">
-        © {new Date().getFullYear()} All rights reserved.
-      </div>
+      <small>
+        © {new Date().getFullYear()} Alohomora. All rights reserved.
+      </small>
     </footer>
   );
 }
