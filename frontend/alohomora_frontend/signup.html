@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Alohomora — Create Account</title>
+  <link rel="icon" href="assets/alohomora-logo.jpg">
+  <link rel="stylesheet" href="css/auth.css">
+  <script defer src="js/auth.js"></script>
+</head>
+<body>
+<main class="simple-page">
+  <section class="simple-card">
+    <div class="brand">
+      <img class="brand-logo-img" src="assets/alohomora-logo.jpg" alt="Alohomora Logo">
+      <span>Alohomora</span>
+    </div>
+    <h2>Create Account</h2>
+    <p class="subtitle">Register as an Admin or Vendor on Alohomora</p>
+    <div id="message" class="form-message"></div>
+    <form id="signupForm">
+      <select id="roleSelect" required>
+        <option value="admin">🛡️ Admin Account</option>
+        <option value="vendor">🏪 Vendor Store Account</option>
+      </select>
+      <input id="name" type="text" placeholder="Full name" required>
+      <input id="storeName" type="text" placeholder="Store name (for Vendors)" style="display:none;">
+      <input id="email" type="email" placeholder="Email address" required>
+      <input id="password" type="password" placeholder="Password (at least 8 characters)" minlength="8" required>
+      <input id="setupKey" type="password" placeholder="Admin setup key (Default: ALOHOMORA2026)" value="ALOHOMORA2026">
+      <button class="login-button" type="submit">Create Account &amp; Enter Portal</button>
+    </form>
+    <div class="divider"><span></span><b>OR Sign Up With</b><span></span></div>
+    <div class="social-row">
+      <button type="button" class="social-button" id="googleOAuthBtn"><span class="google-mark">G</span>Google</button>
+      <button type="button" class="social-button" id="facebookOAuthBtn"><span class="facebook-mark">f</span>Facebook</button>
+    </div>
+    <p class="signup-text"><a href="index.html">← Back to login</a></p>
+  </section>
+</main>
+
+<div class="oauth-modal-backdrop" id="oauthModal">
+  <div class="oauth-modal-box">
+    <div class="oauth-modal-header">
+      <div class="oauth-provider-title" id="oauthModalTitle">Sign up with Google</div>
+      <button type="button" class="oauth-close" id="closeOAuthModal">✕</button>
+    </div>
+    <div id="oauthAccountsList"></div>
+    <form class="oauth-custom-form" id="oauthCustomForm">
+      <input type="text" id="oauthCustomName" placeholder="Full Name" required>
+      <input type="email" id="oauthCustomEmail" placeholder="Email Address" required>
+      <button type="submit" class="login-button" style="height:42px;font-size:0.92rem;border-radius:10px;">Continue</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>

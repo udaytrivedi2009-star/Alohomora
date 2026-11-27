@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alohomora — Portal Login</title>
+  <link rel="icon" href="assets/alohomora-logo.jpg">
+  <link rel="stylesheet" href="css/auth.css">
+  <script defer src="js/auth.js"></script>
+</head>
+<body>
+<main class="login-layout">
+  <section class="promo-panel">
+    <div class="promo-brand-badge">
+      <img src="assets/alohomora-logo.jpg" alt="Alohomora Logo">
+      <span>ALOHOMORA</span>
+    </div>
+    <div class="promo-copy">
+      <h1>Unlock effortless<br>commerce management</h1>
+      <p>Seamlessly oversee store operations, vendor catalogs, orders, and payouts from one unified platform.</p>
+    </div>
+    <div class="mascot-showcase">
+      <img src="assets/mascot-animation.gif" alt="Alohomora Animated Shopping Mascot">
+    </div>
+    <div class="promo-footer-tags">
+      <span class="promo-tag">✨ Admin &amp; Vendor Unified</span>
+      <span class="promo-tag">🔐 Instant OAuth Sign-In</span>
+      <span class="promo-tag">📊 Real-Time Store Analytics</span>
+    </div>
+  </section>
+
+  <section class="form-panel">
+    <div class="login-card">
+      <div class="brand">
+        <img class="brand-logo-img" src="assets/alohomora-logo.jpg" alt="Alohomora Logo">
+        <span>Alohomora</span>
+      </div>
+      <h2 id="loginHeading">Admin Login</h2>
+      <p class="subtitle" id="loginSubtitle">Sign in to manage platform operations &amp; vendors</p>
+
+      <div class="role-switcher" role="tablist" aria-label="Portal Role">
+        <button type="button" class="role-tab active" data-role="admin" id="tabAdmin">🛡️ Admin Portal</button>
+        <button type="button" class="role-tab" data-role="vendor" id="tabVendor">🏪 Vendor Portal</button>
+      </div>
+
+      <div id="message" class="form-message" role="status"></div>
+
+      <form id="loginForm">
+        <label class="input-box">
+          <span class="field-icon">✉</span>
+          <input id="email" type="email" placeholder="Email Address" autocomplete="username" required>
+        </label>
+        <label class="input-box password-box">
+          <span class="field-icon">🔒</span>
+          <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+          <button class="show-password" type="button" id="togglePassword" aria-label="Show password">◉</button>
+        </label>
+        <div class="auth-helpers">
+          <label class="remember-check"><input type="checkbox" id="rememberMe" checked> Remember session</label>
+          <a class="forgot-link" href="forgot-password.html">Forgot password?</a>
+        </div>
+        <button class="login-button" type="submit" id="loginSubmitBtn">Login to Admin Dashboard</button>
+        <button type="button" class="demo-fill-btn" id="demoFillBtn">⚡ One-Click Demo Login (Admin)</button>
+      </form>
+
+      <div class="divider"><span></span><b>OR Continue With</b><span></span></div>
+
+      <div class="social-row">
+        <button type="button" class="social-button" id="googleOAuthBtn">
+          <span class="google-mark">G</span>Google
+        </button>
+        <button type="button" class="social-button" id="facebookOAuthBtn">
+          <span class="facebook-mark">f</span>Facebook
+        </button>
+      </div>
+
+      <p class="signup-text">New to Alohomora? <a href="signup.html">Create an account</a></p>
+    </div>
+  </section>
+</main>
+
+<!-- Interactive Google & Facebook OAuth Modal -->
+<div class="oauth-modal-backdrop" id="oauthModal">
+  <div class="oauth-modal-box">
+    <div class="oauth-modal-header">
+      <div class="oauth-provider-title" id="oauthModalTitle">Sign in with Google</div>
+      <button type="button" class="oauth-close" id="closeOAuthModal" aria-label="Close">✕</button>
+    </div>
+    <p style="font-size:0.86rem;color:#666;margin-bottom:12px;">Choose an account to continue to <strong id="oauthTargetPortal">Admin Dashboard</strong>:</p>
+    <div id="oauthAccountsList"></div>
+    <form class="oauth-custom-form" id="oauthCustomForm">
+      <span style="font-size:0.82rem;font-weight:700;color:#444;">Or sign in with another social email:</span>
+      <input type="text" id="oauthCustomName" placeholder="Full Name (e.g., Riya Sharma)" required>
+      <input type="email" id="oauthCustomEmail" placeholder="Email (e.g., riya@alohomora.shop)" required>
+      <button type="submit" class="login-button" style="height:42px;font-size:0.92rem;border-radius:10px;">Continue with Account</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>
