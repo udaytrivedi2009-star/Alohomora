@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alohomora — Vendor Store Portal</title>
+  <link rel="icon" href="assets/alohomora-logo.jpg">
+  <link rel="stylesheet" href="css/alohomora_vendor_portal.css">
+  <script defer src="js/vendor.js"></script>
+</head>
+<body>
+<div class="vendor-app">
+  <header class="vendor-header">
+    <div class="brand">
+      <img class="brand-img" src="assets/alohomora-logo.jpg" alt="Alohomora Logo">
+      <div>
+        ALOHOMORA
+        <small>VENDOR STUDIO</small>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="portal-pill-btn" id="switchToAdminBtn">🛡️ Switch to Admin Panel</button>
+      <button type="button" class="notification" id="vendorNotifBtn" title="Notifications">🔔</button>
+      <div class="avatar" id="vendorAvatar" title="Profile">V</div>
+    </div>
+  </header>
+
+  <div class="portal-body">
+    <aside class="sidebar">
+      <nav>
+        <a class="nav-item active" data-vview="dashboard"><span class="icon">🏠</span> Dashboard</a>
+        <a class="nav-item" data-vview="store"><span class="icon">🏪</span> My Store</a>
+        <a class="nav-item" data-vview="products"><span class="icon">🛍️</span> Products</a>
+        <a class="nav-item" data-vview="orders"><span class="icon">📦</span> Orders</a>
+        <a class="nav-item" data-vview="inventory"><span class="icon">📋</span> Inventory</a>
+        <a class="nav-item" data-vview="analytics"><span class="icon">📈</span> Analytics</a>
+        <a class="nav-item" data-vview="payouts"><span class="icon">💳</span> Payouts</a>
+        <a class="nav-item" data-vview="profile"><span class="icon">👤</span> Profile</a>
+        <a class="nav-item" data-vview="support"><span class="icon">💬</span> Support</a>
+        <a class="nav-item" id="vendorLogoutBtn" style="margin-top:10px;background:rgba(216,76,63,0.22);"><span class="icon">🚪</span> Logout</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <!-- 1. VENDOR DASHBOARD -->
+      <section class="vendor-view active" id="vview-dashboard">
+        <div class="page-heading">
+          <div>
+            <h1 id="vendorGreeting">Welcome back, Vendor!</h1>
+            <p>Here is what is happening in your Alohomora storefront today.</p>
+          </div>
+          <button type="button" class="btn-primary" onclick="navigateVendor('products'); openVendorModal('addVendorProdModal');">+ New Product</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="vStatRevenue">$24,890</div>
+            <div class="stat-label">Monthly Sales <span class="stat-change">+18.4%</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="vStatOrders">318</div>
+            <div class="stat-label">Orders Fulfilled <span class="stat-change">+12%</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="vStatProducts">24</div>
+            <div class="stat-label">Active Listings</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">4.9 ★</div>
+            <div class="stat-label">Store Rating (142 reviews)</div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="panel chart-panel">
+            <div class="chart-header">
+              <h2>Weekly Store Revenue</h2>
+              <span class="stat-change">+14.6% vs last week</span>
+            </div>
+            <div class="chart-area">
+              <svg viewBox="0 0 360 120" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="vChartFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#557b45" stop-opacity="0.35"/>
+                    <stop offset="100%" stop-color="#557b45" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M10,98 L68,78 L126,84 L184,52 L242,45 L300,26 L350,15 L350,115 L10,115 Z" fill="url(#vChartFill)"/>
+                <polyline fill="none" stroke="#557b45" stroke-width="2.6" stroke-linecap="round" points="10,98 68,78 126,84 184,52 242,45 300,26 350,15"/>
+                <circle cx="68" cy="78" r="3.5" fill="#294d2b"/>
+                <circle cx="184" cy="52" r="3.5" fill="#294d2b"/>
+                <circle cx="300" cy="26" r="3.5" fill="#294d2b"/>
+                <circle cx="350" cy="15" r="4.5" fill="#557b45"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Recent Orders</h2>
+              <button type="button" onclick="navigateVendor('orders')">See All</button>
+            </div>
+            <div class="recent-orders" id="vRecentOrdersList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. MY STORE -->
+      <section class="vendor-view" id="vview-store">
+        <div class="page-heading">
+          <div>
+            <h1>My Storefront</h1>
+            <p>Customize your public Alohomora shop identity and policies.</p>
+          </div>
+          <button type="button" class="btn-primary" id="saveStoreBtn">Save Store Changes</button>
+        </div>
+
+        <div class="store-overview">
+          <div class="panel store-identity">
+            <div class="store-icon">🌿</div>
+            <h2 id="storeDisplayName">Alohomora Botanicals</h2>
+            <p>Verified Eco-Artisan Merchant</p>
+            <span class="status active" style="margin-top:6px;">Store Online</span>
+          </div>
+          <div class="panel store-details">
+            <h2>Store Configuration</h2>
+            <div class="detail-row"><span>Store Name</span><input type="text" id="storeNameInput" value="Alohomora Botanicals"></div>
+            <div class="detail-row"><span>Store Tagline</span><input type="text" id="storeTaglineInput" value="Handcrafted organic goods &amp; home essentials"></div>
+            <div class="detail-row"><span>Dispatch Time</span><input type="text" id="storeDispatchInput" value="Within 24 Hours"></div>
+            <div class="detail-row"><span>Return Window</span><input type="text" id="storeReturnInput" value="14-Day Easy Returns"></div>
+          </div>
+        </div>
+
+        <div class="panel store-statistics">
+          <h2>Storefront Highlights</h2>
+          <div class="store-statistics-grid">
+            <div class="stat-card"><div class="stat-value">99.2%</div><div class="stat-label">On-Time Dispatch</div></div>
+            <div class="stat-card"><div class="stat-value">1,420</div><div class="stat-label">Store Followers</div></div>
+            <div class="stat-card"><div class="stat-value">38%</div><div class="stat-label">Repeat Buyers</div></div>
+            <div class="stat-card"><div class="stat-value">&lt; 1 hr</div><div class="stat-label">Chat Response Time</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PRODUCTS -->
+      <section class="vendor-view" id="vview-products">
+        <div class="page-heading">
+          <div>
+            <h1>My Products</h1>
+            <p>Manage listings, pricing, and product availability.</p>
+          </div>
+          <button type="button" class="btn-primary" onclick="openVendorModal('addVendorProdModal')">+ Add Product</button>
+        </div>
+        <div class="products-grid" id="vProductsGrid"></div>
+      </section>
+
+      <!-- 4. ORDERS -->
+      <section class="vendor-view" id="vview-orders">
+        <div class="page-heading">
+          <div>
+            <h1>Customer Orders</h1>
+            <p>Filter orders by status and mark shipments dispatched.</p>
+          </div>
+        </div>
+
+        <div class="table-tabs" id="vOrderTabs">
+          <button type="button" class="active" data-ostatus="all">All Orders</button>
+          <button type="button" data-ostatus="processing">Processing</button>
+          <button type="button" data-ostatus="shipped">Shipped</button>
+          <button type="button" data-ostatus="delivered">Delivered</button>
+        </div>
+
+        <div class="panel table-wrap">
+          <table>
+            <thead>
+              <tr><th>Order ID</th><th>Product</th><th>Customer</th><th>Total</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody id="vOrdersTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. INVENTORY -->
+      <section class="vendor-view" id="vview-inventory">
+        <div class="page-heading">
+          <div>
+            <h1>Inventory Tracker</h1>
+            <p>Restock low-inventory items in one click.</p>
+          </div>
+        </div>
+        <div class="panel table-wrap">
+          <table class="inventory-table">
+            <thead>
+              <tr><th>Item</th><th>SKU</th><th>Available Units</th><th>Status</th><th>Quick Restock</th></tr>
+            </thead>
+            <tbody id="vInventoryBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. ANALYTICS -->
+      <section class="vendor-view" id="vview-analytics">
+        <div class="page-heading">
+          <div>
+            <h1>Store Analytics</h1>
+            <p>Conversion funnel and best-selling items in your shop.</p>
+          </div>
+        </div>
+
+        <div class="analytics-metrics">
+          <div class="stat-card"><div class="stat-value">14,820</div><div class="stat-label">Store Views <span class="stat-change">+22%</span></div></div>
+          <div class="stat-card"><div class="stat-value">4.3%</div><div class="stat-label">Conversion Rate <span class="stat-change">+0.6%</span></div></div>
+          <div class="stat-card"><div class="stat-value">$78.20</div><div class="stat-label">Avg Basket Size</div></div>
+          <div class="stat-card"><div class="stat-value">94%</div><div class="stat-label">Positive Feedback</div></div>
+        </div>
+
+        <div class="analytics-grid">
+          <div class="panel">
+            <h2>Traffic &amp; Conversion Breakdown</h2>
+            <div style="display:flex;flex-direction:column;gap:11px;margin-top:8px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:3px;"><span>Alohomora Search Discovery</span><strong>58%</strong></div>
+                <div class="progress"><span style="width:58%"></span></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:3px;"><span>Direct Storefront Links</span><strong>27%</strong></div>
+                <div class="progress"><span style="width:27%"></span></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:3px;"><span>Featured Homepage Collections</span><strong>15%</strong></div>
+                <div class="progress"><span style="width:15%"></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Top Selling Items</h2>
+            <div class="top-products" id="vTopProductsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. PAYOUTS -->
+      <section class="vendor-view" id="vview-payouts">
+        <div class="page-heading">
+          <div>
+            <h1>Earnings &amp; Payouts</h1>
+            <p>Withdraw available balance to your linked bank account.</p>
+          </div>
+        </div>
+
+        <div class="payout-layout">
+          <div class="panel balance-card">
+            <div class="stat-label">Available to Withdraw</div>
+            <div class="balance" id="vAvailableBalance">$4,620.00</div>
+            <p class="text-muted" style="font-size:9px;margin-bottom:10px;">Next scheduled payout: Friday</p>
+            <button type="button" class="btn-primary" id="withdrawBtn" style="width:100%;">Withdraw Funds Now</button>
+          </div>
+
+          <div class="panel table-wrap">
+            <h2>Payout History</h2>
+            <table>
+              <thead>
+                <tr><th>Reference</th><th>Date</th><th>Method</th><th>Amount</th><th>Status</th></tr>
+              </thead>
+              <tbody id="vPayoutsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. PROFILE -->
+      <section class="vendor-view" id="vview-profile">
+        <div class="panel profile-card">
+          <div class="profile-avatar" id="vProfileAvatar">V</div>
+          <div class="profile-name" id="vProfileName">Vendor Merchant</div>
+          <div class="profile-email" id="vProfileEmail">vendor@alohomora.shop</div>
+          <div class="profile-row"><span>Role</span><strong>Verified Vendor</strong></div>
+          <div class="profile-row"><span>Auth Method</span><strong id="vProfileProvider">Email &amp; Password</strong></div>
+          <div class="profile-row"><span>Settlement Bank</span><strong>HDFC Bank •••• 4821</strong></div>
+          <div class="profile-row"><span>Tax / GSTIN</span><strong>29AABCA8912K1Z5</strong></div>
+        </div>
+      </section>
+
+      <!-- 9. SUPPORT -->
+      <section class="vendor-view" id="vview-support">
+        <div class="panel support-card">
+          <div class="support-icon">🎧</div>
+          <h2>Alohomora Merchant Support</h2>
+          <p>Need help with catalog listings, shipping labels, or payouts? Our partner team replies within 30 minutes.</p>
+          <button type="button" class="btn-primary" id="openTicketBtn">Raise Priority Support Ticket</button>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Add Vendor Product Modal -->
+<div class="v-modal-overlay" id="addVendorProdModal">
+  <div class="v-modal-card">
+    <h2 style="font-family:'Playfair Display',serif;margin:0 0 10px;">Add Store Product</h2>
+    <form id="addVendorProdForm">
+      <div class="form-group"><label>Product Title</label><input type="text" id="vpTitle" placeholder="e.g., Organic Matcha Tin" required></div>
+      <div class="form-group"><label>Icon Emoji</label><input type="text" id="vpEmoji" value="🍵" maxlength="4" required></div>
+      <div class="form-group"><label>Price ($)</label><input type="number" id="vpPrice" step="0.01" value="34.00" required></div>
+      <div class="form-group"><label>Initial Stock Qty</label><input type="number" id="vpStock" value="25" min="1" required></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+        <button type="button" onclick="closeVendorModal('addVendorProdModal')">Cancel</button>
+        <button type="submit" class="btn-primary">Save Product</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="v-toast-box" id="vendorToastBox"></div>
+</body>
+</html>
