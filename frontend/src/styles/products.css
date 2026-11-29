@@ -1668,3 +1668,40 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* =====================================================
+   ALOHOMORA PRODUCT CARD COMPATIBILITY
+   ===================================================== */
+
+.product-card-image {
+  position: relative;
+}
+
+.product-discount-badge {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  z-index: 3;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #244b3d;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.product-card-price .discount {
+  color: #244b3d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.product-card .add-to-cart-button:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.product-card .wishlist-heart {
+  z-index: 4;
+}
+

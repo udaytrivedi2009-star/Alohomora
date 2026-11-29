@@ -1,143 +1,331 @@
 
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import {
+  ChevronLeft,
+  ChevronRight,
+  ArrowRight,
+  Truck,
+  ShieldCheck,
+  RefreshCw,
+  Headphones,
+} from "lucide-react";
+
 import Navbar from "../../../components/Navbar";
 import Footer from "../../../components/Footer";
-import ProductCard from "../../../components/ProductCard";
+import TrendingCarousel from "../../../components/TrendingCarousel";
 import { products } from "../../../data/products";
 
+interface HeroSlide {
+  image: string;
+  tag: string;
+  title: string;
+  highlight: string;
+  description: string;
+  buttonText: string;
+}
+
+const slides: HeroSlide[] = [
+  {
+    image: "/images/hero-home-lifestyle.jpg",
+    tag: "WELCOME TO ALOHOMORA",
+    title: "Discover Things",
+    highlight: "You'll Love.",
+    description:
+      "Explore a thoughtfully selected collection of products across your favourite categories. Find something special for every part of your life.",
+    buttonText: "Explore Collection",
+  },
+  {
+    image: "/images/hero-sustainable-shopping.jpg",
+    tag: "SHOP SMARTER, LIVE BETTER",
+    title: "A Better Way",
+    highlight: "To Shop.",
+    description:
+      "Discover products from different sellers, explore new collections, and enjoy a simple and convenient shopping experience.",
+    buttonText: "Shop Now",
+  },
+  {
+    image: "/images/hero-home-decor.jpg",
+    tag: "SOMETHING FOR EVERYONE",
+    title: "Make Every",
+    highlight: "Moment Special.",
+    description:
+      "From everyday essentials to little things that make you smile, discover products that make life more beautiful.",
+    buttonText: "Discover More",
+  },
+];
+
 const categories = [
-  { name: "FASHION", icon: "♧", category: "Fashion" },
-  { name: "ELECTRONICS", icon: "♬", category: "Electronics" },
-  { name: "HOME & LIVING", icon: "⌂", category: "Home & Living" },
-  { name: "BEAUTY & CARE", icon: "❀", category: "Beauty" },
-  { name: "BOOKS & STATIONERY", icon: "▤", category: "Books" },
-  { name: "SPORTS & FITNESS", icon: "⚒", category: "Sports" },
-  { name: "Toys & Games", icon: "♟", category: "Toys & Games" },
-  { name: "Gift & More", icon: "🎁", category: "Gift & More" },
+  {
+    name: "Electronics",
+    icon: "💻",
+    description: "Tech and gadgets",
+  },
+  {
+    name: "Fashion",
+    icon: "👕",
+    description: "Style your way",
+  },
+  {
+    name: "Home & Living",
+    icon: "🏡",
+    description: "Make it feel like home",
+  },
+  {
+    name: "Beauty",
+    icon: "✨",
+    description: "Beauty essentials",
+  },
+  {
+    name: "Sports",
+    icon: "⚽",
+    description: "Move and perform",
+  },
+  {
+    name: "Books",
+    icon: "📚",
+    description: "Stories and knowledge",
+  },
 ];
 
 export default function HomePage() {
+  const navigate = useNavigate();
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  // Automatically change the hero slide every 5 seconds.
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % slides.length);
+    }, 5000);
+
+    return () => window.clearInterval(interval);
+  }, []);
+
+  const nextSlide = () => {
+    setActiveSlide((current) => (current + 1) % slides.length);
+  };
+
+  const previousSlide = () => {
+    setActiveSlide(
+      (current) => (current - 1 + slides.length) % slides.length
+    );
+  };
+
+  // Five products for the trending carousel.
   const trending = products.slice(0, 5);
 
   return (
-    <div className="site-shell page-home">
+    <div className="page-home">
       <Navbar />
 
-      <main className="page-content">
+      <main className="home-content">
 
         {/* HERO SECTION */}
+
         <section className="home-hero">
-          <div
-            className="home-hero-main"
-            style={{
-              backgroundImage:
-                "url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1400')",
-            }}
-          >
-            <div className="hero-copy">
-              <h1>
-                A Sustainable
-                <br />
-                Lifestyle Marketplace
-              </h1>
+          <div className="home-hero-main">
 
-              <p>
-                DISCOVER UNIQUE PRODUCTS FROM TRUSTED VENDORS
-              </p>
+            <div className="home-hero-slides">
+              <div
+                className="home-hero-track"
+                style={{
+                  transform: `translateX(-${activeSlide * 100}%)`,
+                }}
+              >
+                {slides.map((slide) => (
+                  <div
+                    className="home-hero-slide"
+                    key={slide.image}
+                  >
+                    <img
+                      src={slide.image}
+                      alt={slide.title}
+                      className="home-hero-slide-image"
+                    />
 
-              <p>
-                ACROSS FASHION, HOME, BEAUTY, TECH AND MORE.
-              </p>
+                    <div className="home-hero-image-overlay" />
 
-              <div className="hero-buttons">
-                <Link to="/shop" className="alo-button dark">
-                  SHOP NOW →
-                </Link>
+                    <div className="hero-copy">
+                      <span className="hero-tag">
+                        {slide.tag}
+                      </span>
 
-                <Link to="/vendors" className="alo-button">
-                  EXPLORE VENDORS
-                </Link>
+                      <h1>
+                        {slide.title}
+                        <br />
+                        <span>{slide.highlight}</span>
+                      </h1>
+
+                      <p>{slide.description}</p>
+
+                      <button
+                        className="hero-button"
+                        onClick={() => navigate("/products")}
+                      >
+                        {slide.buttonText}
+                        <ArrowRight size={18} />
+                      </button>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
+
+            {/* SLIDER ARROWS */}
+
+            <button
+              type="button"
+              className="hero-arrow hero-arrow-left"
+              onClick={previousSlide}
+              aria-label="Previous slide"
+            >
+              <ChevronLeft size={22} />
+            </button>
+
+            <button
+              type="button"
+              className="hero-arrow hero-arrow-right"
+              onClick={nextSlide}
+              aria-label="Next slide"
+            >
+              <ChevronRight size={22} />
+            </button>
+
+            {/* SLIDER DOTS */}
+
+            <div className="hero-dots">
+              {slides.map((slide, index) => (
+                <button
+                  type="button"
+                  key={slide.image}
+                  className={`hero-dot ${
+                    activeSlide === index ? "active" : ""
+                  }`}
+                  onClick={() => setActiveSlide(index)}
+                  aria-label={`Go to slide ${index + 1}`}
+                />
+              ))}
+            </div>
+
           </div>
 
-          <div className="hero-benefits">
+          {/* BENEFITS */}
+
+          <aside className="hero-benefits">
+
             <div className="benefit">
-              <span className="benefit-icon">♧</span>
+              <div className="benefit-icon">
+                <Truck size={22} />
+              </div>
               <div>
-                <strong>Multi-Vendor</strong>
-                <small>Shop from verified sellers</small>
+                <strong>Free Delivery</strong>
+                <small>On eligible orders</small>
               </div>
             </div>
 
             <div className="benefit">
-              <span className="benefit-icon">♢</span>
+              <div className="benefit-icon">
+                <ShieldCheck size={22} />
+              </div>
               <div>
-                <strong>Secure Payments</strong>
-                <small>Safe and trusted transactions</small>
+                <strong>Secure Shopping</strong>
+                <small>Safe and secure payments</small>
               </div>
             </div>
 
             <div className="benefit">
-              <span className="benefit-icon">♧</span>
-              <div>
-                <strong>Fast Delivery</strong>
-                <small>Across India</small>
+              <div className="benefit-icon">
+                <RefreshCw size={22} />
               </div>
-            </div>
-
-            <div className="benefit">
-              <span className="benefit-icon">↻</span>
               <div>
                 <strong>Easy Returns</strong>
-                <small>Hassle-free shopping</small>
+                <small>Hassle-free returns</small>
               </div>
             </div>
-          </div>
+
+            <div className="benefit">
+              <div className="benefit-icon">
+                <Headphones size={22} />
+              </div>
+              <div>
+                <strong>Customer Support</strong>
+                <small>We're here to help</small>
+              </div>
+            </div>
+
+          </aside>
         </section>
 
-        {/* CATEGORY SECTION */}
-        <section className="category-strip">
-          {categories.map((category) => (
-            <Link
-              to={`/shop?category=${encodeURIComponent(category.category)}`}
-              className="category-tile"
-              key={category.name}
-            >
-              <span className="category-icon">
-                {category.icon}
+        {/* SHOP BY CATEGORY */}
+
+        <section className="category-section">
+
+          <div className="store-section-heading">
+            <div>
+              <span className="section-eyebrow">
+                EXPLORE OUR COLLECTION
               </span>
 
-              <span>{category.name}</span>
-            </Link>
-          ))}
-        </section>
+              <h2>Shop by Category</h2>
 
-        {/* TRENDING PRODUCTS */}
-        <section className="trending-section">
-          <div className="section-heading">
-            <h2>🌿 Trending This Week</h2>
+              <p>
+                Find exactly what you're looking for.
+              </p>
+            </div>
 
-            <Link to="/shop" className="view-all">
-              View All →
+            <Link to="/products" className="view-all-link">
+              View All <ArrowRight size={16} />
             </Link>
           </div>
 
-          <div className="trending-row">
-            {trending.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                buttonLabel="ADD TO CART"
-              />
+          <div className="category-strip">
+            {categories.map((category) => (
+              <Link
+                to={`/products?category=${encodeURIComponent(category.name)}`}
+                className="category-tile"
+                key={category.name}
+              >
+                <span className="category-icon">
+                  {category.icon}
+                </span>
+
+                <h3>{category.name}</h3>
+
+                <p>{category.description}</p>
+
+                <span className="category-arrow">
+                  <ArrowRight size={16} />
+                </span>
+              </Link>
             ))}
           </div>
 
-          {trending.length === 0 && (
-            <p className="empty-products">
-              Products will appear here soon.
-            </p>
-          )}
+        </section>
+
+        {/* TRENDING PRODUCTS */}
+
+        <section className="trending-section">
+
+          <div className="store-section-heading">
+            <div>
+              <span className="section-eyebrow">
+                POPULAR RIGHT NOW
+              </span>
+
+              <h2>Trending This Week</h2>
+
+              <p>
+                Discover products everyone's talking about.
+              </p>
+            </div>
+
+            <Link to="/products" className="view-all-link">
+              View All <ArrowRight size={16} />
+            </Link>
+          </div>
+
+          <TrendingCarousel products={trending} />
+
         </section>
 
       </main>

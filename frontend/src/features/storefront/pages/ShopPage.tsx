@@ -1,187 +1,172 @@
 
 import { useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { SlidersHorizontal, LayoutGrid, List } from "lucide-react";
 import Navbar from "../../../components/Navbar";
 import Footer from "../../../components/Footer";
 import ProductCard from "../../../components/ProductCard";
-import { products } from "../../../data/products";
-
-const categories = [
-  { name: "Electronics", icon: "▣" },
-  { name: "Fashion", icon: "⌂" },
-  { name: "Home & Living", icon: "⌂" },
-  { name: "Beauty", icon: "♧" },
-  { name: "Sports", icon: "⚒" },
-  { name: "Books", icon: "▤" },
-];
+import { products, categories } from "../../../data/products";
 
 export default function ShopPage() {
-  const [params, setParams] = useSearchParams();
-
-  const [category, setCategory] = useState(
-    params.get("category") || "All"
-  );
-  const [sort, setSort] = useState("default");
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [sortBy, setSortBy] = useState("featured");
+  const [search, setSearch] = useState("");
   const [view, setView] = useState<"grid" | "list">("grid");
 
   const filteredProducts = useMemo(() => {
     let result = [...products];
 
-    if (category !== "All") {
+    if (selectedCategory !== "All") {
       result = result.filter(
-        (product) =>
-          product.category.toLowerCase() === category.toLowerCase()
+        (product) => product.category === selectedCategory
       );
     }
 
-    const search = params.get("search");
-    if (search) {
+    if (search.trim()) {
       result = result.filter((product) =>
-        `${product.name} ${product.category} ${product.description}`
-          .toLowerCase()
-          .includes(search.toLowerCase())
+        product.name.toLowerCase().includes(search.toLowerCase())
       );
     }
 
-    if (sort === "low") {
+    if (sortBy === "low-high") {
       result.sort((a, b) => a.price - b.price);
-    } else if (sort === "high") {
+    } else if (sortBy === "high-low") {
       result.sort((a, b) => b.price - a.price);
-    } else if (sort === "rating") {
+    } else if (sortBy === "rating") {
       result.sort((a, b) => b.rating - a.rating);
+    } else if (sortBy === "newest") {
+      result.sort(
+        (a, b) => Number(Boolean(b.isNew)) - Number(Boolean(a.isNew))
+      );
     }
 
     return result;
-  }, [category, sort, params]);
-
-  function chooseCategory(value: string) {
-    setCategory(value);
-
-    const next = new URLSearchParams(params);
-    if (value === "All") next.delete("category");
-    else next.set("category", value);
-
-    setParams(next);
-  }
+  }, [selectedCategory, sortBy, search]);
 
   return (
-    <div className="site-shell page-shop">
+    <div className="storefront-page">
       <Navbar />
 
-      <main className="page-content">
-        <section
-          className="shop-banner"
-          style={{
-            backgroundImage:
-              "url('https://images.unsplash.com/photo-1544816155-12df9643f363?w=1400')",
-          }}
-        >
+      <main className="store-container shop-page-content">
+        <div className="store-section-heading">
           <div>
-            <h1>Shop Our Products</h1>
-            <p>Discover amazing products from trusted vendors</p>
-            <Link to="/shop" className="alo-button">SHOP NOW →</Link>
+            <span className="store-eyebrow">THE COLLECTION</span>
+            <h1>Shop All Products</h1>
+            <p>Discover something you'll love.</p>
           </div>
-        </section>
 
-        <section className="shop-layout">
-          <aside className="category-sidebar">
-            <h2 className="sidebar-title">CATEGORIES</h2>
+          <span className="store-result-count">
+            {filteredProducts.length} products
+          </span>
+        </div>
 
-            <ul className="sidebar-list">
-              <li>
-                <a
-                  href="#all"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    chooseCategory("All");
-                  }}
+        <div className="shop-toolbar">
+          <div className="shop-search">
+            <input
+              type="search"
+              placeholder="Search products..."
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+          </div>
+
+          <div className="shop-toolbar-right">
+            <label className="sort-control">
+              <SlidersHorizontal size={17} />
+              <select
+                value={sortBy}
+                onChange={(event) => setSortBy(event.target.value)}
+              >
+                <option value="featured">Featured</option>
+                <option value="newest">Newest first</option>
+                <option value="low-high">Price: Low to High</option>
+                <option value="high-low">Price: High to Low</option>
+                <option value="rating">Top rated</option>
+              </select>
+            </label>
+
+            <button
+              className={`view-button ${view === "grid" ? "active" : ""}`}
+              onClick={() => setView("grid")}
+              aria-label="Grid view"
+              type="button"
+            >
+              <LayoutGrid size={18} />
+            </button>
+
+            <button
+              className={`view-button ${view === "list" ? "active" : ""}`}
+              onClick={() => setView("list")}
+              aria-label="List view"
+              type="button"
+            >
+              <List size={18} />
+            </button>
+          </div>
+        </div>
+
+        <div className="shop-layout">
+          <aside className="shop-sidebar">
+            <h3>Categories</h3>
+
+            <button
+              className={`category-filter ${
+                selectedCategory === "All" ? "selected" : ""
+              }`}
+              onClick={() => setSelectedCategory("All")}
+              type="button"
+            >
+              All Products <span>{products.length}</span>
+            </button>
+
+            {categories.map((category) => {
+              const count = products.filter(
+                (product) => product.category === category.name
+              ).length;
+
+              return (
+                <button
+                  key={category.name}
+                  className={`category-filter ${
+                    selectedCategory === category.name ? "selected" : ""
+                  }`}
+                  onClick={() => setSelectedCategory(category.name)}
+                  type="button"
                 >
-                  <span>▦</span> ALL PRODUCTS
-                </a>
-              </li>
-
-              {categories.map((item) => (
-                <li key={item.name}>
-                  <a
-                    href={`#${item.name}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      chooseCategory(item.name);
-                    }}
-                  >
-                    <span>{item.icon}</span>
-                    {item.name.toUpperCase()}
-                  </a>
-                </li>
-              ))}
-            </ul>
+                  {category.name}
+                  <span>{count}</span>
+                </button>
+              );
+            })}
           </aside>
 
-          <div>
-            <div className="shop-toolbar">
-              <select
-                className="sort-select"
-                value={sort}
-                onChange={(e) => setSort(e.target.value)}
-                aria-label="Sort products"
-              >
-                <option value="default">SORT BY: POPULARITY</option>
-                <option value="low">PRICE: LOW TO HIGH</option>
-                <option value="high">PRICE: HIGH TO LOW</option>
-                <option value="rating">TOP RATED</option>
-              </select>
-
-              <button
-                type="button"
-                className="view-toggle"
-                onClick={() => setView("grid")}
-                aria-label="Grid view"
-                aria-pressed={view === "grid"}
-              >
-                ▦
-              </button>
-
-              <button
-                type="button"
-                className="view-toggle"
-                onClick={() => setView("list")}
-                aria-label="List view"
-                aria-pressed={view === "list"}
-              >
-                ☷
-              </button>
-            </div>
-
-            {filteredProducts.length ? (
-              <div
-                className="product-grid"
-                style={
-                  view === "list"
-                    ? { gridTemplateColumns: "1fr" }
-                    : undefined
-                }
-              >
-                {filteredProducts.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                  />
-                ))}
-              </div>
+          <section
+            className={`store-product-grid ${
+              view === "list" ? "list-view" : ""
+            }`}
+          >
+            {filteredProducts.length > 0 ? (
+              filteredProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))
             ) : (
-              <div className="empty-state">
-                <h2>No products found</h2>
-                <p>Try selecting a different category.</p>
+              <div className="store-empty-state">
+                <h3>No products found</h3>
+                <p>Try another search or select a different category.</p>
+
                 <button
-                  className="alo-button"
-                  onClick={() => chooseCategory("All")}
+                  className="store-primary-button"
+                  onClick={() => {
+                    setSearch("");
+                    setSelectedCategory("All");
+                  }}
+                  type="button"
                 >
-                  Show All Products
+                  Clear filters
                 </button>
               </div>
             )}
-          </div>
-        </section>
+          </section>
+        </div>
       </main>
 
       <Footer />

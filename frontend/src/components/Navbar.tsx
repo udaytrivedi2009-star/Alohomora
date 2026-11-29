@@ -9,11 +9,11 @@ import {
   Heart,
   LogOut,
   Store,
+  Leaf,
 } from "lucide-react";
 
 import { useShop } from "../store/ShopContext";
 import { useAuth } from "../store/AuthContext";
-import ScrollReveal from "./ScrollReveal";
 
 export default function Navbar() {
   const { cartCount, wishlist } = useShop();
@@ -22,11 +22,12 @@ export default function Navbar() {
   const [search, setSearch] = useState("");
   const navigate = useNavigate();
 
-  const handleSearch = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const handleSearch = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const query = search.trim();
 
-    if (search.trim()) {
-      navigate(`/products?search=${encodeURIComponent(search.trim())}`);
+    if (query) {
+      navigate(`/products?search=${encodeURIComponent(query)}`);
     }
   };
 
@@ -36,117 +37,115 @@ export default function Navbar() {
   };
 
   return (
-    <>
-      <ScrollReveal />
+    <header className="alo-header">
+      {/* Announcement strip */}
+      <div className="alo-top-strip">
+        <span>
+          <Leaf size={13} />
+          Thoughtful finds for everyday living
+        </span>
+        <span>Discover. Shop. Enjoy.</span>
+      </div>
 
-      <header className="site-header">
-        <div className="header-top">
-          <Link to="/" className="brand" aria-label="Alohomora Home">
-            <div className="brand-mark">
-              <Store size={27} />
-            </div>
+      {/* Main header */}
+      <div className="alo-header-main">
+        <Link to="/" className="alo-brand" aria-label="Alohomora Home">
+          <span className="alo-brand-icon">
+            <Store size={27} />
+          </span>
 
-            <div className="brand-copy">
-              <h2 className="brand-name">Alohomora</h2>
-              <p className="brand-tagline">Multi-Vendor Marketplace</p>
-            </div>
+          <span className="alo-brand-copy">
+            <strong>Alohomora</strong>
+            <small>Multi-Vendor Marketplace</small>
+          </span>
+        </Link>
+
+        <form className="alo-search" onSubmit={handleSearch}>
+          <Search size={19} />
+
+          <input
+            type="search"
+            placeholder="Search for products, brands, or vendors..."
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            aria-label="Search products, brands, or vendors"
+          />
+
+          <button type="submit">Search</button>
+        </form>
+
+        <div className="alo-header-actions">
+          <Link
+            to="/wishlist"
+            className="alo-action"
+            aria-label="Wishlist"
+            title="Wishlist"
+          >
+            <Heart size={22} />
+            {wishlist.length > 0 && (
+              <span className="alo-count">{wishlist.length}</span>
+            )}
           </Link>
 
-          <form className="search-box" onSubmit={handleSearch}>
-            <Search size={19} />
-
-            <input
-              type="search"
-              placeholder="Search for products, brands, or vendors..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-          </form>
-
-          <div className="header-actions">
-            <Link
-              to="/wishlist"
-              className="header-action"
-              aria-label="Wishlist"
-              title="Wishlist"
-            >
-              <Heart size={22} />
-
-              {wishlist.length > 0 && (
-                <span className="cart-count">{wishlist.length}</span>
-              )}
-            </Link>
-
-            <Link
-              to="/cart"
-              className="header-action"
-              aria-label="Shopping Cart"
-              title="Shopping Cart"
-            >
-              <ShoppingCart size={22} />
-
-              {cartCount > 0 && (
-                <span className="cart-count">{cartCount}</span>
-              )}
-            </Link>
-
-            <Link
-              to={isAuthenticated ? "/profile" : "/login"}
-              className="header-action"
-              aria-label="My Account"
-              title={isAuthenticated ? user?.name || "Account" : "Login"}
-            >
-              <UserRound size={22} />
-            </Link>
-
-            {isAuthenticated && (
-              <button
-                type="button"
-                className="header-action"
-                onClick={handleLogout}
-                title="Logout"
-                aria-label="Logout"
-              >
-                <LogOut size={19} />
-              </button>
-            )}
-          </div>
-        </div>
-
-        <nav className="main-nav">
-          <button
-            type="button"
-            className="category-menu"
-            onClick={() => navigate("/shop")}
+          <Link
+            to="/cart"
+            className="alo-action"
+            aria-label="Shopping cart"
+            title="Shopping cart"
           >
-            ☰ Categories
-          </button>
+            <ShoppingCart size={23} />
+            {cartCount > 0 && (
+              <span className="alo-count">{cartCount}</span>
+            )}
+          </Link>
 
-          <div className="nav-links">
-            <NavLink to="/" end>
-              Home
-            </NavLink>
+          <Link
+            to={isAuthenticated ? "/profile" : "/login"}
+            className="alo-action alo-account"
+            aria-label="My account"
+            title={isAuthenticated ? user?.name || "Account" : "Login"}
+          >
+            <UserRound size={22} />
+            <span>
+              {isAuthenticated ? user?.name || "Account" : "Login"}
+            </span>
+          </Link>
 
-            <NavLink to="/shop">
-              Shop
-            </NavLink>
+          {isAuthenticated && (
+            <button
+              type="button"
+              className="alo-action alo-logout"
+              onClick={handleLogout}
+              title="Logout"
+              aria-label="Logout"
+            >
+              <LogOut size={19} />
+            </button>
+          )}
+        </div>
+      </div>
 
-            <NavLink to="/vendors">
-              Vendors
-            </NavLink>
+      {/* Navigation */}
+      <nav className="alo-navigation" aria-label="Main navigation">
+        <button
+          type="button"
+          className="alo-category-button"
+          onClick={() => navigate("/shop")}
+        >
+          <span>☰</span>
+          Categories
+        </button>
 
-            <NavLink to="/deals">
-              Deals
-            </NavLink>
-
-            <NavLink to="/new-arrivals">
-              New Arrivals
-            </NavLink>
-
-            <a href="/#about">About</a>
-          </div>
-        </nav>
-      </header>
-    </>
+        <div className="alo-nav-links">
+          <NavLink to="/" end>Home</NavLink>
+          <NavLink to="/shop">Shop</NavLink>
+          <NavLink to="/vendors">Vendors</NavLink>
+          <NavLink to="/deals">Deals</NavLink>
+          <NavLink to="/new-arrivals">New Arrivals</NavLink>
+          <NavLink to="/about">About</NavLink>
+          <NavLink to="/orders">My Orders</NavLink>
+        </div>
+      </nav>
+    </header>
   );
 }

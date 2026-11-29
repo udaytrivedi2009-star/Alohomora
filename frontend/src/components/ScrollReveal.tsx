@@ -2,65 +2,129 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-const revealSelectors = [
-  ".page-content > section",
-  ".product-card",
-  ".trending-card",
+const REVEAL_SELECTORS = [
+  /* Homepage */
+  ".home-content > section",
+  ".home-hero",
+  ".hero-benefits",
+  ".category-section",
+  ".category-strip",
   ".category-tile",
-  ".benefit",
+  ".trending-section",
+  ".trending-card",
+
+  /* Shop, Deals and Arrivals */
+  ".storefront-page .store-container",
+  ".storefront-page .store-section-heading",
+  ".storefront-page .shop-toolbar",
+  ".storefront-page .shop-layout",
+  ".storefront-page .shop-sidebar",
+  ".storefront-page .store-product-grid > *",
+  ".storefront-page .deals-grid > *",
+  ".storefront-page .arrivals-layout > *",
+  ".storefront-page .arrivals-layout .product-grid > *",
+  ".storefront-page .product-card",
+
+  /* Other storefront sections */
+  ".page-content > section",
+  ".page-content > div",
+  ".store-section",
+  ".vendor-showcase",
+  ".vendor-intro",
+  ".vendor-search",
+  ".vendor-results-heading",
   ".vendor-card",
-  ".become-vendor",
-  ".shop-toolbar",
-  ".category-sidebar",
+  ".vendor-apply-section",
+
+  /* About page */
+  ".about-hero",
+  ".about-section",
+  ".about-values",
+  ".about-value-card",
 ];
 
 export default function ScrollReveal() {
   const location = useLocation();
 
   useEffect(() => {
-    const elements = document.querySelectorAll<HTMLElement>(
-      revealSelectors.join(",")
-    );
+    const selector = REVEAL_SELECTORS.join(",");
+    const observed = new WeakSet<Element>();
 
-    if (!("IntersectionObserver" in window)) {
-      elements.forEach((element) => {
-        element.classList.add("alo-reveal-visible");
+    let observer: IntersectionObserver | null = null;
+
+    const revealImmediately = (element: HTMLElement) => {
+      element.classList.remove("alo-reveal");
+      element.classList.add("alo-reveal-visible");
+    };
+
+    const observeElements = (root: ParentNode = document) => {
+      const elements = root.querySelectorAll<HTMLElement>(selector);
+
+      elements.forEach((element, index) => {
+        if (observed.has(element)) return;
+
+        observed.add(element);
+
+        if (!observer) {
+          revealImmediately(element);
+          return;
+        }
+
+        element.classList.remove("alo-reveal-visible");
+        element.classList.add("alo-reveal");
+
+        element.style.setProperty(
+          "--alo-reveal-delay",
+          `${(index % 5) * 65}ms`
+        );
+
+        observer.observe(element);
       });
-      return;
+    };
+
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("alo-reveal-visible");
+              observer?.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.06,
+          rootMargin: "0px 0px -35px 0px",
+        }
+      );
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const element = entry.target as HTMLElement;
+    observeElements();
 
-          if (entry.isIntersecting) {
-            element.classList.add("alo-reveal-visible");
-          } else {
-            element.classList.remove("alo-reveal-visible");
+    const mutationObserver = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        mutation.addedNodes.forEach((node) => {
+          if (node instanceof HTMLElement) {
+            if (node.matches(selector)) {
+              observeElements(node.parentElement ?? document);
+            } else {
+              observeElements(node);
+            }
           }
         });
-      },
-      {
-        threshold: 0.08,
-        rootMargin: "0px 0px -35px 0px",
-      }
-    );
-
-    elements.forEach((element, index) => {
-      element.classList.add("alo-reveal");
-
-      // Small stagger between nearby cards.
-      element.style.setProperty(
-        "--alo-reveal-delay",
-        `${(index % 5) * 75}ms`
-      );
-
-      observer.observe(element);
+      });
     });
 
-    return () => observer.disconnect();
-  }, [location.pathname]);
+    mutationObserver.observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
+
+    return () => {
+      mutationObserver.disconnect();
+      observer?.disconnect();
+    };
+  }, [location.pathname, location.search]);
 
   return null;
 }

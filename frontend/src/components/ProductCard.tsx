@@ -1,6 +1,6 @@
 
 import { Link } from "react-router-dom";
-import { Heart } from "lucide-react";
+import { Heart, Star } from "lucide-react";
 import type { Product } from "../types";
 import { useShop } from "../store/ShopContext";
 
@@ -45,10 +45,12 @@ export default function ProductCard({
 
   return (
     <article className="product-card">
-      <div className="product-image-wrap">
-        <Link to={`/products/${product.id}`}>
+      <div className="product-card-image">
+        <Link
+          to={`/products/${product.id}`}
+          className="product-image-link"
+        >
           <img
-            className="product-image"
             src={product.image}
             alt={product.name}
             loading="lazy"
@@ -56,12 +58,18 @@ export default function ProductCard({
         </Link>
 
         {product.isNew && (
-          <span className="product-badge">NEW</span>
+          <span className="product-new-badge">NEW</span>
+        )}
+
+        {discount > 0 && (
+          <span className="product-discount-badge">
+            -{discount}%
+          </span>
         )}
 
         <button
           type="button"
-          className={`favorite-button ${saved ? "is-favorite" : ""}`}
+          className={`wishlist-heart ${saved ? "active" : ""}`}
           onClick={toggleWishlist}
           aria-label={
             saved ? "Remove from wishlist" : "Add to wishlist"
@@ -69,26 +77,38 @@ export default function ProductCard({
           title={saved ? "Remove from wishlist" : "Add to wishlist"}
         >
           <Heart
-            size={20}
+            size={19}
             fill={saved ? "currentColor" : "none"}
           />
         </button>
       </div>
 
       <div className="product-card-content">
-        <Link to={`/products/${product.id}`}>
-          <h3>{product.name}</h3>
+        <span className="product-card-category">
+          {product.category}
+        </span>
+
+        <Link
+          to={`/products/${product.id}`}
+          className="product-card-title"
+        >
+          {product.name}
         </Link>
 
-        <div className="price-line">
+        <div className="product-card-rating">
+          <Star size={15} fill="currentColor" />
+          <span>{product.rating.toFixed(1)}</span>
+        </div>
+
+        <div className="product-card-price">
           <strong>
             ₹{product.price.toLocaleString("en-IN")}
           </strong>
 
           {product.oldPrice && (
-            <span className="old-price">
+            <del>
               ₹{product.oldPrice.toLocaleString("en-IN")}
-            </span>
+            </del>
           )}
 
           {discount > 0 && (
@@ -96,23 +116,21 @@ export default function ProductCard({
           )}
         </div>
 
-        <div className="product-card-actions">
-          <button
-            type="button"
-            className={`alo-button add-to-cart-button ${
-              isAdded ? "is-added" : ""
-            }`}
-            onClick={() => addToCart(product)}
-            disabled={product.stock === 0 || isAdded}
-            aria-live="polite"
-          >
-            {product.stock === 0
-              ? "OUT OF STOCK"
-              : isAdded
-                ? "ADDED TO CART ✓"
-                : buttonLabel}
-          </button>
-        </div>
+        <button
+          type="button"
+          className={`alo-button add-to-cart-button ${
+            isAdded ? "is-added" : ""
+          }`}
+          onClick={() => addToCart(product)}
+          disabled={product.stock === 0 || isAdded}
+          aria-live="polite"
+        >
+          {product.stock === 0
+            ? "OUT OF STOCK"
+            : isAdded
+              ? "ADDED TO CART ✓"
+              : buttonLabel}
+        </button>
       </div>
     </article>
   );

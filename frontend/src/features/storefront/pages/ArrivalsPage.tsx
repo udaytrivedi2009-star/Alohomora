@@ -1,67 +1,50 @@
 
-import { Link } from "react-router-dom";
 import Navbar from "../../../components/Navbar";
 import Footer from "../../../components/Footer";
 import ProductCard from "../../../components/ProductCard";
+import PageBanner from "../../../components/PageBanner";
 import { products } from "../../../data/products";
 
 export default function ArrivalsPage() {
-  const arrivals = products.filter((product) => product.isNew);
+  const newProducts = products.filter((product) => product.isNew);
 
   return (
-    <div className="site-shell page-arrivals">
+    <div className="storefront-page arrivals-page">
       <Navbar />
 
-      <main className="page-content">
-        <section className="arrivals-heading">
-          <div className="arrivals-title">
-            <span className="arrivals-star">★</span>
+      <PageBanner
+        eyebrow="JUST ARRIVED"
+        title="Fresh Finds, Fresh Feelings"
+        description="Meet the latest additions to our collection. Discover something new for your everyday life."
+        buttonText="Shop New Arrivals"
+        buttonLink="#new-arrivals"
+      />
 
-            <div>
-              <h1>New Arrivals</h1>
-              <p>Be the first to shop our latest collection</p>
-            </div>
+      <main className="store-container" id="new-arrivals">
+        <div className="store-section-heading">
+          <div>
+            <span className="store-eyebrow">THE LATEST EDIT</span>
+            <h2>New Arrivals</h2>
+            <p>Fresh additions, selected with care.</p>
           </div>
 
-          <Link to="/shop" className="alo-button">
-            View All →
-          </Link>
-        </section>
+          <span className="store-result-count">
+            {newProducts.length} products
+          </span>
+        </div>
 
-        <section className="arrivals-layout">
-          <div className="arrivals-feature">
-            <img
-              src="https://images.unsplash.com/photo-1607082349566-187342175e2f?w=900"
-              alt="Alohomora shopping collection"
-            />
+        {newProducts.length > 0 ? (
+          <div className="store-product-grid">
+            {newProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
           </div>
-
-          <div className="product-grid">
-            {arrivals.length > 0 ? (
-              arrivals.slice(0, 6).map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  showWishlist
-                />
-              ))
-            ) : (
-              <div
-                style={{
-                  gridColumn: "1 / -1",
-                  padding: 40,
-                  textAlign: "center",
-                }}
-              >
-                <h2>New products are coming soon!</h2>
-                <p>Explore our existing collection in the meantime.</p>
-                <Link to="/shop" className="alo-button">
-                  Shop Now
-                </Link>
-              </div>
-            )}
+        ) : (
+          <div className="store-empty-state">
+            <h3>New arrivals coming soon</h3>
+            <p>We're working on bringing you something special.</p>
           </div>
-        </section>
+        )}
       </main>
 
       <Footer />

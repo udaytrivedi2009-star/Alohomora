@@ -1,31 +1,68 @@
 
-import { Leaf } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Leaf, ArrowRight } from "lucide-react";
 
 interface PageBannerProps {
-  eyebrow?: string;
+  eyebrow: string;
   title: string;
   description: string;
+  buttonText?: string;
+  buttonLink?: string;
 }
 
 export default function PageBanner({
-  eyebrow = "ALOHoMORA COLLECTION",
+  eyebrow,
   title,
   description,
+  buttonText,
+  buttonLink,
 }: PageBannerProps) {
+  const handleBannerClick = (
+    event: React.MouseEvent<HTMLAnchorElement>
+  ) => {
+    if (!buttonLink?.startsWith("#")) return;
+
+    const targetId = buttonLink.substring(1);
+    const targetElement = document.getElementById(targetId);
+
+    if (targetElement) {
+      event.preventDefault();
+
+      targetElement.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+
+      window.history.replaceState(
+        null,
+        "",
+        `${window.location.pathname}${window.location.search}${buttonLink}`
+      );
+    }
+  };
+
   return (
-    <section className="alo-page-banner">
-      <div className="alo-banner-content">
-        <span className="alo-banner-eyebrow">
+    <section className="store-page-banner">
+      <div className="store-page-banner-content">
+        <span className="store-eyebrow">
           <Leaf size={15} />
           {eyebrow}
         </span>
 
         <h1>{title}</h1>
-        <p>{description}</p>
-      </div>
 
-      <div className="alo-banner-decoration" aria-hidden="true">
-        <Leaf size={105} strokeWidth={0.8} />
+        <p>{description}</p>
+
+        {buttonText && buttonLink && (
+          <Link
+            to={buttonLink}
+            onClick={handleBannerClick}
+            className="store-primary-button banner-button"
+          >
+            {buttonText}
+            <ArrowRight size={17} />
+          </Link>
+        )}
       </div>
     </section>
   );
