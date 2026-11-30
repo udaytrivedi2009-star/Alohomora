@@ -1,34 +1,56 @@
-# Alhohomora – Vendor Portal UI Design
-This folder contains all Vendor UI/UX design screenshots for the Alohomora Marketplace project.
+# Alohomora — Vendor Portal UI Design
+
 ## Overview
-This folder contains UI reference images for the Alhohomora Vendor Portal. The designs show the main vendor-side screens used to manage a store, products, customer orders, inventory, and sales performance.
 
-## Screens Included
+This folder contains all Vendor UI/UX design screenshots for the **Alohomora Marketplace** project. These screens define the vendor portal interface, store management views, product and order workflows, and supporting operational pages across 8 screens.
 
-| Image | Page | Description |
-|---|---|---|
-| v1.png | Dashboard | Store overview with sales summary, order count, product count, shop rating, sales chart, and recent orders. |
-| v2.png | My Store | Store profile and details, store status, and key store statistics. |
-| v3.png | Products | Product listing with product images, names, prices, stock status, and edit/delete actions. |
-| v4.png | Orders | Order list with order IDs, products, customers, amounts, status, dates, and view actions. |
-| v5.png | Inventory | Stock overview with product SKUs, stock quantities, low-stock indicators, and update actions. |
-| v6.png | Analytics | Store performance metrics, sales chart, top products, conversion rate, and average order value. |
+---
 
-## Folder Structure
+## Screen Overview
 
-```text
-vendor/
-├── README.md
-├── v1.png
-├── v2.png
-├── v3.png
-├── v4.png
-├── v5.png
-└── v6.png
-```
+| # | Screen Title | File Name | Description |
+| :--- | :--- | :--- | :--- |
+| 1 | **Vendor Screen 1** | `v1.png` | Vendor portal UI design screen (`v1.png`) for the Alohomora Marketplace. |
+| 2 | **Vendor Screen 2** | `v2.png` | Vendor portal UI design screen (`v2.png`) for the Alohomora Marketplace. |
+| 3 | **Vendor Screen 3** | `v3.png` | Vendor portal UI design screen (`v3.png`) for the Alohomora Marketplace. |
+| 4 | **Vendor Screen 4** | `v4.png` | Vendor portal UI design screen (`v4.png`) for the Alohomora Marketplace. |
+| 5 | **Vendor Screen 5** | `v5.png` | Vendor portal UI design screen (`v5.png`) for the Alohomora Marketplace. |
+| 6 | **Vendor Screen 6** | `v6.png` | Vendor portal UI design screen (`v6.png`) for the Alohomora Marketplace. |
+| 7 | **Vendor Screen 7** | `v7.png` | Vendor portal UI design screen (`v7.png`) for the Alohomora Marketplace. |
+| 8 | **Vendor Screen 8** | `v8.png` | Vendor portal UI design screen (`v8.png`) for the Alohomora Marketplace. |
 
-## Purpose
-These images are provided as visual references for designing or developing the vendor-side interface. Use them to maintain a consistent layout, navigation, colors, and page structure across the Vendor Portal.
+---
 
-## Note
-The PNG files are UI reference screenshots. They do not contain the actual application source code or functional implementation.
+## Design Previews
+
+### 1. Vendor Screen 1 (`v1.png`)
+![Vendor Screen 1](./v1.png)
+
+### 2. Vendor Screen 2 (`v2.png`)
+![Vendor Screen 2](./v2.png)
+
+### 3. Vendor Screen 3 (`v3.png`)
+![Vendor Screen 3](./v3.png)
+
+### 4. Vendor Screen 4 (`v4.png`)
+![Vendor Screen 4](./v4.png)
+
+### 5. Vendor Screen 5 (`v5.png`)
+![Vendor Screen 5](./v5.png)
+
+### 6. Vendor Screen 6 (`v6.png`)
+![Vendor Screen 6](./v6.png)
+
+### 7. Vendor Screen 7 (`v7.png`)
+![Vendor Screen 7](./v7.png)
+
+### 8. Vendor Screen 8 (`v8.png`)
+![Vendor Screen 8](./v8.png)
+
+---
+
+## Design Highlights
+
+* **Consistent Vendor Interface:** Maintains uniform layout structure, navigation patterns, and visual hierarchy across all 8 screens (`v1.png`–`v8.png`).
+* **Complete Screen Coverage:** Documents full vendor portal flows from initial screens through `v7.png` and `v8.png`.
+* **Direct Visual Reference:** Embeds local screen previews alongside file mappings for quick design review and handoff.
