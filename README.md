@@ -12,7 +12,7 @@
 
 | Module | Folder | Included Design Assets | Focus Area |
 | :--- | :--- | :--- | :--- |
-| **Customer** | `./customer` | `arrivals.jpeg`, `deals.jpeg`, `shop.jpeg`, `vendors.jpeg` | Storefront browsing, new arrivals, deals, and vendor discovery |
+| **Customer** | `./customer` | `arrivals.jpeg`, `deals.jpeg`, `shop.jpeg`, `vendors.jpeg` ,`home.jpeg`| Storefront browsing, new arrivals, deals, and vendor discovery |
 | **Vendor** | `./Vendor` | `v1.png` – `v6.png` | Seller portal workflows, store operations, and management views |
 | **Admin** | `./Admin` | `admin.webp`, `customer.webp`, `vendor.webp`, `product.webp`, `store.webp`, `pending.webp`, `report.webp`, `LogOut.webp` | Platform governance, approvals, user/store controls, reports, and session management |
 
