@@ -1,32 +1,44 @@
-# Alhohomora – Customer UI/UX Design
+# Alohomora — Customer UI/UX Design
 
 ## Overview
-This folder contains the Customer-side UI/UX design screenshots for the Alhohomora website. These designs represent the main pages through which customers can explore the website, browse products, view deals, and discover vendors.
 
-## Screens Included
+This folder contains the Customer-side UI/UX design screenshots for the **Alohomora** website. These designs represent the main pages through which customers can explore the website, browse products, view deals, and discover vendors.
 
-| Image | Page | Description |
-|---|---|---|
-| home page.png | Home Page | Main landing page of the website. |
-| shop.jpeg | Shop Page | Displays products available for customers. |
-| arrivals.jpeg | New Arrivals | Displays newly added products. |
-| deals.jpeg | Deals Page | Displays available offers and special deals. |
-| vendors.jpeg | Vendors Page | Displays vendor information and available stores. |
+---
 
-## Folder Structure
+## Screen Overview
 
-```text
-customer/
-├── README.md
-├── home page.png
-├── shop.jpeg
-├── arrivals.jpeg
-├── deals.jpeg
-└── vendors.jpeg
-```
+| # | Screen Title | File Name | Description |
+| :--- | :--- | :--- | :--- |
+| 1 | **Customer Home Page** | `home.jpeg` | Main landing experience introducing the marketplace, featured sections, and core navigation to explore products and stores. |
+| 2 | **Shop Catalog Page** | `shop.jpeg` | Product browsing interface allowing customers to explore available items across categories and filter or sort options. |
+| 3 | **Deals Page** | `deals.jpeg` | Promotional offers and discounted items view highlighting special deals and savings opportunities for shoppers. |
+| 4 | **New Arrivals Page** | `arrivals.jpeg` | Showcase of newly added products and latest marketplace releases for customers checking fresh inventory. |
+| 5 | **Vendors Directory Page** | `vendors.jpeg` | Discovery view where customers can browse and explore registered sellers and storefronts on the platform. |
 
-## Purpose
-These images are provided as visual references for the Customer-side website design and development. They help maintain a consistent layout, styling, navigation, and user experience.
+---
 
-## Note
-These files contain UI/UX design reference screenshots and do not include the actual source code or functional implementation.
+## Design Previews
+
+### 1. Customer Home Page
+![Customer Home Page](./home.jpeg)
+
+### 2. Shop Catalog Page
+![Shop Catalog Page](./shop.jpeg)
+
+### 3. Deals Page
+![Deals Page](./deals.jpeg)
+
+### 4. New Arrivals Page
+![New Arrivals Page](./arrivals.jpeg)
+
+### 5. Vendors Directory Page
+![Vendors Directory Page](./vendors.jpeg)
+
+---
+
+## Layout & Navigation Highlights
+
+* **Customer-Focused Journey:** Connects home discovery, new arrivals, deals, shop browsing, and vendor exploration into a cohesive shopping flow.
+* **Clear Page Structure:** Separates key customer destinations (`home.jpeg`, `shop.jpeg`, `deals.jpeg`, `arrivals.jpeg`, `vendors.jpeg`) for straightforward navigation and UI consistency.
+* **Visual Documentation:** Embeds local design previews alongside screen descriptions for quick design review and implementation reference.
