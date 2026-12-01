@@ -1,29 +1,46 @@
 
 import { useState, type FormEvent } from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
-  ShoppingCart,
   Eye,
   EyeOff,
   Mail,
   LockKeyhole,
-  Package,
-  Sparkles,
+  ArrowRight,
+  Leaf,
+  ShieldCheck,
 } from "lucide-react";
 
 import { useAuth } from "../../../store/AuthContext";
+import AlohomoraMascot, {
+  type MascotMood,
+} from "../../../components/AlohomoraMascot";
 import "../../../styles/login.css";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [passwordFocused, setPasswordFocused] = useState(false);
+  const [emailFocused, setEmailFocused] = useState(false);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+
+ const mood: MascotMood = error
+  ? "error"
+  : submitting
+    ? "success"
+    : passwordFocused
+      ? showPassword
+        ? "peeking"
+        : "password"
+      : emailFocused
+        ? "email"
+        : "idle";
 
   const handleLogin = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -45,11 +62,21 @@ export default function LoginPage() {
 
       const destination = location.state?.from || "/";
       navigate(destination, { replace: true });
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const message =
+        err && typeof err === "object" && "response" in err
+          ? (
+              err as {
+                response?: { data?: { message?: string } };
+              }
+            ).response?.data?.message
+          : err instanceof Error
+            ? err.message
+            : undefined;
+
       setError(
-        err?.response?.data?.message ||
-        err?.message ||
-        "Unable to login. Please check your credentials and try again."
+        message ||
+          "Unable to login. Please check your credentials and try again."
       );
     } finally {
       setSubmitting(false);
@@ -57,143 +84,198 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="auth-page">
-      <div className="auth-card">
-        <section className="auth-welcome">
-          <div className="welcome-content">
-            <span className="welcome-tag">WELCOME TO E-SHOP</span>
+    <main className="alo-auth-page">
+      <div className="alo-auth-shell">
+        <section className="alo-auth-welcome">
+          <Link to="/" className="alo-auth-logo">
+            <span className="alo-logo-mark">
+              <Leaf size={24} />
+            </span>
+            <span>
+              <strong>Alohomora</strong>
+              <small>Multi-Vendor Marketplace</small>
+            </span>
+          </Link>
 
-            <h1>Welcome to<br />E-Shop</h1>
+          <div className="alo-welcome-copy">
+            <span className="alo-welcome-eyebrow">
+              <span className="alo-eyebrow-dot" />
+              A LITTLE JOY IN EVERY ORDER
+            </span>
 
-            <h3>Shop smarter,<br />live better.</h3>
-
-            <div className="welcome-line" />
+            <h1>
+              Good to see
+              <br />
+              you <em>again.</em>
+            </h1>
 
             <p>
-              Explore your favourite categories, discover
-              exciting products and enjoy a simple shopping
-              experience.
+              Your favourite finds, trusted sellers and little everyday joys
+              are just a sign-in away.
             </p>
           </div>
 
-          <div className="shopping-illustration">
-            <div className="illustration-circle circle-one" />
-            <div className="illustration-circle circle-two" />
-            <Package className="floating-package" size={48} />
-
-            <div className="shopping-cart-art">
-              <ShoppingCart size={155} strokeWidth={1.3} />
-            </div>
-
-            <Sparkles className="floating-sparkle" size={27} />
+          <div className={`alo-mascot-interaction ${emailFocused ? "mascot-email" : ""}`}>
+            <AlohomoraMascot mood={mood} />
           </div>
 
-          <p className="welcome-footer">
-            Your everyday shopping destination.
-          </p>
+          <div className="alo-welcome-bottom">
+            <ShieldCheck size={17} />
+            <span>Thoughtful finds for everyday living.</span>
+          </div>
         </section>
 
-        <section className="auth-form-section">
-          <div className="auth-brand">
-            <div className="brand-icon">
-              <ShoppingCart size={25} />
+        <section className="alo-auth-form-section">
+          <div className="alo-form-inner">
+            <div className="alo-mobile-brand">
+              <span className="alo-logo-mark">
+                <Leaf size={21} />
+              </span>
+              <strong>Alohomora</strong>
             </div>
-            <span>E-Shop</span>
-          </div>
 
-          <div className="auth-heading">
-            <h2>Customer Login</h2>
-            <p>Please login to continue</p>
-          </div>
+            <div className="alo-form-heading">
+              <span className="alo-form-kicker">WELCOME BACK</span>
+              <h2>Customer Login</h2>
+              <p>Sign in to continue your shopping journey.</p>
+            </div>
 
-          <form className="auth-form" onSubmit={handleLogin}>
-            <div className="auth-field">
-              <label htmlFor="customer-email">Email address</label>
+            <div className="alo-login-portals" aria-label="Login portal">
+              <button
+                type="button"
+                className="alo-portal-option is-active"
+                aria-current="page"
+              >
+                <span>🛍️</span>
+                Customer
+              </button>
 
-              <div className="auth-input">
-                <Mail size={18} />
-                <input
-                  id="customer-email"
-                  type="email"
-                  placeholder="Enter your email address"
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  autoComplete="email"
-                  required
-                />
+              <button type="button" className="alo-portal-option">
+                <span>🏬</span>
+                Vendor
+              </button>
+
+              <button type="button" className="alo-portal-option">
+                <span>🛡️</span>
+                Admin
+              </button>
+            </div>
+
+            <form className="alo-login-form" onSubmit={handleLogin}>
+              <div className="alo-field">
+                <label htmlFor="customer-email">Email Address</label>
+
+                <div className={`alo-input-wrap ${emailFocused ? "is-focused" : ""}`}>
+                  <Mail size={19} className="alo-input-icon" />
+
+                  <input
+                    id="customer-email"
+                    type="email"
+                    placeholder="Enter your email address"
+                    value={email}
+                    onChange={(event) => {
+                      setEmail(event.target.value);
+                      setError("");
+                    }}
+                    onFocus={() => setEmailFocused(true)}
+                    onBlur={() => setEmailFocused(false)}
+                    autoComplete="email"
+                    required
+                  />
+                </div>
               </div>
-            </div>
 
-            <div className="auth-field">
-              <label htmlFor="customer-password">Password</label>
+              <div className="alo-field">
+                <label htmlFor="customer-password">Password</label>
 
-              <div className="auth-input">
-                <LockKeyhole size={18} />
-                <input
-                  id="customer-password"
-                  type={showPassword ? "text" : "password"}
-                  placeholder="Enter your password"
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                  autoComplete="current-password"
-                  required
-                />
+                <div className="alo-input-wrap">
+                  <LockKeyhole size={19} className="alo-input-icon" />
 
-                <button
-                  type="button"
-                  className="password-eye"
-                  onClick={() => setShowPassword(!showPassword)}
-                  aria-label="Toggle password visibility"
-                >
-                  {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
-                </button>
+                  <input
+                    id="customer-password"
+                    type={showPassword ? "text" : "password"}
+                    placeholder="Enter your password"
+                    value={password}
+                    onChange={(event) => {
+                      setPassword(event.target.value);
+                      setError("");
+                    }}
+                    onFocus={() => setPasswordFocused(true)}
+                    onBlur={() => setPasswordFocused(false)}
+                    autoComplete="current-password"
+                    required
+                  />
+
+                  <button
+                    type="button"
+                    className="alo-password-toggle"
+                    onClick={() => setShowPassword((value) => !value)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                  >
+                    {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+                  </button>
+                </div>
               </div>
+
+              <div className="alo-forgot-row">
+                <Link to="/forgot-password">Forgot password?</Link>
+              </div>
+
+              {error && (
+                <p className="alo-login-error" role="alert">
+                  {error}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                className="alo-login-submit"
+                disabled={submitting}
+              >
+                <span>
+                  {submitting ? "Signing you in..." : "Login to Your Account"}
+                </span>
+                {!submitting && <ArrowRight size={19} />}
+              </button>
+            </form>
+
+            <div className="alo-login-divider">
+              <span />
+              <p>OR CONTINUE WITH</p>
+              <span />
             </div>
 
-            <div className="forgot-row">
-              <Link to="/forgot-password">Forgot password?</Link>
+            <div className="alo-social-buttons">
+              <button
+                type="button"
+                onClick={() =>
+                  setError("Google login is not connected yet.")
+                }
+              >
+                <span className="alo-google-icon">G</span>
+                Google
+              </button>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setError("Facebook login is not connected yet.")
+                }
+              >
+                <span className="alo-facebook-icon">f</span>
+                Facebook
+              </button>
             </div>
 
-            {error && (
-              <p className="auth-error" role="alert">{error}</p>
-            )}
+            <p className="alo-signup-prompt">
+              New to Alohomora? <Link to="/register">Create an account</Link>
+            </p>
 
-            <button
-              type="submit"
-              className="auth-submit"
-              disabled={submitting}
-            >
-              {submitting ? "Logging in..." : "Login"}
-            </button>
-          </form>
-
-          <div className="auth-divider">
-            <span />
-            <p>Or Login with</p>
-            <span />
+            <p className="alo-form-footer">
+              By continuing, you agree to our Terms of Service and Privacy
+              Policy.
+            </p>
           </div>
-
-          <div className="social-buttons">
-            <button
-              type="button"
-              onClick={() => setError("Google login is not connected yet.")}
-            >
-              <span className="google-symbol">G</span>
-              Google
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setError("Facebook login is not connected yet.")}
-            >
-              <span className="facebook-symbol">f</span>
-              Facebook
-            </button>
-          </div>
-
-          <p className="auth-signup">
-            Don't have an account? <Link to="/register">Sign up</Link>
-          </p>
         </section>
       </div>
     </main>
