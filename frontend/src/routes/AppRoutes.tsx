@@ -59,6 +59,10 @@ export default function AppRoutes() {
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 
         <Route path="/about" element={<AboutPage />} />
+        <Route
+         path="/forgot-password"
+         element={<ForgotPasswordPage />}
+         />
 
 
         <Route path="*" element={<Navigate to="/" replace />} />

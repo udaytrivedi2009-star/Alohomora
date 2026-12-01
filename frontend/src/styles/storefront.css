@@ -6351,3 +6351,63 @@
     font-size: 13px;
   }
 }
+
+/* Official Alohomora brand logo */
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+  font-weight: 700;
+}
+
+.brand-logo-image {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.brand-logo span {
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+@media (max-width: 600px) {
+  .brand-logo-image {
+    width: 38px;
+    height: 38px;
+  }
+
+  .brand-logo span {
+    font-size: 19px;
+  }
+}
+
+/* Official Alohomora logo in the main Navbar */
+
+.alo-brand-image {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  border-radius: 12px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.alo-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+}
+
+@media (max-width: 768px) {
+  .alo-brand-image {
+    width: 44px;
+    height: 44px;
+  }
+}

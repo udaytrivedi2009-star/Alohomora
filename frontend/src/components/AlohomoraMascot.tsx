@@ -5,6 +5,9 @@ export type MascotMood =
   | "idle"
   | "email"
   | "password"
+  | "forgot"
+  | "forgot-email"
+  | "forgot-typing"
   | "peeking"
   | "error"
   | "success"
@@ -474,6 +477,9 @@ export default function AlohomoraMascot({ mood = "idle" }: Props) {
         {mood === "email" && "Yay! You are logging in "}
         {mood === "peeking" && "Just a little peek! 👀"}
         {mood === "error" && "Oops! Try again?"}
+        {mood === "forgot" && "Lost your password? I've got you! 💚"}
+        {mood === "forgot-email" && "Let's find your account! 👀"}
+        {mood === "forgot-typing" && "Is this the right email? ✨"}
         {mood === "success" && "Yay! Let's go! ✨"}
         {mood === "register" && "Let's be friends! 💚"}
         {mood === "idle" && "Heyy, Welcome to Alohomora!"}

@@ -1,6 +1,7 @@
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
+
 import {
   UserRound,
   Mail,
@@ -9,10 +10,10 @@ import {
   Eye,
   EyeOff,
   ArrowRight,
-  Leaf,
 } from "lucide-react";
 
 import { registerCustomer } from "../../../api/authApi";
+
 import AlohomoraMascot, {
   type MascotMood,
 } from "../../../components/AlohomoraMascot";
@@ -38,7 +39,6 @@ export default function RegisterPage() {
   const [emailFocused, setEmailFocused] = useState(false);
   const [passwordFocused, setPasswordFocused] = useState(false);
 
-  // Mascot reactions
   const mood: MascotMood = error
     ? "error"
     : success || submitting
@@ -51,7 +51,6 @@ export default function RegisterPage() {
           ? "email"
           : "register";
 
-  // Handle form input changes
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target;
 
@@ -64,7 +63,6 @@ export default function RegisterPage() {
     setSuccess("");
   };
 
-  // Handle registration
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -144,13 +142,14 @@ export default function RegisterPage() {
   return (
     <main className="alo-auth-page">
       <div className="alo-auth-shell">
-
-        {/* LEFT WELCOME PANEL */}
         <section className="alo-auth-welcome alo-register-welcome">
-
           <Link to="/" className="alo-auth-logo">
             <span className="alo-logo-mark">
-              <Leaf size={24} />
+              <img
+                src="/images/alohomora-logo.png"
+                alt="Alohomora Logo"
+                className="alo-logo-image"
+              />
             </span>
 
             <span>
@@ -177,30 +176,28 @@ export default function RegisterPage() {
             </p>
           </div>
 
-          {/* MASCOT */}
           <div className="alo-register-mascot">
             <AlohomoraMascot mood={mood} />
           </div>
 
           <div className="alo-welcome-bottom">
-            <Leaf size={15} />
             <span>A little magic in every discovery.</span>
           </div>
         </section>
 
-        {/* RIGHT REGISTRATION PANEL */}
         <section className="alo-auth-form-section">
           <div className="alo-form-inner alo-register-inner">
-
-            {/* MOBILE BRAND */}
             <Link to="/" className="alo-mobile-brand">
               <span className="alo-logo-mark">
-                <Leaf size={21} />
+                <img
+                  src="/images/alohomora-logo.png"
+                  alt="Alohomora Logo"
+                  className="alo-logo-image"
+                />
               </span>
               <strong>Alohomora</strong>
             </Link>
 
-            {/* FORM HEADING */}
             <div className="alo-form-heading">
               <span className="alo-form-kicker">
                 <span className="alo-eyebrow-dot" />
@@ -212,21 +209,15 @@ export default function RegisterPage() {
               <p>Enter your details to get started.</p>
             </div>
 
-            {/* REGISTRATION FORM */}
             <form
               className="alo-login-form alo-register-form"
               onSubmit={handleSubmit}
             >
-
-              {/* FULL NAME */}
               <div className="alo-field">
                 <label htmlFor="fullName">Full Name</label>
 
                 <div className="alo-input-wrap">
-                  <UserRound
-                    size={18}
-                    className="alo-input-icon"
-                  />
+                  <UserRound size={18} className="alo-input-icon" />
 
                   <input
                     id="fullName"
@@ -240,15 +231,11 @@ export default function RegisterPage() {
                 </div>
               </div>
 
-              {/* EMAIL */}
               <div className="alo-field">
                 <label htmlFor="email">Email Address</label>
 
                 <div className="alo-input-wrap">
-                  <Mail
-                    size={18}
-                    className="alo-input-icon"
-                  />
+                  <Mail size={18} className="alo-input-icon" />
 
                   <input
                     id="email"
@@ -264,15 +251,11 @@ export default function RegisterPage() {
                 </div>
               </div>
 
-              {/* MOBILE NUMBER */}
               <div className="alo-field">
                 <label htmlFor="mobile">Mobile Number</label>
 
                 <div className="alo-input-wrap">
-                  <Phone
-                    size={18}
-                    className="alo-input-icon"
-                  />
+                  <Phone size={18} className="alo-input-icon" />
 
                   <input
                     id="mobile"
@@ -287,15 +270,11 @@ export default function RegisterPage() {
                 </div>
               </div>
 
-              {/* PASSWORD */}
               <div className="alo-field">
                 <label htmlFor="password">Password</label>
 
                 <div className="alo-input-wrap">
-                  <LockKeyhole
-                    size={18}
-                    className="alo-input-icon"
-                  />
+                  <LockKeyhole size={18} className="alo-input-icon" />
 
                   <input
                     id="password"
@@ -328,17 +307,13 @@ export default function RegisterPage() {
                 </div>
               </div>
 
-              {/* CONFIRM PASSWORD */}
               <div className="alo-field">
                 <label htmlFor="confirmPassword">
                   Confirm Password
                 </label>
 
                 <div className="alo-input-wrap">
-                  <LockKeyhole
-                    size={18}
-                    className="alo-input-icon"
-                  />
+                  <LockKeyhole size={18} className="alo-input-icon" />
 
                   <input
                     id="confirmPassword"
@@ -352,21 +327,18 @@ export default function RegisterPage() {
                 </div>
               </div>
 
-              {/* ERROR MESSAGE */}
               {error && (
                 <p className="alo-login-error" role="alert">
                   {error}
                 </p>
               )}
 
-              {/* SUCCESS MESSAGE */}
               {success && (
                 <p className="alo-register-success" role="status">
                   {success}
                 </p>
               )}
 
-              {/* SUBMIT BUTTON */}
               <button
                 type="submit"
                 className="alo-login-submit"
@@ -383,7 +355,6 @@ export default function RegisterPage() {
               </button>
             </form>
 
-            {/* LOGIN LINK */}
             <p className="alo-signup-prompt">
               Already have an account?{" "}
               <Link to="/login">Login</Link>

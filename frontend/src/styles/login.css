@@ -3163,3 +3163,188 @@
     height: 270px;
   }
 }
+
+/* ==========================================
+   ALOHOMORA FORGOT PASSWORD PAGE
+   ========================================== */
+
+.alo-forgot-page .alo-forgot-welcome {
+  position: relative;
+}
+
+.alo-forgot-page .alo-forgot-mascot {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.alo-forgot-page .alo-forgot-mascot .alo-mascot-stage {
+  width: min(540px, 100%);
+  height: clamp(360px, 45vh, 450px);
+}
+
+/* Email typing reaction */
+.alo-forgot-page .mascot-forgot-email .mascot-brows,
+.alo-forgot-page .mascot-forgot-typing .mascot-brows {
+  transform: translateY(-3px);
+  transition: transform 200ms ease;
+}
+
+/* Gentle curious movement */
+.alo-forgot-page .mascot-forgot-email .alo-mascot-svg,
+.alo-forgot-page .mascot-forgot-typing .alo-mascot-svg {
+  animation: forgot-curious 2s ease-in-out infinite;
+}
+
+@keyframes forgot-curious {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-5px) rotate(-1deg);
+  }
+}
+
+/* Success message */
+.alo-forgot-success {
+  padding: 12px 14px;
+  border: 1px solid #c8dfca;
+  border-radius: 12px;
+  background: #eff8ef;
+  color: #27643d;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Forgot password spacing */
+.alo-forgot-inner {
+  max-width: 470px;
+}
+
+.alo-forgot-form {
+  margin-top: 34px;
+}
+
+.alo-forgot-back {
+  margin-top: 28px;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .alo-forgot-page .alo-forgot-mascot .alo-mascot-stage {
+    height: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alo-forgot-page .alo-mascot-svg {
+    animation: none !important;
+  }
+}
+
+/* =====================================
+   OFFICIAL ALOHOMORA LOGO
+   Authentication Pages
+===================================== */
+
+.alo-auth-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.alo-auth-logo-image {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  border-radius: 13px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.alo-mobile-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+}
+
+.alo-mobile-brand-image {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 10px;
+  flex-shrink: 0;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .alo-auth-logo-image {
+    width: 48px;
+    height: 48px;
+  }
+
+  .alo-mobile-brand-image {
+    width: 40px;
+    height: 40px;
+  }
+}
+/* Actual Alohomora brand logo */
+.alo-logo-mark {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: transparent;
+}
+
+.alo-logo-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  border-radius: inherit;
+}
+
+.alo-mobile-brand .alo-logo-mark {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+}
+
+/* =========================================
+   ALOHOMORA ACTUAL BRAND LOGO
+========================================= */
+
+.alo-logo-mark {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: transparent;
+}
+
+.alo-logo-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  border-radius: inherit;
+}
+
+.alo-mobile-brand .alo-logo-mark {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+}

@@ -8,7 +8,6 @@ import {
   Search,
   Heart,
   LogOut,
-  Store,
   Leaf,
 } from "lucide-react";
 
@@ -50,9 +49,11 @@ export default function Navbar() {
       {/* Main header */}
       <div className="alo-header-main">
         <Link to="/" className="alo-brand" aria-label="Alohomora Home">
-          <span className="alo-brand-icon">
-            <Store size={27} />
-          </span>
+          <img
+            src="/images/alohomora-logo.png"
+            alt="Alohomora Logo"
+            className="alo-brand-image"
+          />
 
           <span className="alo-brand-copy">
             <strong>Alohomora</strong>

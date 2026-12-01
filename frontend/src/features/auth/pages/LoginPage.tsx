@@ -7,7 +7,6 @@ import {
   Mail,
   LockKeyhole,
   ArrowRight,
-  Leaf,
   ShieldCheck,
 } from "lucide-react";
 
@@ -30,17 +29,17 @@ export default function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
 
- const mood: MascotMood = error
-  ? "error"
-  : submitting
-    ? "success"
-    : passwordFocused
-      ? showPassword
-        ? "peeking"
-        : "password"
-      : emailFocused
-        ? "email"
-        : "idle";
+  const mood: MascotMood = error
+    ? "error"
+    : submitting
+      ? "success"
+      : passwordFocused
+        ? showPassword
+          ? "peeking"
+          : "password"
+        : emailFocused
+          ? "email"
+          : "idle";
 
   const handleLogin = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -89,8 +88,13 @@ export default function LoginPage() {
         <section className="alo-auth-welcome">
           <Link to="/" className="alo-auth-logo">
             <span className="alo-logo-mark">
-              <Leaf size={24} />
+              <img
+                src="/images/alohomora-logo.png"
+                alt="Alohomora Logo"
+                className="alo-logo-image"
+              />
             </span>
+
             <span>
               <strong>Alohomora</strong>
               <small>Multi-Vendor Marketplace</small>
@@ -115,7 +119,11 @@ export default function LoginPage() {
             </p>
           </div>
 
-          <div className={`alo-mascot-interaction ${emailFocused ? "mascot-email" : ""}`}>
+          <div
+            className={`alo-mascot-interaction ${
+              emailFocused ? "mascot-email" : ""
+            }`}
+          >
             <AlohomoraMascot mood={mood} />
           </div>
 
@@ -127,12 +135,16 @@ export default function LoginPage() {
 
         <section className="alo-auth-form-section">
           <div className="alo-form-inner">
-            <div className="alo-mobile-brand">
+            <Link to="/" className="alo-mobile-brand">
               <span className="alo-logo-mark">
-                <Leaf size={21} />
+                <img
+                  src="/images/alohomora-logo.png"
+                  alt="Alohomora Logo"
+                  className="alo-logo-image"
+                />
               </span>
               <strong>Alohomora</strong>
-            </div>
+            </Link>
 
             <div className="alo-form-heading">
               <span className="alo-form-kicker">WELCOME BACK</span>
@@ -165,7 +177,11 @@ export default function LoginPage() {
               <div className="alo-field">
                 <label htmlFor="customer-email">Email Address</label>
 
-                <div className={`alo-input-wrap ${emailFocused ? "is-focused" : ""}`}>
+                <div
+                  className={`alo-input-wrap ${
+                    emailFocused ? "is-focused" : ""
+                  }`}
+                >
                   <Mail size={19} className="alo-input-icon" />
 
                   <input
@@ -210,9 +226,15 @@ export default function LoginPage() {
                     type="button"
                     className="alo-password-toggle"
                     onClick={() => setShowPassword((value) => !value)}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
                   >
-                    {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+                    {showPassword ? (
+                      <EyeOff size={19} />
+                    ) : (
+                      <Eye size={19} />
+                    )}
                   </button>
                 </div>
               </div>
