@@ -51,3 +51,78 @@ img {
   max-width: 100%;
   display: block;
 }
+/* =========================================
+   FULL-WIDTH STOREFRONT LAYOUT
+   ========================================= */
+
+html,
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#root {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100vh;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Remove unwanted width restrictions from the app shell */
+#root > div {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  box-sizing: border-box;
+}
+
+/* Homepage */
+.page-home {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100vh;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+}
+
+.page-home .home-content {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 clamp(16px, 2vw, 32px) !important;
+  box-sizing: border-box;
+}
+
+.page-home .home-hero {
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box;
+}
+
+/* Make the header span the viewport */
+.alo-header {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  box-sizing: border-box;
+}
+
+/* Responsive spacing */
+@media (max-width: 768px) {
+  .page-home .home-content {
+    padding: 0 12px !important;
+  }
+}

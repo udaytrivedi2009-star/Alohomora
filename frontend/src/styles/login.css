@@ -3348,3 +3348,343 @@
   height: 42px;
   min-width: 42px;
 }
+
+/* =========================================================
+   ALOHOMORA AUTHENTICATION THEME
+   Sage Green | Beige | Ivory White
+   Applies to Login, Register and Forgot Password
+   ========================================================= */
+
+:root {
+  --alo-sage: #9caf88;
+  --alo-sage-light: #dce5d2;
+  --alo-sage-pale: #eaf0e4;
+  --alo-sage-dark: #45634d;
+
+  --alo-beige: #eee4d2;
+  --alo-beige-light: #f5efe4;
+  --alo-ivory: #fffdf7;
+  --alo-white: #ffffff;
+
+  --alo-text: #304a38;
+  --alo-muted: #788477;
+  --alo-border: #e4e4d8;
+}
+
+/* MAIN PAGE BACKGROUND */
+
+.alo-auth-page {
+  background: var(--alo-beige-light) !important;
+  color: var(--alo-text);
+}
+
+/* MAIN AUTHENTICATION CARD */
+
+.alo-auth-shell {
+  background: var(--alo-ivory) !important;
+  border: 1px solid #e5e2d5 !important;
+  box-shadow: 0 24px 65px rgba(65, 83, 58, 0.12) !important;
+}
+
+/* LEFT PANEL - SAGE GREEN */
+
+.alo-auth-welcome {
+  background:
+    radial-gradient(
+      ellipse at 75% 78%,
+      rgba(255, 255, 255, 0.24),
+      transparent 48%
+    ),
+    linear-gradient(
+      145deg,
+      #b5c5a4 0%,
+      #a5b994 48%,
+      #91a982 100%
+    ) !important;
+}
+
+/* LEFT LOGO */
+
+.alo-auth-logo {
+  color: #294534 !important;
+}
+
+.alo-logo-mark {
+  background: #345a43 !important;
+  color: #ffffff !important;
+  box-shadow: 0 7px 18px rgba(39, 76, 52, 0.2) !important;
+}
+
+/* LEFT SIDE TEXT */
+
+.alo-auth-logo small {
+  color: #49634e !important;
+}
+
+.alo-welcome-eyebrow {
+  color: #45634b !important;
+}
+
+.alo-eyebrow-dot {
+  background: #557a59 !important;
+  box-shadow: 0 0 0 4px rgba(85, 122, 89, 0.15) !important;
+}
+
+.alo-welcome-copy h1 {
+  color: #294534 !important;
+}
+
+.alo-welcome-copy h1 em {
+  color: #f8f5e9 !important;
+}
+
+.alo-welcome-copy p {
+  color: #405d47 !important;
+}
+
+.alo-welcome-bottom {
+  color: #405d47 !important;
+}
+
+.alo-welcome-bottom svg {
+  color: #365b43 !important;
+}
+
+/* RIGHT SIDE - IVORY WHITE */
+
+.alo-auth-form-section {
+  background: var(--alo-ivory) !important;
+}
+
+.alo-form-heading h2 {
+  color: #304c39 !important;
+}
+
+.alo-form-heading p {
+  color: #858d80 !important;
+}
+
+.alo-form-kicker {
+  color: #718b70 !important;
+}
+
+/* FORM LABELS */
+
+.alo-field label {
+  color: #455d49 !important;
+}
+
+/* INPUT FIELDS */
+
+.alo-input-wrap {
+  background: #ffffff !important;
+  border: 1px solid #dfe5d8 !important;
+  border-radius: 12px !important;
+}
+
+.alo-input-wrap:focus-within {
+  border-color: #91aa87 !important;
+  box-shadow: 0 0 0 4px rgba(145, 170, 135, 0.16) !important;
+}
+
+.alo-input-icon {
+  color: #819a7c !important;
+}
+
+.alo-input-wrap input {
+  color: #304a38 !important;
+}
+
+.alo-input-wrap input::placeholder {
+  color: #a3aa9e !important;
+}
+
+.alo-password-toggle {
+  color: #718b70 !important;
+}
+
+.alo-password-toggle:hover {
+  color: #3f6447 !important;
+}
+
+/* PRIMARY BUTTON */
+
+.alo-login-submit {
+  background: #547454 !important;
+  color: #ffffff !important;
+  border-radius: 11px !important;
+  box-shadow: 0 7px 18px rgba(75, 112, 76, 0.18) !important;
+}
+
+.alo-login-submit:hover:not(:disabled) {
+  background: #405f43 !important;
+  box-shadow: 0 10px 22px rgba(75, 112, 76, 0.24) !important;
+}
+
+/* LINKS */
+
+.alo-forgot-row a,
+.alo-signup-prompt a {
+  color: #567653 !important;
+}
+
+.alo-forgot-row a:hover,
+.alo-signup-prompt a:hover {
+  color: #344f38 !important;
+}
+
+/* SOCIAL LOGIN BUTTONS */
+
+.alo-social-buttons button {
+  background: #ffffff !important;
+  border: 1px solid #e2e5da !important;
+  color: #485c4b !important;
+}
+
+.alo-social-buttons button:hover {
+  background: #edf2e8 !important;
+  border-color: #a8b99e !important;
+}
+
+/* DIVIDER AND FOOTER */
+
+.alo-login-divider span {
+  background: #e6e5d9 !important;
+}
+
+.alo-login-divider p {
+  color: #939b8d !important;
+}
+
+.alo-signup-prompt {
+  color: #808b7f !important;
+}
+
+.alo-form-footer {
+  color: #9a9f93 !important;
+}
+
+/* LOGIN PORTAL SELECTOR */
+
+.alo-login-portals {
+  background: #f0ecdf !important;
+  border: 1px solid #e5e1d3 !important;
+}
+
+.alo-portal-option {
+  color: #637361 !important;
+}
+
+.alo-portal-option.is-active {
+  background: #547454 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(67, 100, 68, 0.17) !important;
+}
+
+/* ERROR AND SUCCESS MESSAGES */
+
+.alo-login-error {
+  background: #fff3ef !important;
+  border-color: #efd2c8 !important;
+  color: #a34c3f !important;
+}
+
+.alo-register-success,
+.alo-forgot-success {
+  background: #edf4e9 !important;
+  border: 1px solid #d5e3ce !important;
+  border-radius: 9px;
+  color: #456a48 !important;
+  padding: 11px 13px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* MASCOT SPEECH BUBBLE */
+
+.alo-mascot-speech {
+  background: #fffdf7 !important;
+  border-color: #e1e8d9 !important;
+  color: #3c6245 !important;
+}
+
+/* REGISTRATION PAGE */
+
+.alo-register-welcome {
+  background:
+    radial-gradient(
+      ellipse at 75% 78%,
+      rgba(255, 255, 255, 0.24),
+      transparent 48%
+    ),
+    linear-gradient(
+      145deg,
+      #b5c5a4 0%,
+      #a5b994 48%,
+      #91a982 100%
+    ) !important;
+}
+
+.alo-register-inner {
+  background: transparent !important;
+}
+
+.alo-register-form {
+  gap: 16px !important;
+}
+
+/* FORGOT PASSWORD PAGE */
+
+.alo-forgot-welcome {
+  background:
+    radial-gradient(
+      ellipse at 75% 78%,
+      rgba(255, 255, 255, 0.24),
+      transparent 48%
+    ),
+    linear-gradient(
+      145deg,
+      #b5c5a4 0%,
+      #a5b994 48%,
+      #91a982 100%
+    ) !important;
+}
+
+.alo-forgot-inner {
+  background: transparent !important;
+}
+
+/* MOBILE BRAND */
+
+.alo-mobile-brand {
+  color: #3f6045 !important;
+}
+
+.alo-mobile-brand .alo-logo-mark {
+  background: #547454 !important;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+  .alo-auth-page {
+    background: var(--alo-beige-light) !important;
+  }
+
+  .alo-auth-shell {
+    background: var(--alo-ivory) !important;
+  }
+
+  .alo-auth-welcome {
+    background:
+      linear-gradient(
+        145deg,
+        #b5c5a4,
+        #91a982
+      ) !important;
+  }
+
+  .alo-auth-form-section {
+    background: var(--alo-ivory) !important;
+  }
+}
