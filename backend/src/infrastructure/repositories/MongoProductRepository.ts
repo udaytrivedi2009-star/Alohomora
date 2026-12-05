@@ -134,4 +134,48 @@ export class MongoProductRepository implements IProductRepository {
     const result = await ProductModel.findByIdAndDelete(id).exec();
     return result !== null;
   }
+
+  async decrementStock(id: string, quantity: number): Promise<boolean> {
+    if (!mongoose.Types.ObjectId.isValid(id) || quantity <= 0) {
+      return false;
+    }
+
+    const doc = await ProductModel.findOneAndUpdate(
+      { _id: id, status: 'active', stock: { $gte: quantity } },
+      { $inc: { stock: -quantity } },
+      { new: true }
+    ).exec();
+
+    if (!doc) {
+      return false;
+    }
+
+    if (doc.stock === 0) {
+      await ProductModel.updateOne(
+        { _id: id, stock: 0, status: 'active' },
+        { $set: { status: 'out_of_stock' } }
+      ).exec();
+    }
+
+    return true;
+  }
+
+  async incrementStock(id: string, quantity: number): Promise<void> {
+    if (!mongoose.Types.ObjectId.isValid(id) || quantity <= 0) {
+      return;
+    }
+
+    const doc = await ProductModel.findByIdAndUpdate(
+      id,
+      { $inc: { stock: quantity } },
+      { new: true }
+    ).exec();
+
+    if (doc && doc.stock > 0 && doc.status === 'out_of_stock') {
+      await ProductModel.updateOne(
+        { _id: id, status: 'out_of_stock' },
+        { $set: { status: 'active' } }
+      ).exec();
+    }
+  }
 }

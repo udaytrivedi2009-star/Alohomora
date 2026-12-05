@@ -67,4 +67,6 @@ export interface IProductRepository {
   update(id: string, data: UpdateProductDTO): Promise<Product | null>;
   delete(id: string): Promise<boolean>;
   getCategories(): Promise<string[]>;
+  decrementStock(id: string, quantity: number): Promise<boolean>;
+  incrementStock(id: string, quantity: number): Promise<void>;
 }
