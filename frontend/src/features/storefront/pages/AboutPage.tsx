@@ -10,7 +10,9 @@ export default function AboutPage() {
       <main className="about-content">
         <section className="about-hero about-animate">
           <span className="store-eyebrow">OUR STORY</span>
+
           <h1>Thoughtful Finds for Everyday Living</h1>
+
           <p>
             Alohomora is a multi-vendor marketplace bringing together
             unique products and trusted sellers. We make discovering
@@ -20,6 +22,7 @@ export default function AboutPage() {
 
         <section className="about-section about-animate about-delay-1">
           <h2>Who We Are</h2>
+
           <p>
             We believe shopping should be simple, enjoyable and full of
             discovery. Our marketplace connects customers with vendors

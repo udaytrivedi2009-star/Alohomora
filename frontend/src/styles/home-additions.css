@@ -262,112 +262,49 @@
   border: 0;
 }
 
+
 /* =========================================
-   FOOTER
+   FOOTER - KEEP SAGE GREEN
 ========================================= */
 
 .alo-footer {
   width: 100%;
   margin-top: 60px;
   padding: 52px clamp(20px, 5vw, 70px) 20px;
-  background: #203f34;
-  color: #f8f6ee;
-}
-
-.alo-footer-grid {
-  display: grid;
-  grid-template-columns: 1.6fr repeat(3, 1fr);
-  gap: 38px;
-  max-width: 1400px;
-  margin: 0 auto;
-}
-
-.alo-footer-brand p {
-  max-width: 290px;
-  margin: 17px 0;
-  color: #d0dcd2;
-  font-size: 13px;
-  line-height: 1.7;
+  background: #344E41 !important;
+  color: #F8F6EE !important;
 }
 
 .alo-footer-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: #fff !important;
-  font-family: Georgia, serif;
-  font-size: 22px;
-  font-weight: 700;
+  color: #FFFFFF !important;
 }
 
-.alo-footer-logo img {
-  width: 39px;
-  height: 39px;
-  object-fit: contain;
-}
-
-.alo-footer-socials {
-  display: flex;
-  gap: 10px;
-}
-
-.alo-footer-socials a {
-  display: grid;
-  width: 35px;
-  height: 35px;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 50%;
-  color: #fff;
-  transition: background 0.2s ease;
-}
-
-.alo-footer-socials a:hover {
-  background: rgba(255, 255, 255, 0.12);
-}
-
-.alo-footer-column {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
+.alo-footer-brand p,
+.alo-footer-column a,
+.alo-footer-bottom,
+.alo-footer-bottom a {
+  color: #E4EADF !important;
 }
 
 .alo-footer-column h3 {
-  margin: 3px 0 7px;
-  color: #fff;
-  font-family: Georgia, serif;
-  font-size: 17px;
+  color: #FFFFFF !important;
 }
 
-.alo-footer-column a,
-.alo-footer-bottom a {
-  color: #d0dcd2;
-  font-size: 13px;
-  text-decoration: none;
-  transition: color 0.2s ease;
+.alo-footer-socials a {
+  color: #FFFFFF !important;
+}
+
+.alo-footer-socials a:hover {
+  background: rgba(255, 255, 255, 0.15);
 }
 
 .alo-footer-column a:hover,
 .alo-footer-bottom a:hover {
-  color: #e6c77d;
+  color: #E8D9B9 !important;
 }
 
 .alo-footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  max-width: 1400px;
-  margin: 38px auto 0;
-  padding-top: 19px;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-  color: #d0dcd2;
-  font-size: 12px;
-}
-
-.alo-footer-bottom div {
-  display: flex;
-  gap: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 /* =========================================
@@ -452,6 +389,221 @@
   .newsletter-input-row button,
   .alo-footer-column a,
   .alo-footer-socials a {
+    transition: none;
+  }
+} 
+
+/* =========================================
+   ALOHOMORA FOOTER
+========================================= */
+
+.alo-footer {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 60px 0 0;
+  padding: 45px clamp(24px, 5vw, 75px) 18px;
+  background: #78917c;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+/* Footer columns */
+
+.alo-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 0.9fr 1fr 0.9fr;
+  gap: 35px;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+/* Brand section */
+
+.alo-footer-brand {
+  min-width: 0;
+}
+
+.alo-footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* Prevent the brand logo from expanding */
+
+.alo-footer-logo img {
+  width: 42px !important;
+  height: 42px !important;
+  max-width: 42px !important;
+  object-fit: contain;
+}
+
+.alo-footer-brand p {
+  max-width: 300px;
+  margin: 15px 0 18px;
+  color: #f3f4ed;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Social icons */
+
+.alo-footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.alo-footer-socials a {
+  display: inline-flex;
+  flex: 0 0 38px;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  color: #ffffff;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+/* Important: override any global SVG sizing */
+
+.alo-footer-socials svg {
+  display: block !important;
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
+  flex: 0 0 20px;
+  overflow: visible;
+}
+
+.alo-footer-socials a:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-2px);
+}
+
+/* Footer navigation columns */
+
+.alo-footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+  min-width: 0;
+}
+
+.alo-footer-column h3 {
+  margin: 3px 0 8px;
+  color: #ffffff;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.alo-footer-column a,
+.alo-footer-bottom a {
+  color: #f1f2e9;
+  font-size: 13px;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.alo-footer-column a:hover,
+.alo-footer-bottom a:hover {
+  color: #f2dfb5;
+}
+
+/* Bottom bar */
+
+.alo-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 1400px;
+  margin: 35px auto 0;
+  padding-top: 17px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  color: #f1f2e9;
+  font-size: 12px;
+}
+
+.alo-footer-bottom p {
+  margin: 0;
+}
+
+.alo-footer-bottom div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .alo-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .alo-footer {
+    padding: 35px 22px 18px;
+  }
+
+  .alo-footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 20px;
+  }
+
+  .alo-footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .alo-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .alo-footer-bottom div {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 380px) {
+  .alo-footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .alo-footer-brand {
+    grid-column: auto;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .alo-footer-socials a,
+  .alo-footer-column a,
+  .alo-footer-bottom a {
     transition: none;
   }
 }

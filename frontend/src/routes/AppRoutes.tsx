@@ -1,10 +1,7 @@
-﻿
-import { Routes, Route, Navigate } from "react-router-dom";
+﻿import { Routes, Route, Navigate } from "react-router-dom";
 
 import ScrollToTop from "../components/ScrollToTop";
-
 import AboutPage from "../features/storefront/pages/AboutPage";
-
 import CustomerProfilePage from "../features/profile/pages/CustomerProfilePage";
 
 import LoginPage from "../features/auth/pages/LoginPage";
@@ -41,7 +38,6 @@ export default function AppRoutes() {
         <Route path="/new-arrivals" element={<ArrivalsPage />} />
         <Route path="/vendors" element={<VendorsPage />} />
 
-        
         <Route path="/products" element={<ProductListingPage />} />
         <Route path="/products/:id" element={<ProductDetailsPage />} />
 
@@ -59,11 +55,6 @@ export default function AppRoutes() {
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 
         <Route path="/about" element={<AboutPage />} />
-        <Route
-         path="/forgot-password"
-         element={<ForgotPasswordPage />}
-         />
-
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

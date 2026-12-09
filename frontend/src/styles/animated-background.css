@@ -1,0 +1,679 @@
+
+/* =========================================================
+   ALOHOMORA — FULL-PAGE BEIGE GRADIENT
+========================================================= */
+
+:root {
+  --alo-beige-top: #E8CDAA;
+  --alo-beige-mid: #F1E2CC;
+  --alo-beige-low: #F8EFDF;
+  --alo-beige-bottom: #FFF9F0;
+  --alo-sage: #78917C;
+  --alo-deep-sage: #365447;
+  --alo-ink: #344238;
+  --alo-border: #E8DFD2;
+}
+
+html {
+  min-height: 100%;
+  background: #FFF9F0;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--alo-ink);
+  background-color: var(--alo-beige-bottom) !important;
+  background-image: linear-gradient(
+    180deg,
+    #E8CDAA 0%,
+    #EED9BD 22%,
+    #F3E5D1 48%,
+    #F8EFDF 74%,
+    #FFF9F0 100%
+  ) !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
+  background-attachment: scroll !important;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  background: transparent !important;
+}
+
+/* Keep page shells transparent so the gradient remains visible. */
+.page-home,
+.page-shop,
+.page-products,
+.page-deals,
+.page-vendors,
+.page-cart,
+.page-checkout,
+.page-account,
+.page-wishlist,
+.page-orders,
+.page-about,
+.storefront-page,
+.home-page,
+.storefront-content,
+.home-content,
+.shop-content,
+.products-content,
+.deals-content,
+.vendors-content,
+.cart-content,
+.checkout-content,
+.account-content,
+.wishlist-content,
+.orders-content,
+.about-content {
+  background: transparent !important;
+}
+
+/* White cards with soft shadows. */
+.product-card,
+.deal-card-wrap .product-card,
+.testimonial-card,
+.category-card,
+.category-tile,
+.vendor-card,
+.review-card,
+.order-card,
+.wishlist-card,
+.cart-item,
+.checkout-card,
+.account-card,
+.shop-card {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(220, 211, 196, 0.72) !important;
+  box-shadow:
+    0 6px 20px rgba(75, 65, 48, 0.065),
+    0 14px 32px rgba(75, 65, 48, 0.035);
+}
+
+.product-card,
+.vendor-card,
+.category-tile,
+.deal-card-wrap .product-card {
+  transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+.product-card:hover,
+.vendor-card:hover,
+.category-tile:hover,
+.deal-card-wrap .product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(75, 65, 48, 0.11);
+}
+
+/* Footer styling. */
+.alo-footer {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 55px 0 0 !important;
+  box-sizing: border-box !important;
+  background: #78917C !important;
+  color: #FFFFFF !important;
+  overflow: hidden !important;
+}
+
+.alo-footer-socials {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.alo-footer-socials a {
+  display: flex !important;
+  flex: 0 0 38px !important;
+  width: 38px !important;
+  min-width: 38px !important;
+  max-width: 38px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  max-height: 38px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+}
+
+.alo-footer-socials svg {
+  display: block !important;
+  width: 20px !important;
+  min-width: 20px !important;
+  max-width: 20px !important;
+  height: 20px !important;
+  min-height: 20px !important;
+  max-height: 20px !important;
+  flex: 0 0 20px !important;
+}
+
+
+
+/* =========================================================
+   ALOHOMORA — TAN 3D INFINITE PRODUCT TUNNEL
+========================================================= */
+
+.alo-tunnel-splash {
+  --tunnel-tan: #CBB292;
+  --tunnel-tan-light: #DCC5A8;
+  --tunnel-tan-dark: #A88D6F;
+
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 48%,
+      #DCC5A8 0%,
+      #D2B895 48%,
+      #C2A783 100%
+    );
+
+  color: #FFFFFF;
+
+  opacity: 1;
+  visibility: visible;
+
+  transition:
+    opacity 750ms ease,
+    visibility 750ms ease;
+}
+
+.alo-tunnel-splash.is-exiting {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Soft light behind the vanishing point */
+.tunnel-background-glow {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  left: 50%;
+
+  width: min(680px, 70vw);
+  height: min(520px, 70vh);
+
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(247, 234, 216, 0.38) 0%,
+    rgba(232, 211, 185, 0.19) 42%,
+    rgba(203, 178, 146, 0) 75%
+  );
+
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+/* =========================================================
+   3D CORRIDOR TRACKS
+   The tracks begin just outside the central logo safe zone.
+========================================================= */
+
+.tunnel-track {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  perspective: 1000px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+}
+
+.tunnel-product {
+  position: absolute;
+  top: 50%;
+
+  width: clamp(115px, 12vw, 190px);
+  aspect-ratio: 3 / 4;
+
+  background-color: #B79A7A;
+  background-size: cover;
+  background-position: center;
+
+  border: 0;
+  border-radius: 3px;
+
+  box-shadow:
+    0 20px 55px rgba(75, 52, 32, 0.22),
+    0 5px 16px rgba(75, 52, 32, 0.12);
+
+  opacity: 0;
+
+  will-change: transform, opacity, filter;
+
+  animation-duration: 7s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Left wall: cards move from the inner vanishing area outward. */
+.tunnel-track-left .tunnel-product {
+  left: 50%;
+  animation-name: tunnel-left-flight;
+}
+
+/* Right wall is an exact mirror of the left wall. */
+.tunnel-track-right .tunnel-product {
+  left: 50%;
+  animation-name: tunnel-right-flight;
+}
+
+/* =========================================================
+   CARD LANES
+   Separate vertical lanes prevent cards from colliding.
+========================================================= */
+
+.tunnel-product-1 {
+  --lane-y: -34vh;
+  --lane-delay: 0s;
+}
+
+.tunnel-product-2 {
+  --lane-y: -20vh;
+  --lane-delay: 0s;
+}
+
+.tunnel-product-3 {
+  --lane-y: -7vh;
+  --lane-delay: 0s;
+}
+
+.tunnel-product-4 {
+  --lane-y: 7vh;
+  --lane-delay: 0s;
+}
+
+.tunnel-product-5 {
+  --lane-y: 20vh;
+  --lane-delay: 0s;
+}
+
+.tunnel-product-6 {
+  --lane-y: 34vh;
+  --lane-delay: 0s;
+}
+
+.tunnel-product-7 {
+  --lane-y: -27vh;
+  --lane-delay: 0s;
+}
+
+.tunnel-product-8 {
+  --lane-y: 27vh;
+  --lane-delay: 0s;
+}
+
+/* =========================================================
+   LEFT TUNNEL MOTION
+   Start near the vanishing point, then travel outwards.
+========================================================= */
+
+@keyframes tunnel-left-flight {
+  0% {
+    opacity: 0;
+
+    transform:
+      translate3d(18vw, var(--lane-y), -850px)
+      scale(0.08)
+      rotateY(60deg);
+
+    filter: brightness(0.7);
+  }
+
+  12% {
+    opacity: 0;
+  }
+
+  27% {
+    opacity: 0.65;
+
+    transform:
+      translate3d(14vw, var(--lane-y), -480px)
+      scale(0.35)
+      rotateY(60deg);
+
+    filter: brightness(0.8);
+  }
+
+  52% {
+    opacity: 0.95;
+
+    transform:
+      translate3d(-1vw, var(--lane-y), -100px)
+      scale(0.72)
+      rotateY(60deg);
+
+    filter: brightness(0.94);
+  }
+
+  78% {
+    opacity: 1;
+
+    transform:
+      translate3d(-23vw, var(--lane-y), 180px)
+      scale(1.08)
+      rotateY(60deg);
+
+    filter: brightness(1);
+  }
+
+  100% {
+    opacity: 0;
+
+    transform:
+      translate3d(-48vw, var(--lane-y), 380px)
+      scale(1.45)
+      rotateY(60deg);
+
+    filter: brightness(1);
+  }
+}
+
+/* =========================================================
+   RIGHT TUNNEL MOTION — MIRRORED
+========================================================= */
+
+@keyframes tunnel-right-flight {
+  0% {
+    opacity: 0;
+
+    transform:
+      translate3d(-18vw, var(--lane-y), -850px)
+      scale(0.08)
+      rotateY(-60deg);
+
+    filter: brightness(0.7);
+  }
+
+  12% {
+    opacity: 0;
+  }
+
+  27% {
+    opacity: 0.65;
+
+    transform:
+      translate3d(-14vw, var(--lane-y), -480px)
+      scale(0.35)
+      rotateY(-60deg);
+
+    filter: brightness(0.8);
+  }
+
+  52% {
+    opacity: 0.95;
+
+    transform:
+      translate3d(1vw, var(--lane-y), -100px)
+      scale(0.72)
+      rotateY(-60deg);
+
+    filter: brightness(0.94);
+  }
+
+  78% {
+    opacity: 1;
+
+    transform:
+      translate3d(23vw, var(--lane-y), 180px)
+      scale(1.08)
+      rotateY(-60deg);
+
+    filter: brightness(1);
+  }
+
+  100% {
+    opacity: 0;
+
+    transform:
+      translate3d(48vw, var(--lane-y), 380px)
+      scale(1.45)
+      rotateY(-60deg);
+
+    filter: brightness(1);
+  }
+}
+
+/* =========================================================
+   CENTRAL BRANDING
+   Sits above the product tunnel at all times.
+========================================================= */
+
+.tunnel-brand {
+  position: absolute;
+  z-index: 10;
+
+  top: 50%;
+  left: 50%;
+
+  width: min(440px, 38vw);
+  min-width: 300px;
+
+  padding: 28px 18px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  transform: translate(-50%, -50%);
+  text-align: center;
+
+  /* Opaque-enough centre protects the logo from busy imagery. */
+  border-radius: 24px;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(199, 172, 140, 0.82) 0%,
+    rgba(199, 172, 140, 0.62) 58%,
+    rgba(199, 172, 140, 0) 100%
+  );
+
+  animation: tunnel-brand-entrance 1.1s ease both;
+}
+
+/* Original Alohomora logo asset */
+.tunnel-brand-logo {
+  display: block;
+
+  width: clamp(76px, 8vw, 108px);
+  height: clamp(76px, 8vw, 108px);
+
+  margin: 0 0 18px;
+
+  object-fit: contain;
+
+  filter: drop-shadow(
+    0 5px 15px rgba(66, 47, 29, 0.22)
+  );
+}
+
+.tunnel-brand h1 {
+  margin: 0;
+
+  color: #FFFFFF;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(34px, 4.5vw, 58px);
+  font-weight: 700;
+  letter-spacing: 4px;
+  line-height: 1.15;
+
+  white-space: nowrap;
+
+  text-shadow:
+    0 3px 18px rgba(65, 45, 27, 0.3);
+}
+
+.tunnel-brand > p {
+  margin: 14px 0 0;
+
+  color: rgba(255, 255, 255, 0.96);
+
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  line-height: 1.7;
+}
+
+/* Loading line */
+.tunnel-loading-line {
+  width: 115px;
+  height: 3px;
+
+  margin-top: 30px;
+  overflow: hidden;
+
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.tunnel-loading-line span {
+  display: block;
+
+  width: 42%;
+  height: 100%;
+
+  border-radius: inherit;
+  background: #FFFFFF;
+
+  animation: tunnel-loading 1.2s ease-in-out infinite;
+}
+
+@keyframes tunnel-loading {
+  0% {
+    transform: translateX(-110%);
+  }
+
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+/* Bottom tagline */
+.tunnel-bottom-text {
+  position: absolute;
+  z-index: 10;
+
+  bottom: 34px;
+  left: 0;
+
+  width: 100%;
+
+  color: rgba(255, 255, 255, 0.95);
+
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-align: center;
+}
+
+@keyframes tunnel-brand-entrance {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+  .tunnel-product {
+    width: 15vw;
+  }
+
+  .tunnel-brand {
+    width: 42vw;
+  }
+
+  .tunnel-brand h1 {
+    font-size: clamp(30px, 5vw, 44px);
+    letter-spacing: 2px;
+  }
+}
+
+@media (max-width: 600px) {
+  .tunnel-product {
+    width: 21vw;
+  }
+
+  .tunnel-brand {
+    width: 84vw;
+    min-width: 0;
+    padding: 20px 8px;
+  }
+
+  .tunnel-brand-logo {
+    width: 68px;
+    height: 68px;
+  }
+
+  .tunnel-brand h1 {
+    font-size: clamp(27px, 8vw, 38px);
+    letter-spacing: 1.5px;
+  }
+
+  .tunnel-brand > p {
+    max-width: 270px;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .tunnel-bottom-text {
+    bottom: 22px;
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .tunnel-product-1 { --lane-y: -30vh; }
+  .tunnel-product-2 { --lane-y: -19vh; }
+  .tunnel-product-3 { --lane-y: -7vh; }
+  .tunnel-product-4 { --lane-y: 7vh; }
+  .tunnel-product-5 { --lane-y: 19vh; }
+  .tunnel-product-6 { --lane-y: 30vh; }
+  .tunnel-product-7 { --lane-y: -25vh; }
+  .tunnel-product-8 { --lane-y: 25vh; }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .tunnel-product {
+    animation-duration: 14s;
+  }
+
+  .tunnel-loading-line span {
+    animation: none;
+  }
+}

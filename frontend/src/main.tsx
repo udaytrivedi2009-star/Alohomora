@@ -15,10 +15,13 @@ import "./styles/wishlist.css";
 import "./styles/orders.css";
 import "./styles/alohomora-customer.css";
 import "./styles/storefront.css";
+import "./styles/hero-about-fixes.css";
+import "./styles/site-updates.css";
+import "./styles/animated-background.css";
+import "./styles/review-carousel-fix.css";
 
-// IMPORTANT: Load the new Alohomora design stylesheet
-// after the existing styles so its rules can override them.
-import "./styles/storefront.css";
+/* Always keep this stylesheet last */
+import "./styles/deals-reviews-fix.css";
 
 import App from "./App";
 
