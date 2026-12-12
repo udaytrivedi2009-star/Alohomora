@@ -4,6 +4,7 @@ import { IUserRepository } from '../../domain/repositories/IUserRepository';
 import { SafeUser, UserRole } from '../../domain/entities/User';
 import { AppError } from '../errors/AppError';
 import { env } from '../../config/env';
+import { verifyFirebaseIdToken } from '../../config/firebase';
 
 export interface RegisterDTO {
   name: string;
@@ -54,6 +55,7 @@ export class AuthService {
       email: normalizedEmail,
       passwordHash,
       role,
+      authProvider: 'local',
     });
 
     const token = this.generateToken(user.id, user.role);
@@ -68,7 +70,7 @@ export class AuthService {
     const normalizedEmail = dto.email.toLowerCase().trim();
 
     const user = await this.userRepository.findByEmail(normalizedEmail);
-    if (!user) {
+    if (!user || !user.passwordHash) {
       throw new AppError(401, 'Invalid email or password');
     }
 
@@ -82,6 +84,54 @@ export class AuthService {
     return {
       user: user.toSafeObject(),
       token,
+    };
+  }
+
+  async firebaseLogin(idToken: string): Promise<AuthResponse> {
+    const decoded = await verifyFirebaseIdToken(idToken);
+
+    if (!decoded.email) {
+      throw new AppError(400, 'Email permission is required for social login');
+    }
+
+    const normalizedEmail = decoded.email.toLowerCase().trim();
+    let user = await this.userRepository.findByFirebaseUid(decoded.uid);
+
+    if (!user) {
+      user = await this.userRepository.findByEmail(normalizedEmail);
+    }
+
+    if (user) {
+      if (user.role !== 'customer') {
+        throw new AppError(403, 'Social login is only supported for customer accounts');
+      }
+
+      if (!user.firebaseUid) {
+        const linked = await this.userRepository.linkFirebaseAccount(user.id, decoded.uid);
+        if (linked) {
+          user = linked;
+        }
+      }
+    } else {
+      const displayName =
+        typeof decoded.name === 'string' && decoded.name.trim().length > 0
+          ? decoded.name.trim()
+          : normalizedEmail.split('@')[0];
+
+      user = await this.userRepository.create({
+        name: displayName,
+        email: normalizedEmail,
+        role: 'customer',
+        firebaseUid: decoded.uid,
+        authProvider: 'firebase',
+      });
+    }
+
+    const token = this.generateToken(user.id, user.role);
+
+    return {
+      token,
+      user: user.toSafeObject(),
     };
   }
 

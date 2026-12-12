@@ -10,6 +10,8 @@ export class MongoUserRepository implements IUserRepository {
       email: doc.email,
       passwordHash: doc.passwordHash,
       role: doc.role,
+      firebaseUid: doc.firebaseUid,
+      authProvider: doc.authProvider,
       createdAt: doc.createdAt,
       updatedAt: doc.updatedAt,
     });
@@ -25,13 +27,29 @@ export class MongoUserRepository implements IUserRepository {
     return doc ? this.mapToEntity(doc) : null;
   }
 
+  async findByFirebaseUid(firebaseUid: string): Promise<User | null> {
+    const doc = await UserModel.findOne({ firebaseUid }).exec();
+    return doc ? this.mapToEntity(doc) : null;
+  }
+
   async create(user: CreateUserDTO): Promise<User> {
     const doc = await UserModel.create({
       name: user.name,
       email: user.email.toLowerCase().trim(),
       passwordHash: user.passwordHash,
       role: user.role,
+      firebaseUid: user.firebaseUid,
+      authProvider: user.authProvider ?? 'local',
     });
     return this.mapToEntity(doc);
+  }
+
+  async linkFirebaseAccount(userId: string, firebaseUid: string): Promise<User | null> {
+    const doc = await UserModel.findByIdAndUpdate(
+      userId,
+      { $set: { firebaseUid } },
+      { new: true }
+    ).exec();
+    return doc ? this.mapToEntity(doc) : null;
   }
 }

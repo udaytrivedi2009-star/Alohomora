@@ -18,6 +18,10 @@ export const loginSchema = z.object({
   password: z.string().min(1, 'Password is required'),
 });
 
+export const firebaseLoginSchema = z.object({
+  idToken: z.string().trim().min(1, 'Firebase ID token is required'),
+});
+
 const userRepository = new MongoUserRepository();
 const authService = new AuthService(userRepository);
 const authController = new AuthController(authService);
@@ -26,6 +30,7 @@ const router = Router();
 
 router.post('/register', validate(registerSchema), authController.register);
 router.post('/login', validate(loginSchema), authController.login);
+router.post('/firebase', validate(firebaseLoginSchema), authController.firebaseLogin);
 router.get('/me', authenticate, authController.me);
 
 export default router;

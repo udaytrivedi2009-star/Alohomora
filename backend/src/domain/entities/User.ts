@@ -1,11 +1,14 @@
 export type UserRole = 'admin' | 'vendor' | 'customer';
+export type AuthProvider = 'local' | 'firebase';
 
 export interface UserProps {
   id: string;
   name: string;
   email: string;
-  passwordHash: string;
+  passwordHash?: string;
   role: UserRole;
+  firebaseUid?: string;
+  authProvider?: AuthProvider;
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -23,8 +26,10 @@ export class User {
   readonly id: string;
   readonly name: string;
   readonly email: string;
-  readonly passwordHash: string;
+  readonly passwordHash?: string;
   readonly role: UserRole;
+  readonly firebaseUid?: string;
+  readonly authProvider: AuthProvider;
   readonly createdAt?: Date;
   readonly updatedAt?: Date;
 
@@ -34,6 +39,8 @@ export class User {
     this.email = props.email;
     this.passwordHash = props.passwordHash;
     this.role = props.role;
+    this.firebaseUid = props.firebaseUid;
+    this.authProvider = props.authProvider ?? 'local';
     this.createdAt = props.createdAt;
     this.updatedAt = props.updatedAt;
   }

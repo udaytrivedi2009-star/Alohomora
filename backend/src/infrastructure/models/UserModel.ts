@@ -1,11 +1,13 @@
 import mongoose, { Document, Schema } from 'mongoose';
-import { UserRole } from '../../domain/entities/User';
+import { AuthProvider, UserRole } from '../../domain/entities/User';
 
 export interface IUserDocument extends Document {
   name: string;
   email: string;
-  passwordHash: string;
+  passwordHash?: string;
   role: UserRole;
+  firebaseUid?: string;
+  authProvider: AuthProvider;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -26,12 +28,22 @@ const userSchema = new Schema<IUserDocument>(
     },
     passwordHash: {
       type: String,
-      required: true,
+      required: false,
     },
     role: {
       type: String,
       enum: ['admin', 'vendor', 'customer'],
       default: 'customer',
+    },
+    firebaseUid: {
+      type: String,
+      unique: true,
+      sparse: true,
+    },
+    authProvider: {
+      type: String,
+      enum: ['local', 'firebase'],
+      default: 'local',
     },
   },
   {

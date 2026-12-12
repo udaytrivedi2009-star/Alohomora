@@ -23,6 +23,15 @@ export class AuthController {
     }
   };
 
+  firebaseLogin = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const result = await this.authService.firebaseLogin(req.body.idToken);
+      res.status(200).json(result);
+    } catch (error) {
+      next(error);
+    }
+  };
+
   me = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       if (!req.user) {
