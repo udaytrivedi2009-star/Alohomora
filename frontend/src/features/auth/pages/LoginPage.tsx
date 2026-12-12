@@ -25,7 +25,7 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  const { login } = useAuth();
+  const { login, socialLogin } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -81,6 +81,26 @@ export default function LoginPage() {
       setSubmitting(false);
     }
   };
+  const handleSocialLogin = async (provider: "google" | "facebook") => {
+  setError("");
+
+  try {
+    setSubmitting(true);
+
+    await socialLogin(provider);
+
+    const destination = location.state?.from || "/";
+    navigate(destination, { replace: true });
+  } catch (err: unknown) {
+    setError(
+      err instanceof Error
+        ? err.message
+        : `Unable to sign in with ${provider}. Please try again.`
+    );
+  } finally {
+    setSubmitting(false);
+  }
+};
 
   return (
     <main className="alo-auth-page">
@@ -268,26 +288,24 @@ export default function LoginPage() {
             </div>
 
             <div className="alo-social-buttons">
-              <button
-                type="button"
-                onClick={() =>
-                  setError("Google login is not connected yet.")
-                }
-              >
-                <span className="alo-google-icon">G</span>
-                Google
-              </button>
+  <button
+    type="button"
+    onClick={() => handleSocialLogin("google")}
+    disabled={submitting}
+  >
+    <span className="alo-google-icon">G</span>
+    {submitting ? "Please wait..." : "Google"}
+  </button>
 
-              <button
-                type="button"
-                onClick={() =>
-                  setError("Facebook login is not connected yet.")
-                }
-              >
-                <span className="alo-facebook-icon">f</span>
-                Facebook
-              </button>
-            </div>
+  <button
+    type="button"
+    onClick={() => handleSocialLogin("facebook")}
+    disabled={submitting}
+  >
+    <span className="alo-facebook-icon">f</span>
+    {submitting ? "Please wait..." : "Facebook"}
+  </button>
+</div>
 
             <p className="alo-signup-prompt">
               New to Alohomora? <Link to="/register">Create an account</Link>

@@ -54,3 +54,11 @@ export const checkBackendHealth = async () => {
   const response = await api.get<HealthResponse>("/health");
   return response.data;
 };
+
+export const loginWithFirebase = async (idToken: string) => {
+  const response = await api.post<AuthResponse>("/auth/firebase", {
+    idToken,
+  });
+
+  return response.data;
+};
