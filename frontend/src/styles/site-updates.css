@@ -1,0 +1,545 @@
+
+/* =====================================================
+   ALOHOMORA — SAGE & SAND DESIGN SYSTEM
+   Replace the complete site-updates.css with this file.
+===================================================== */
+
+:root {
+  --alo-ivory: #F5F0E6;
+  --alo-sand: #E8DDC9;
+  --alo-light-sand: #F3EBDD;
+  --alo-soft-sage: #DCE5D8;
+  --alo-sage: #78917C;
+  --alo-deep-sage: #344E41;
+  --alo-dark: #3D493F;
+  --alo-muted: #77766D;
+  --alo-white: #FFFFFF;
+  --alo-border: #E6DDCF;
+
+  --alo-shadow:
+    0 10px 30px rgba(57, 65, 48, 0.07);
+}
+
+/* =====================================================
+   GLOBAL BACKGROUND
+===================================================== */
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: var(--alo-ivory) !important;
+  color: var(--alo-dark);
+}
+
+/* Subtle decorative background.
+   No images or external assets required. */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 8% 12%,
+      rgba(213, 221, 206, 0.30),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 92% 35%,
+      rgba(233, 223, 207, 0.38),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 45% 95%,
+      rgba(213, 221, 206, 0.20),
+      transparent 32%
+    );
+}
+
+/* =====================================================
+   HOMEPAGE BACKGROUND ALTERNATION
+===================================================== */
+
+.page-home {
+  width: 100%;
+  min-height: 100vh;
+  background: transparent !important;
+  color: var(--alo-dark);
+}
+
+.page-home .home-content {
+  width: 100%;
+  background: transparent;
+}
+
+/* Hero remains clean and bright */
+
+.page-home .home-hero {
+  background: var(--alo-white);
+  border-color: var(--alo-border);
+  box-shadow: var(--alo-shadow);
+}
+
+/* Beige section */
+
+.page-home .category-section,
+.page-home .trending-section {
+  background:
+    linear-gradient(
+      135deg,
+      #F1EADD 0%,
+      #E9DFCF 100%
+    ) !important;
+  border: 1px solid var(--alo-border);
+}
+
+/* White section */
+
+.page-home .deals-section,
+.page-home .testimonials-section {
+  background: var(--alo-white) !important;
+  border: 1px solid var(--alo-border);
+  box-shadow: var(--alo-shadow);
+}
+
+/* Newsletter */
+
+.page-home .newsletter-banner {
+  background:
+    linear-gradient(
+      120deg,
+      #E9DFCF,
+      #F4EDE1
+    ) !important;
+  border: 1px solid var(--alo-border);
+}
+
+/* Section headings */
+
+.page-home .store-section-heading h2 {
+  color: var(--alo-dark) !important;
+}
+
+.page-home .store-section-heading p {
+  color: var(--alo-muted) !important;
+}
+
+.page-home .section-eyebrow {
+  color: var(--alo-sage) !important;
+}
+
+/* Category cards */
+
+.page-home .category-tile {
+  background: var(--alo-white) !important;
+  border: 1px solid var(--alo-border) !important;
+  box-shadow: 0 5px 18px rgba(57, 65, 48, 0.04);
+}
+
+.page-home .category-tile:hover {
+  box-shadow: 0 15px 30px rgba(57, 65, 48, 0.12);
+}
+
+.page-home .category-icon {
+  background: var(--alo-soft-sage) !important;
+  color: var(--alo-deep-sage) !important;
+  border-color: transparent !important;
+}
+
+/* Product cards */
+
+.page-home .deal-card-wrap {
+  background: var(--alo-light-sand) !important;
+  border: 1px solid var(--alo-border);
+}
+
+.page-home .review-card {
+  background: var(--alo-ivory) !important;
+  border-color: var(--alo-border) !important;
+}
+
+.page-home .review-avatar {
+  background: var(--alo-soft-sage) !important;
+  color: var(--alo-deep-sage) !important;
+}
+
+/* Newsletter input */
+
+.page-home .newsletter-form input {
+  background: var(--alo-white) !important;
+  border: 1px solid var(--alo-border) !important;
+  color: var(--alo-dark) !important;
+}
+
+.page-home .newsletter-form button {
+  background: var(--alo-deep-sage) !important;
+  color: var(--alo-white) !important;
+}
+
+/* =====================================================
+   SITE-WIDE BUTTON DETAILS
+===================================================== */
+
+button {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* =====================================================
+   FOOTER — FIXED LAYOUT
+   Keep the original sage-green footer.
+===================================================== */
+
+.alo-footer {
+  display: block !important;
+  position: relative;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 0 !important;
+  height: auto !important;
+  box-sizing: border-box;
+
+  margin: 55px 0 0 !important;
+  padding: 48px clamp(22px, 5vw, 75px) 20px !important;
+
+  background: var(--alo-deep-sage) !important;
+  color: var(--alo-white) !important;
+
+  overflow: hidden !important;
+}
+
+/* Footer columns */
+
+.alo-footer-grid {
+  display: grid !important;
+  grid-template-columns:
+    minmax(220px, 1.5fr)
+    repeat(3, minmax(140px, 1fr)) !important;
+
+  align-items: start !important;
+  gap: 38px !important;
+
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto !important;
+}
+
+/* Brand section */
+
+.alo-footer-brand {
+  min-width: 0;
+}
+
+.alo-footer-brand p {
+  max-width: 290px;
+  margin: 16px 0 !important;
+  color: #E3E9DF !important;
+  font-size: 13px !important;
+  line-height: 1.7 !important;
+}
+
+.alo-footer-logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+
+  color: #FFFFFF !important;
+  font-size: 22px !important;
+  text-decoration: none !important;
+}
+
+.alo-footer-logo img {
+  display: block;
+  width: 40px !important;
+  height: 40px !important;
+  max-width: 40px !important;
+  object-fit: contain;
+}
+
+/* Social media icons — IMPORTANT SIZE FIX */
+
+.alo-footer-socials {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 11px !important;
+
+  width: auto !important;
+  height: auto !important;
+  margin-top: 17px !important;
+}
+
+.alo-footer-socials a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  flex: 0 0 38px !important;
+  width: 38px !important;
+  min-width: 38px !important;
+  max-width: 38px !important;
+
+  height: 38px !important;
+  min-height: 38px !important;
+  max-height: 38px !important;
+
+  padding: 0 !important;
+  box-sizing: border-box !important;
+
+  border: 1px solid rgba(255,255,255,0.3) !important;
+  border-radius: 50% !important;
+
+  color: #FFFFFF !important;
+  background: transparent !important;
+  text-decoration: none !important;
+}
+
+/* This prevents the giant Facebook / Instagram / YouTube icons */
+
+.alo-footer-socials svg {
+  display: block !important;
+  width: 19px !important;
+  min-width: 19px !important;
+  max-width: 19px !important;
+
+  height: 19px !important;
+  min-height: 19px !important;
+  max-height: 19px !important;
+
+  flex: 0 0 19px !important;
+  font-size: 19px !important;
+}
+
+/* Footer link columns */
+
+.alo-footer-column {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+
+  gap: 12px !important;
+  min-width: 0 !important;
+}
+
+.alo-footer-column h3 {
+  display: block !important;
+  margin: 3px 0 7px !important;
+
+  color: #FFFFFF !important;
+  font-size: 17px !important;
+  line-height: 1.3 !important;
+}
+
+.alo-footer-column a {
+  display: block !important;
+  width: fit-content !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  color: #E3E9DF !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+
+  text-decoration: none !important;
+}
+
+.alo-footer-column a:hover,
+.alo-footer-bottom a:hover {
+  color: #E9DFCF !important;
+}
+
+/* Footer bottom row */
+
+.alo-footer-bottom {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+
+  gap: 20px !important;
+
+  width: 100%;
+  max-width: 1400px;
+  margin: 35px auto 0 !important;
+  padding-top: 18px !important;
+
+  border-top: 1px solid rgba(255,255,255,0.2) !important;
+
+  color: #E3E9DF !important;
+  font-size: 12px !important;
+}
+
+.alo-footer-bottom a {
+  color: #E3E9DF !important;
+  text-decoration: none !important;
+}
+
+.alo-footer-bottom div {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  gap: 22px !important;
+}
+
+/* =====================================================
+   ABOUT PAGE FOOTER POSITION
+===================================================== */
+
+.about-page {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 100vh !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  background: var(--alo-ivory) !important;
+}
+
+.about-page .about-content {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 0 24px 45px;
+}
+
+.about-page .alo-footer {
+  flex-shrink: 0;
+  width: 100% !important;
+}
+
+/* =====================================================
+   RESPONSIVE FOOTER
+===================================================== */
+
+@media (max-width: 900px) {
+  .alo-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 32px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .alo-footer {
+    padding: 38px 22px 20px !important;
+  }
+
+  .alo-footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 28px 18px !important;
+  }
+
+  .alo-footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .alo-footer-bottom {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 15px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .alo-footer-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .alo-footer-brand {
+    grid-column: auto;
+  }
+}
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* =====================================================
+   WARM BOTANICAL PAGE BACKGROUNDS
+===================================================== */
+
+.page-home,
+.page-home .home-content {
+  background: transparent !important;
+}
+
+.page-home .category-section {
+  background: linear-gradient(135deg, #E8DDC9, #F3EBDD) !important;
+  border: 1px solid #E6DDCF;
+  border-radius: 20px;
+}
+
+.page-home .deals-section {
+  background: #FFFFFF !important;
+  border: 1px solid #E6DDCF;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(57, 65, 48, 0.06);
+}
+
+.page-home .trending-section {
+  background: linear-gradient(135deg, #DCE5D8, #EEF1E9) !important;
+  border: 1px solid #D5DED1;
+  border-radius: 20px;
+}
+
+.page-home .testimonials-section {
+  background: #F5F0E6 !important;
+  border-color: #E6DDCF !important;
+}
+
+.page-home .newsletter-banner {
+  background: linear-gradient(120deg, #E8DDC9, #F5F0E6) !important;
+  border: 1px solid #E6DDCF;
+}
+
+.page-home .category-tile {
+  background: #FFFFFF !important;
+  border-color: #E6DDCF !important;
+}
+
+.page-home .deal-card-wrap {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.page-home .review-card {
+  background: #FFFFFF !important;
+  border-color: #E6DDCF !important;
+}
+
+.page-home .review-card.review-center {
+  box-shadow: 0 22px 55px rgba(61, 73, 63, 0.16) !important;
+}
+
+.page-home .review-control:hover {
+  background: #78917C !important;
+}
+
+.alo-footer {
+  background: #78917C !important;
+  color: #FFFFFF !important;
+}

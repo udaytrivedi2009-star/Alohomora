@@ -1,0 +1,359 @@
+
+.account-page {
+  min-height: 100vh;
+  background: #ffffff;
+  color: #252525;
+}
+
+.account-container {
+  max-width: 1200px;
+  margin: 45px auto 75px;
+  padding: 0 20px;
+}
+
+.account-heading {
+  margin-bottom: 35px;
+}
+
+.account-heading h1 {
+  font-size: 34px;
+  margin: 10px 0;
+}
+
+.account-heading p {
+  color: #777777;
+}
+
+.account-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 25px;
+  align-items: start;
+}
+
+.account-sidebar {
+  padding: 25px;
+  background: #f5f5f5;
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.account-avatar {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 15px;
+  display: grid;
+  place-items: center;
+  background: #fff1c5;
+  color: #997000;
+  border-radius: 50%;
+}
+
+.account-sidebar h3 {
+  margin: 0 0 5px;
+}
+
+.account-sidebar > p {
+  color: #777777;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.account-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 25px;
+  text-align: left;
+}
+
+.account-menu a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  color: #555555;
+  text-decoration: none;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.account-menu a:hover,
+.account-menu a.account-menu-active {
+  background: #fff1c5;
+  color: #806000;
+  font-weight: 700;
+}
+
+.account-main {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.account-card {
+  padding: 25px;
+  border: 1px solid #e7e7e7;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.account-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.account-card-heading h2 {
+  font-size: 20px;
+  margin: 0 0 6px;
+}
+
+.account-card-heading p {
+  font-size: 13px;
+  color: #888888;
+  margin: 0;
+}
+
+.account-edit-btn,
+.account-cancel-btn,
+.account-add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.account-edit-btn,
+.account-add-btn {
+  border: none;
+  background: #f5c542;
+  color: #222222;
+}
+
+.account-edit-btn:hover,
+.account-add-btn:hover {
+  background: #eab72b;
+}
+
+.account-cancel-btn {
+  border: 1px solid #dddddd;
+  background: #ffffff;
+  color: #555555;
+}
+
+.profile-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.profile-fields label,
+.address-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #444444;
+}
+
+.profile-fields input,
+.address-form input,
+.address-form textarea,
+.address-form select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dddddd;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #252525;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  outline: none;
+}
+
+.profile-fields input:focus,
+.address-form input:focus,
+.address-form textarea:focus,
+.address-form select:focus {
+  border-color: #d5a72b;
+  box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.14);
+}
+
+.profile-fields input:disabled {
+  background: #f6f6f6;
+  color: #666666;
+  cursor: not-allowed;
+}
+
+.account-save-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 7px;
+  background: #f5c542;
+  color: #222222;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.account-save-btn:hover {
+  background: #eab72b;
+}
+
+.address-form {
+  padding: 20px;
+  margin-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #f8f8f8;
+  border-radius: 8px;
+}
+
+.address-form textarea {
+  resize: vertical;
+}
+
+.address-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.saved-address-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.saved-address-card {
+  padding: 18px;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.saved-address-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.saved-address-heading span {
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: #fff1c5;
+  color: #806000;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.saved-address-heading button {
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  color: #a34432;
+  cursor: pointer;
+}
+
+.saved-address-card > strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.saved-address-card p {
+  color: #666666;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 4px 0;
+}
+
+.no-addresses {
+  padding: 35px 15px;
+  text-align: center;
+  background: #f8f8f8;
+  border-radius: 8px;
+  color: #997000;
+}
+
+.no-addresses h3 {
+  color: #333333;
+  margin: 12px 0 7px;
+}
+
+.no-addresses p {
+  color: #777777;
+  font-size: 13px;
+}
+
+.account-success-message,
+.account-error-message {
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.account-success-message {
+  background: #edf7ed;
+  color: #347a36;
+}
+
+.account-error-message {
+  background: #fff0ee;
+  color: #a34432;
+}
+
+@media (max-width: 800px) {
+  .account-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .account-sidebar {
+    text-align: left;
+  }
+
+  .account-avatar {
+    margin-left: 0;
+  }
+
+  .account-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 550px) {
+  .profile-fields,
+  .address-form-grid,
+  .saved-address-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .account-card {
+    padding: 18px;
+  }
+
+  .account-card-heading {
+    align-items: flex-start;
+  }
+}

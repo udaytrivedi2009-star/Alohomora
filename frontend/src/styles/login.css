@@ -1,0 +1,3690 @@
+
+/* ==========================================
+   ALOHOMORA LOGIN PAGE
+   Cream, forest green and animated mascot
+   ========================================== */
+
+.alo-auth-page,
+.alo-auth-page * {
+  box-sizing: border-box;
+}
+
+.alo-auth-page {
+  min-height: 100vh;
+  width: 100%;
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 12% 18%, #eee3c9 0, transparent 28%),
+    radial-gradient(circle at 90% 80%, #e9dfc5 0, transparent 30%),
+    #f7f1df;
+  color: #244536;
+  font-family: inherit;
+}
+
+.alo-auth-shell {
+  width: min(1280px, 100%);
+  min-height: 760px;
+  display: grid;
+  grid-template-columns: 1fr 0.96fr;
+  overflow: hidden;
+  border: 1px solid #e8dfca;
+  border-radius: 30px;
+  background: #fffdf5;
+  box-shadow: 0 25px 75px rgba(67, 67, 37, 0.12);
+}
+
+/* LEFT PANEL */
+
+.alo-auth-welcome {
+  position: relative;
+  min-width: 0;
+  padding: 42px 50px 28px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 70% 78%, rgba(174, 197, 140, 0.35), transparent 48%),
+    linear-gradient(145deg, #f5f2df 0%, #edf0dc 55%, #e6edda 100%);
+}
+
+.alo-auth-logo {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #204535;
+  text-decoration: none;
+}
+
+.alo-logo-mark {
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 15px;
+  background: #214c3b;
+  color: #fff;
+  box-shadow: 0 7px 18px rgba(32, 76, 59, 0.18);
+}
+
+.alo-auth-logo strong,
+.alo-mobile-brand strong {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+}
+
+.alo-auth-logo small {
+  display: block;
+  margin-top: 3px;
+  color: #728074;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+}
+
+.alo-welcome-copy {
+  position: relative;
+  z-index: 1;
+  margin-top: 65px;
+  max-width: 470px;
+}
+
+.alo-welcome-eyebrow,
+.alo-form-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #637d68;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.alo-eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8ba78a;
+  box-shadow: 0 0 0 4px rgba(139, 167, 138, 0.15);
+}
+
+.alo-welcome-copy h1 {
+  margin: 18px 0 15px;
+  color: #203d31;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(42px, 4.2vw, 61px);
+  line-height: 1.07;
+  letter-spacing: -2px;
+}
+
+.alo-welcome-copy h1 em {
+  color: #789477;
+  font-weight: 500;
+}
+
+.alo-welcome-copy p {
+  max-width: 390px;
+  margin: 0;
+  color: #65766b;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   SVG MASCOT STAGE
+   ========================================== */
+
+.alo-mascot-stage {
+  position: relative;
+  isolation: isolate;
+  width: min(420px, 100%);
+  height: 420px;
+  margin: auto auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.alo-mascot-shadow {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: 20px;
+  width: 230px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(45, 69, 28, 0.17);
+  filter: blur(13px);
+  transform: translateX(-50%);
+  animation: mascot-shadow 1.1s ease-in-out infinite alternate;
+}
+
+.alo-mascot-svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: mascot-body-bob 1.1s ease-in-out infinite;
+  transform-origin: 50% 80%;
+}
+
+/* Walking feet */
+
+.mascot-left-leg {
+  transform-box: fill-box;
+  transform-origin: 50% 10%;
+  animation: mascot-left-step 1.1s ease-in-out infinite;
+}
+
+.mascot-right-leg {
+  transform-box: fill-box;
+  transform-origin: 50% 10%;
+  animation: mascot-right-step 1.1s ease-in-out infinite;
+}
+
+/* Arms swing while walking */
+
+.mascot-left-arm {
+  transform-box: view-box;
+  transform-origin: 100px 250px;
+  animation: mascot-left-swing 1.1s ease-in-out infinite;
+}
+
+.mascot-right-arm {
+  transform-box: view-box;
+  transform-origin: 310px 250px;
+  animation: mascot-right-swing 1.1s ease-in-out infinite;
+}
+
+/* Face */
+
+.mascot-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mascot-blink 5s infinite;
+}
+
+.mascot-eyelids {
+  opacity: 0;
+  transform: scaleY(0);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mascot-blink-lids 5s infinite;
+}
+
+.mascot-brows {
+  transition: transform 250ms ease;
+}
+
+.mascot-mouth {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mascot-mouth-move 2.5s ease-in-out infinite;
+}
+
+/* Hands begin lowered, then rise over the eyes */
+
+.mascot-cover-left,
+.mascot-cover-right {
+  opacity: 0;
+  transform-box: view-box;
+  transition:
+    transform 650ms cubic-bezier(.2, .8, .2, 1),
+    opacity 250ms ease;
+}
+
+.mascot-cover-left {
+  transform: translate(-12px, 65px) rotate(-15deg);
+  transform-origin: 150px 275px;
+}
+
+.mascot-cover-right {
+  transform: translate(12px, 65px) rotate(15deg);
+  transform-origin: 270px 275px;
+}
+
+/* Password focused: hands rise and cover eyes */
+
+.mascot-password .mascot-cover-left,
+.mascot-password .mascot-cover-right {
+  opacity: 1;
+  transform: translate(0, -4px) rotate(0);
+}
+
+.mascot-password .mascot-eyes,
+.mascot-password .mascot-eyelids {
+  opacity: 0;
+  animation: none;
+}
+
+.mascot-password .mascot-left-arm,
+.mascot-password .mascot-right-arm {
+  animation-play-state: paused;
+}
+
+.mascot-password .alo-mascot-svg {
+  animation: mascot-shy 1.8s ease-in-out infinite;
+}
+
+/* Peek: hands move slightly away from eyes */
+
+.mascot-peeking .mascot-cover-left {
+  transform: translate(-9px, 8px) rotate(-13deg);
+}
+
+.mascot-peeking .mascot-cover-right {
+  transform: translate(9px, 8px) rotate(13deg);
+}
+
+.mascot-peeking .mascot-eyes {
+  opacity: 1;
+  animation: none;
+}
+
+.mascot-peeking .mascot-eyelids {
+  opacity: 0;
+  animation: none;
+}
+
+/* Error and success reactions */
+
+.mascot-error .alo-mascot-svg {
+  animation: mascot-error-shake 450ms ease-in-out;
+}
+
+.mascot-success .alo-mascot-svg {
+  animation: mascot-happy-jump 650ms ease-in-out infinite;
+}
+
+.mascot-success .mascot-left-leg,
+.mascot-success .mascot-right-leg {
+  animation-duration: 0.45s;
+}
+
+/* Speech bubble */
+
+.alo-mascot-speech {
+  position: absolute;
+  z-index: 4;
+  top: 25px;
+  right: 0;
+  max-width: 190px;
+  padding: 12px 16px;
+  border: 1px solid #e2e8d9;
+  border-radius: 17px 17px 5px 17px;
+  background: #fffdf5;
+  color: #315b43;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 9px 24px rgba(35, 70, 49, 0.09);
+  animation: mascot-bubble-float 2.5s ease-in-out infinite;
+}
+
+.alo-welcome-bottom {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #6d7e70;
+  font-size: 12px;
+}
+
+.alo-welcome-bottom svg {
+  color: #58785e;
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   ANIMATIONS
+   ========================================== */
+
+@keyframes mascot-body-bob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-7px) rotate(1deg); }
+}
+
+@keyframes mascot-left-step {
+  0%, 100% { transform: rotate(10deg) translateY(-2px); }
+  50% { transform: rotate(-12deg) translateY(5px); }
+}
+
+@keyframes mascot-right-step {
+  0%, 100% { transform: rotate(-12deg) translateY(5px); }
+  50% { transform: rotate(10deg) translateY(-2px); }
+}
+
+@keyframes mascot-left-swing {
+  0%, 100% { transform: rotate(9deg); }
+  50% { transform: rotate(-9deg); }
+}
+
+@keyframes mascot-right-swing {
+  0%, 100% { transform: rotate(-9deg); }
+  50% { transform: rotate(9deg); }
+}
+
+@keyframes mascot-shadow {
+  from { transform: translateX(-50%) scaleX(1); opacity: .7; }
+  to { transform: translateX(-50%) scaleX(.82); opacity: .4; }
+}
+
+@keyframes mascot-blink {
+  0%, 42%, 46%, 78%, 82%, 100% { transform: scaleY(1); }
+  44%, 80% { transform: scaleY(.08); }
+}
+
+@keyframes mascot-blink-lids {
+  0%, 42%, 46%, 78%, 82%, 100% { opacity: 0; transform: scaleY(0); }
+  44%, 80% { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes mascot-mouth-move {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(.88); }
+}
+
+@keyframes mascot-shy {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(3px) rotate(1deg); }
+}
+
+@keyframes mascot-error-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px) rotate(-2deg); }
+  40% { transform: translateX(8px) rotate(2deg); }
+  60% { transform: translateX(-5px) rotate(-1deg); }
+  80% { transform: translateX(5px) rotate(1deg); }
+}
+
+@keyframes mascot-happy-jump {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  45% { transform: translateY(-16px) rotate(-2deg); }
+  70% { transform: translateY(0) rotate(2deg); }
+}
+
+@keyframes mascot-bubble-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* ==========================================
+   RIGHT LOGIN PANEL
+   ========================================== */
+
+.alo-auth-form-section {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 55px 60px;
+  background: #fffdf5;
+}
+
+.alo-form-inner {
+  width: min(100%, 430px);
+}
+
+.alo-mobile-brand {
+  display: none;
+}
+
+.alo-form-heading {
+  margin-bottom: 36px;
+  text-align: center;
+}
+
+.alo-form-kicker {
+  margin-bottom: 12px;
+}
+
+.alo-form-heading h2 {
+  margin: 0;
+  color: #1f3e31;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+
+.alo-form-heading p {
+  margin: 10px 0 0;
+  color: #899087;
+  font-size: 13px;
+}
+
+/* FORM */
+
+.alo-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+}
+
+.alo-field label {
+  display: block;
+  margin-bottom: 9px;
+  color: #405a4b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.alo-input-wrap {
+  min-height: 55px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  border: 1px solid #e4e8df;
+  border-radius: 12px;
+  background: #fffefa;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.alo-input-wrap:focus-within {
+  border-color: #78977d;
+  box-shadow: 0 0 0 4px rgba(120, 151, 125, 0.12);
+}
+
+.alo-input-icon {
+  flex-shrink: 0;
+  color: #79917d;
+}
+
+.alo-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  height: 53px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #294638;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.alo-input-wrap input::placeholder {
+  color: #a2a69e;
+}
+
+.alo-password-toggle {
+  width: 34px;
+  height: 36px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: #718578;
+  cursor: pointer;
+}
+
+.alo-password-toggle:hover {
+  color: #214c3b;
+}
+
+.alo-forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -10px;
+}
+
+.alo-forgot-row a,
+.alo-signup-prompt a {
+  color: #315e43;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.alo-forgot-row a:hover,
+.alo-signup-prompt a:hover {
+  color: #789477;
+  text-decoration: underline;
+}
+
+.alo-login-error {
+  margin: -5px 0 0;
+  padding: 11px 13px;
+  border: 1px solid #f1d0ca;
+  border-radius: 9px;
+  background: #fff5f3;
+  color: #a84236;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.alo-login-submit {
+  min-height: 55px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 0;
+  border-radius: 11px;
+  background: #244c3b;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 7px 17px rgba(36, 76, 59, 0.17);
+  transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.alo-login-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #193d2e;
+  box-shadow: 0 10px 22px rgba(36, 76, 59, 0.23);
+}
+
+.alo-login-submit:disabled {
+  cursor: not-allowed;
+  opacity: .7;
+}
+
+/* SOCIAL LOGIN */
+
+.alo-login-divider {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 29px 0 20px;
+}
+
+.alo-login-divider span {
+  height: 1px;
+  flex: 1;
+  background: #e8e9e2;
+}
+
+.alo-login-divider p {
+  margin: 0;
+  color: #9a9e95;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.alo-social-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.alo-social-buttons button {
+  min-height: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid #e7e9e2;
+  border-radius: 10px;
+  background: #fffefa;
+  color: #445348;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.alo-social-buttons button:hover {
+  border-color: #b9cbb9;
+  background: #f7f9f0;
+}
+
+.alo-google-icon {
+  color: #4285f4;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.alo-facebook-icon {
+  width: 19px;
+  height: 19px;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-radius: 4px;
+  background: #1877f2;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.alo-signup-prompt {
+  margin: 27px 0 0;
+  color: #858d83;
+  font-size: 12px;
+  text-align: center;
+}
+
+.alo-form-footer {
+  margin: 35px 0 0;
+  color: #a0a49b;
+  font-size: 10px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 1000px) {
+  .alo-auth-page {
+    padding: 16px;
+  }
+
+  .alo-auth-shell {
+    grid-template-columns: 1fr 1fr;
+    min-height: 700px;
+  }
+
+  .alo-auth-welcome {
+    padding: 32px 30px 24px;
+  }
+
+  .alo-auth-form-section {
+    padding: 40px 30px;
+  }
+
+  .alo-mascot-stage {
+    height: 350px;
+  }
+
+  .alo-welcome-copy {
+    margin-top: 45px;
+  }
+}
+
+@media (max-width: 700px) {
+  .alo-auth-page {
+    min-height: 100vh;
+    padding: 0;
+    align-items: stretch;
+    background: #fffdf5;
+  }
+
+  .alo-auth-shell {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .alo-auth-welcome {
+    min-height: 490px;
+    padding: 24px 25px 14px;
+  }
+
+  .alo-auth-logo {
+    display: none;
+  }
+
+  .alo-welcome-copy {
+    margin-top: 4px;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .alo-welcome-eyebrow {
+    font-size: 9px;
+  }
+
+  .alo-welcome-copy h1 {
+    margin: 13px 0 9px;
+    font-size: 38px;
+  }
+
+  .alo-welcome-copy p {
+    max-width: 360px;
+    margin: 0 auto;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .alo-mascot-stage {
+    width: min(330px, 90vw);
+    height: 280px;
+    margin: auto auto 0;
+  }
+
+  .alo-mascot-speech {
+    top: 10px;
+    right: -4px;
+    max-width: 150px;
+    padding: 9px 11px;
+    font-size: 11px;
+  }
+
+  .alo-welcome-bottom {
+    display: none;
+  }
+
+  .alo-auth-form-section {
+    flex: 1;
+    align-items: flex-start;
+    padding: 30px 25px 35px;
+  }
+
+  .alo-form-inner {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+  }
+
+  .alo-mobile-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    color: #244c3b;
+  }
+
+  .alo-mobile-brand .alo-logo-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  .alo-mobile-brand strong {
+    font-size: 21px;
+  }
+
+  .alo-form-heading {
+    margin-bottom: 25px;
+  }
+
+  .alo-form-heading h2 {
+    font-size: 29px;
+  }
+
+  .alo-login-form {
+    gap: 17px;
+  }
+
+  .alo-form-footer {
+    margin-top: 25px;
+  }
+}
+
+@media (max-width: 380px) {
+  .alo-auth-welcome {
+    min-height: 445px;
+    padding-inline: 17px;
+  }
+
+  .alo-welcome-copy h1 {
+    font-size: 32px;
+  }
+
+  .alo-mascot-stage {
+    height: 245px;
+  }
+
+  .alo-auth-form-section {
+    padding-inline: 18px;
+  }
+
+  .alo-social-buttons {
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alo-mascot-svg,
+  .alo-mascot-shadow,
+  .alo-mascot-speech,
+  .mascot-left-leg,
+  .mascot-right-leg,
+  .mascot-left-arm,
+  .mascot-right-arm,
+  .mascot-eyes,
+  .mascot-eyelids,
+  .mascot-mouth,
+  .mascot-cover-left,
+  .mascot-cover-right {
+    animation: none !important;
+  }
+
+  .alo-mascot-svg {
+    transform: none !important;
+  }
+
+  .alo-auth-page * {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* =====================================================
+   ALOHOMORA MASCOT - STANDING AND INTERACTIVE VERSION
+   ===================================================== */
+
+/* Keep the character upright and gently alive */
+.alo-mascot-svg {
+  animation: mascot-gentle-breath 3.5s ease-in-out infinite !important;
+  transform-origin: 50% 85%;
+}
+
+/* Feet stay firmly on the ground */
+.mascot-left-leg,
+.mascot-right-leg {
+  animation: none !important;
+  transform: none !important;
+  transform-box: initial;
+}
+
+/* Arms stay relaxed */
+.mascot-left-arm,
+.mascot-right-arm {
+  animation: none !important;
+  transform: none !important;
+}
+
+/* Remove the old walking and swinging animations */
+.mascot-password .mascot-left-arm,
+.mascot-password .mascot-right-arm,
+.mascot-email .mascot-left-arm,
+.mascot-email .mascot-right-arm {
+  animation: none !important;
+  transform: none !important;
+}
+
+/* Eyes */
+.mascot-eyes {
+  opacity: 1;
+  animation: none !important;
+  transition: opacity 200ms ease;
+}
+
+/* Pupils move towards the email field */
+.mascot-pupil {
+  transform: translate(0, 0);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 450ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.mascot-email .mascot-pupil {
+  transform: translate(9px, 2px);
+}
+
+/* Closed eyelids */
+.mascot-eyelids {
+  opacity: 0;
+  transform: none !important;
+  animation: none !important;
+  transition: opacity 180ms ease;
+}
+
+/* Password: close both eyes */
+.mascot-password .mascot-eyes {
+  opacity: 0;
+}
+
+.mascot-password .mascot-eyelids {
+  opacity: 1;
+}
+
+/* Show password: open eyes and peek */
+.mascot-peeking .mascot-eyes {
+  opacity: 1;
+}
+
+.mascot-peeking .mascot-eyelids {
+  opacity: 0;
+}
+
+.mascot-peeking .mascot-pupil {
+  transform: translate(5px, 0);
+}
+
+/* Keep hands lowered - no eye covering */
+.mascot-cover-left,
+.mascot-cover-right {
+  display: none !important;
+}
+
+/* Gentle breathing, not walking */
+@keyframes mascot-gentle-breath {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-3px) scale(1.006);
+  }
+}
+
+/* Shadow remains stable beneath the character */
+.alo-mascot-shadow {
+  animation: mascot-shadow 3.5s ease-in-out infinite;
+}
+
+/* Email expression */
+.mascot-email .mascot-brows {
+  transform: translateY(-2px);
+}
+
+/* Password expression */
+.mascot-password .mascot-mouth {
+  transform: scaleY(.8);
+  transform-origin: center;
+}
+
+/* Error expression */
+.mascot-error .alo-mascot-svg {
+  animation: mascot-error-shake 450ms ease-in-out !important;
+}
+
+/* Successful login: small happy jump */
+.mascot-success .alo-mascot-svg {
+  animation: mascot-happy-jump 650ms ease-in-out !important;
+}
+
+.mascot-success .mascot-left-leg,
+.mascot-success .mascot-right-leg {
+  animation: none !important;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .alo-mascot-svg,
+  .alo-mascot-shadow,
+  .mascot-pupil {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ==========================================
+   ALOHOMORA LOGIN — COMPACT EDITION
+   ========================================== */
+
+.alo-auth-page,
+.alo-auth-page * {
+  box-sizing: border-box;
+}
+
+.alo-auth-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 12% 18%, #eee3c9 0, transparent 28%),
+    radial-gradient(circle at 90% 80%, #e9dfc5 0, transparent 30%),
+    #f7f1df;
+  color: #244536;
+  font-family: inherit;
+}
+
+.alo-auth-shell {
+  width: min(1280px, 100%);
+  height: min(820px, calc(100vh - 32px));
+  min-height: 620px;
+  display: grid;
+  grid-template-columns: 1fr 0.96fr;
+  overflow: hidden;
+  border: 1px solid #e8dfca;
+  border-radius: 26px;
+  background: #fffdf5;
+  box-shadow: 0 25px 75px rgba(67, 67, 37, 0.12);
+}
+
+/* LEFT PANEL */
+
+.alo-auth-welcome {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 28px 42px 22px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 70% 78%, rgba(174, 197, 140, 0.35), transparent 48%),
+    linear-gradient(145deg, #f5f2df 0%, #edf0dc 55%, #e6edda 100%);
+}
+
+.alo-auth-logo {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: #204535;
+  text-decoration: none;
+}
+
+.alo-logo-mark {
+  width: 43px;
+  height: 43px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: #214c3b;
+  color: #fff;
+  box-shadow: 0 7px 18px rgba(32, 76, 59, 0.18);
+}
+
+.alo-auth-logo strong,
+.alo-mobile-brand strong {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+}
+
+.alo-auth-logo small {
+  display: block;
+  margin-top: 2px;
+  color: #728074;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+}
+
+.alo-welcome-copy {
+  position: relative;
+  z-index: 1;
+  margin-top: clamp(30px, 5vh, 52px);
+  max-width: 470px;
+}
+
+.alo-welcome-eyebrow,
+.alo-form-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #637d68;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.alo-eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8ba78a;
+  box-shadow: 0 0 0 4px rgba(139, 167, 138, 0.15);
+}
+
+.alo-welcome-copy h1 {
+  margin: 15px 0 12px;
+  color: #203d31;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(40px, 4vw, 58px);
+  line-height: 1.04;
+  letter-spacing: -2px;
+}
+
+.alo-welcome-copy h1 em {
+  color: #789477;
+  font-weight: 500;
+}
+
+.alo-welcome-copy p {
+  max-width: 390px;
+  margin: 0;
+  color: #65766b;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* ==========================================
+   MASCOT
+   ========================================== */
+
+.alo-mascot-stage {
+  position: relative;
+  isolation: isolate;
+  width: min(390px, 100%);
+  height: clamp(285px, 39vh, 365px);
+  min-height: 250px;
+  margin: auto auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.alo-mascot-shadow {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: 9px;
+  width: 220px;
+  height: 23px;
+  border-radius: 50%;
+  background: rgba(45, 69, 28, 0.2);
+  filter: blur(11px);
+  transform: translateX(-50%);
+}
+
+/* The SVG itself does not bob or float. */
+.alo-mascot-svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Feet remain still. */
+.mascot-legs {
+  transform: none;
+  transform-origin: center;
+}
+
+/* Gentle body turns, without lifting the feet. */
+.mascot-body {
+  transform-box: fill-box;
+  transform-origin: 50% 85%;
+  animation: mascot-natural-turn 6s ease-in-out infinite;
+  transition: transform 450ms ease;
+}
+
+.mascot-email .mascot-body {
+  transform: rotate(2deg);
+}
+
+.mascot-password .mascot-body {
+  transform: rotate(-2deg);
+  animation-play-state: paused;
+}
+
+.mascot-peeking .mascot-body {
+  transform: rotate(2deg);
+  animation-play-state: paused;
+}
+
+/* Arms stay relaxed in the normal state. */
+.mascot-left-arm,
+.mascot-right-arm {
+  transform-box: view-box;
+  transition: transform 450ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.mascot-left-arm {
+  transform-origin: 100px 250px;
+}
+
+.mascot-right-arm {
+  transform-origin: 310px 250px;
+}
+
+/* Eyes follow the email field. */
+.mascot-eyes {
+  transform-box: view-box;
+  transform-origin: center;
+  transition: opacity 220ms ease;
+}
+
+.mascot-pupil {
+  transition: transform 300ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.mascot-email .mascot-pupil {
+  transform: translate(8px, 1px);
+}
+
+/* Natural occasional blink. */
+.mascot-eyelids {
+  opacity: 0;
+  transform: scaleY(0);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mascot-blink-lids 6s ease-in-out infinite;
+}
+
+.mascot-password .mascot-eyes,
+.mascot-password .mascot-eyelids,
+.mascot-peeking .mascot-eyelids {
+  animation: none;
+}
+
+/* Password: hands rise to cover the eyes. */
+.mascot-cover-left,
+.mascot-cover-right {
+  opacity: 0;
+  transform-box: view-box;
+  transition:
+    transform 500ms cubic-bezier(.2, .8, .2, 1),
+    opacity 250ms ease;
+}
+
+.mascot-cover-left {
+  transform: translate(-12px, 65px) rotate(-15deg);
+  transform-origin: 150px 275px;
+}
+
+.mascot-cover-right {
+  transform: translate(12px, 65px) rotate(15deg);
+  transform-origin: 270px 275px;
+}
+
+.mascot-password .mascot-cover-left,
+.mascot-password .mascot-cover-right {
+  opacity: 1;
+  transform: translate(0, -4px) rotate(0);
+}
+
+.mascot-password .mascot-eyes,
+.mascot-password .mascot-eyelids {
+  opacity: 0;
+}
+
+/* Show-password: the hands move aside slightly. */
+.mascot-peeking .mascot-cover-left {
+  opacity: 1;
+  transform: translate(-9px, 8px) rotate(-13deg);
+}
+
+.mascot-peeking .mascot-cover-right {
+  opacity: 1;
+  transform: translate(9px, 8px) rotate(13deg);
+}
+
+.mascot-peeking .mascot-eyes {
+  opacity: 1;
+}
+
+/* Small facial reactions. */
+.mascot-brows {
+  transition: transform 300ms ease;
+}
+
+.mascot-email .mascot-brows {
+  transform: translateY(-2px);
+}
+
+.mascot-mouth {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mascot-soft-smile 3.5s ease-in-out infinite;
+}
+
+.mascot-password .mascot-mouth {
+  animation: none;
+  transform: scaleY(.85);
+}
+
+.mascot-error .mascot-body {
+  animation: mascot-error-reaction 450ms ease-in-out;
+}
+
+.mascot-success .mascot-body {
+  animation: mascot-success-reaction 650ms ease-in-out;
+}
+
+/* Speech bubble */
+.alo-mascot-speech {
+  position: absolute;
+  z-index: 4;
+  top: 18px;
+  right: 0;
+  max-width: 185px;
+  padding: 11px 15px;
+  border: 1px solid #e2e8d9;
+  border-radius: 16px 16px 5px 16px;
+  background: #fffdf5;
+  color: #315b43;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 9px 24px rgba(35, 70, 49, 0.09);
+  transition: transform 250ms ease;
+}
+
+.alo-mascot-speech:hover {
+  transform: translateY(-2px);
+}
+
+.alo-welcome-bottom {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #6d7e70;
+  font-size: 11px;
+}
+
+.alo-welcome-bottom svg {
+  color: #58785e;
+  flex-shrink: 0;
+}
+
+/* Mascot keyframes */
+@keyframes mascot-natural-turn {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(1.5deg); }
+  55% { transform: rotate(-1.5deg); }
+  75% { transform: rotate(.8deg); }
+}
+
+@keyframes mascot-blink-lids {
+  0%, 44%, 48%, 78%, 82%, 100% {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+  46%, 80% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes mascot-soft-smile {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(.94); }
+}
+
+@keyframes mascot-error-reaction {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+  75% { transform: rotate(-1deg); }
+}
+
+@keyframes mascot-success-reaction {
+  0%, 100% { transform: rotate(0deg); }
+  35% { transform: rotate(-3deg); }
+  70% { transform: rotate(2deg); }
+}
+
+/* ==========================================
+   RIGHT LOGIN PANEL
+   ========================================== */
+
+.alo-auth-form-section {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px clamp(28px, 5vw, 58px);
+  background: #fffdf5;
+  overflow-y: auto;
+}
+
+.alo-form-inner {
+  width: min(100%, 430px);
+  margin: auto;
+}
+
+.alo-mobile-brand {
+  display: none;
+}
+
+.alo-form-heading {
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.alo-form-kicker {
+  margin-bottom: 7px;
+}
+
+.alo-form-heading h2 {
+  margin: 0;
+  color: #1f3e31;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(29px, 3vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+
+.alo-form-heading p {
+  margin: 7px 0 0;
+  color: #899087;
+  font-size: 12px;
+}
+
+/* Portal selector */
+.alo-portal-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  padding: 5px;
+  margin-bottom: 23px;
+  border: 1px solid #ece8dd;
+  border-radius: 12px;
+  background: #f0ede4;
+}
+
+.alo-portal-tab {
+  min-width: 0;
+  min-height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 5px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #73766d;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.alo-portal-tab.active {
+  background: #244c3b;
+  color: #fff;
+  box-shadow: 0 3px 9px rgba(36, 76, 59, .18);
+}
+
+.alo-portal-tab:disabled {
+  cursor: not-allowed;
+  opacity: .8;
+}
+
+/* Form */
+.alo-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.alo-field label {
+  display: block;
+  margin-bottom: 7px;
+  color: #405a4b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.alo-input-wrap {
+  min-height: 47px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 13px;
+  border: 1px solid #e4e8df;
+  border-radius: 11px;
+  background: #fffefa;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.alo-input-wrap:focus-within {
+  border-color: #78977d;
+  box-shadow: 0 0 0 3px rgba(120, 151, 125, 0.12);
+}
+
+.alo-input-icon {
+  flex-shrink: 0;
+  color: #79917d;
+}
+
+.alo-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  height: 45px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #294638;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.alo-input-wrap input::placeholder {
+  color: #a2a69e;
+}
+
+.alo-password-toggle {
+  width: 32px;
+  height: 34px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: #718578;
+  cursor: pointer;
+}
+
+.alo-password-toggle:hover {
+  color: #214c3b;
+}
+
+/* Remember and forgot password */
+.alo-form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: -3px;
+}
+
+.alo-remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #687469;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.alo-remember input {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  accent-color: #315e43;
+}
+
+.alo-form-options a,
+.alo-signup-prompt a {
+  color: #315e43;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.alo-form-options a:hover,
+.alo-signup-prompt a:hover {
+  color: #789477;
+  text-decoration: underline;
+}
+
+/* Error */
+.alo-login-error {
+  margin: 0;
+  padding: 9px 11px;
+  border: 1px solid #f1d0ca;
+  border-radius: 9px;
+  background: #fff5f3;
+  color: #a84236;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Submit */
+.alo-login-submit {
+  min-height: 48px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  margin-top: 2px;
+  border: 0;
+  border-radius: 9px;
+  background: #244c3b;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 7px 17px rgba(36, 76, 59, 0.17);
+  transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.alo-login-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #193d2e;
+  box-shadow: 0 9px 20px rgba(36, 76, 59, 0.2);
+}
+
+.alo-login-submit:disabled {
+  cursor: not-allowed;
+  opacity: .7;
+}
+
+/* Small welcome strip, similar to the reference demo strip */
+.alo-demo-note {
+  min-height: 31px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 9px;
+  padding: 6px 9px;
+  border: 1px dashed #cbd8bf;
+  border-radius: 8px;
+  background: #edf3e5;
+  color: #526b4e;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.alo-demo-note > span:first-child {
+  color: #b78c39;
+}
+
+/* Social login */
+.alo-login-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 14px;
+}
+
+.alo-login-divider span {
+  height: 1px;
+  flex: 1;
+  background: #e8e9e2;
+}
+
+.alo-login-divider p {
+  margin: 0;
+  color: #9a9e95;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .7px;
+  white-space: nowrap;
+}
+
+.alo-social-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.alo-social-buttons button {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid #e7e9e2;
+  border-radius: 9px;
+  background: #fffefa;
+  color: #445348;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.alo-social-buttons button:hover {
+  border-color: #b9cbb9;
+  background: #f7f9f0;
+}
+
+.alo-google-icon {
+  color: #4285f4;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.alo-facebook-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-radius: 4px;
+  background: #1877f2;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.alo-signup-prompt {
+  margin: 19px 0 0;
+  color: #858d83;
+  font-size: 11px;
+  text-align: center;
+}
+
+.alo-form-footer {
+  margin: 23px 0 0;
+  color: #a0a49b;
+  font-size: 9px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 1000px) {
+  .alo-auth-shell {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .alo-auth-welcome {
+    padding-inline: 28px;
+  }
+
+  .alo-auth-form-section {
+    padding-inline: 28px;
+  }
+
+  .alo-mascot-stage {
+    width: min(340px, 100%);
+  }
+}
+
+@media (max-height: 720px) and (min-width: 701px) {
+  .alo-auth-page {
+    padding: 10px;
+  }
+
+  .alo-auth-shell {
+    height: calc(100vh - 20px);
+    min-height: 0;
+  }
+
+  .alo-auth-welcome {
+    padding-top: 18px;
+    padding-bottom: 15px;
+  }
+
+  .alo-welcome-copy {
+    margin-top: 22px;
+  }
+
+  .alo-welcome-copy h1 {
+    font-size: 40px;
+    margin-block: 10px;
+  }
+
+  .alo-mascot-stage {
+    height: 255px;
+    min-height: 220px;
+  }
+
+  .alo-auth-form-section {
+    padding-block: 15px;
+  }
+
+  .alo-form-heading {
+    margin-bottom: 13px;
+  }
+
+  .alo-portal-tabs {
+    margin-bottom: 14px;
+  }
+
+  .alo-login-form {
+    gap: 9px;
+  }
+
+  .alo-form-footer {
+    margin-top: 14px;
+  }
+}
+
+@media (max-width: 700px) {
+  .alo-auth-page {
+    min-height: 100vh;
+    padding: 0;
+    align-items: stretch;
+    background: #fffdf5;
+  }
+
+  .alo-auth-shell {
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .alo-auth-welcome {
+    min-height: 420px;
+    padding: 22px 23px 13px;
+  }
+
+  .alo-auth-logo {
+    display: none;
+  }
+
+  .alo-welcome-copy {
+    margin-top: 4px;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .alo-welcome-eyebrow {
+    font-size: 9px;
+  }
+
+  .alo-welcome-copy h1 {
+    margin: 12px 0 8px;
+    font-size: 38px;
+  }
+
+  .alo-welcome-copy p {
+    max-width: 360px;
+    margin: 0 auto;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .alo-mascot-stage {
+    width: min(310px, 90vw);
+    height: 250px;
+    min-height: 220px;
+    margin: auto auto 0;
+  }
+
+  .alo-mascot-speech {
+    top: 7px;
+    right: -3px;
+    max-width: 145px;
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .alo-welcome-bottom {
+    display: none;
+  }
+
+  .alo-auth-form-section {
+    flex: 1;
+    overflow: visible;
+    align-items: flex-start;
+    padding: 27px 23px 32px;
+  }
+
+  .alo-form-inner {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+  }
+
+  .alo-mobile-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-bottom: 19px;
+    color: #244c3b;
+  }
+
+  .alo-mobile-brand .alo-logo-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .alo-mobile-brand strong {
+    font-size: 20px;
+  }
+
+  .alo-form-heading {
+    margin-bottom: 19px;
+  }
+
+  .alo-form-heading h2 {
+    font-size: 29px;
+  }
+}
+
+@media (max-width: 380px) {
+  .alo-auth-welcome {
+    min-height: 390px;
+    padding-inline: 17px;
+  }
+
+  .alo-welcome-copy h1 {
+    font-size: 32px;
+  }
+
+  .alo-mascot-stage {
+    height: 220px;
+  }
+
+  .alo-auth-form-section {
+    padding-inline: 18px;
+  }
+
+  .alo-portal-tab {
+    font-size: 10px;
+    gap: 3px;
+  }
+
+  .alo-social-buttons {
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alo-auth-page *,
+  .alo-mascot-svg *,
+  .alo-mascot-shadow {
+    animation: none !important;
+    transition-duration: .01ms !important;
+  }
+
+  .mascot-body,
+  .mascot-legs {
+    transform: none !important;
+  }
+}
+
+/* =========================================================
+   ALOHOMORA MASCOT - CHARACTER ANIMATION UPDATE
+   Add this block at the VERY BOTTOM of login.css
+   ========================================================= */
+
+.alo-mascot-interaction,
+.alo-register-mascot {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.alo-mascot-stage {
+  position: relative;
+  isolation: isolate;
+  width: min(500px, 100%);
+  height: clamp(330px, 43vh, 440px);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.alo-mascot-character {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: 50% 85%;
+  animation: alo-character-dance 7s ease-in-out infinite;
+}
+
+.alo-mascot-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Feet stay planted; only make small dance steps. */
+.alo-mascot-shadow {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: 5px;
+  width: 210px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(45, 69, 28, 0.19);
+  filter: blur(10px);
+  transform: translateX(-50%);
+  animation: alo-shadow-dance 7s ease-in-out infinite;
+}
+
+.mascot-left-leg,
+.mascot-right-leg {
+  transform-box: fill-box;
+  transform-origin: 50% 5%;
+}
+
+.mascot-left-leg {
+  animation: alo-left-foot 7s ease-in-out infinite;
+}
+
+.mascot-right-leg {
+  animation: alo-right-foot 7s ease-in-out infinite;
+}
+
+/* Arms gesture naturally instead of swinging continuously. */
+.mascot-left-arm,
+.mascot-right-arm {
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+.mascot-left-arm {
+  animation: alo-left-arm 7s ease-in-out infinite;
+}
+
+.mascot-right-arm {
+  animation: alo-right-arm 7s ease-in-out infinite;
+}
+
+/* Body twist and turn. */
+.mascot-torso {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: alo-torso-turn 7s ease-in-out infinite;
+}
+
+.mascot-face {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: alo-face-turn 7s ease-in-out infinite;
+}
+
+.mascot-brows {
+  animation: alo-brow-expression 7s ease-in-out infinite;
+}
+
+.mascot-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: alo-natural-blink 6s infinite;
+}
+
+.mascot-closed-eyes {
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.mascot-mouth {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: alo-smile 7s ease-in-out infinite;
+}
+
+/* Hands normally remain down. */
+.mascot-cover-left,
+.mascot-cover-right {
+  opacity: 0;
+  transform-box: view-box;
+  transition:
+    transform 550ms cubic-bezier(.2, .8, .2, 1),
+    opacity 250ms ease;
+}
+
+.mascot-cover-left {
+  transform: translate(-12px, 65px) rotate(-15deg);
+  transform-origin: 150px 275px;
+}
+
+.mascot-cover-right {
+  transform: translate(12px, 65px) rotate(15deg);
+  transform-origin: 270px 275px;
+}
+
+/* Password focus: hands cover the eyes and lashes appear. */
+.mascot-password .mascot-cover-left,
+.mascot-password .mascot-cover-right {
+  opacity: 1;
+  transform: translate(0, -4px) rotate(0);
+}
+
+.mascot-password .mascot-eyes,
+.mascot-peeking .mascot-eyes {
+  opacity: 0;
+  animation: none;
+}
+
+.mascot-password .mascot-closed-eyes {
+  opacity: 1;
+}
+
+.mascot-password .mascot-character {
+  animation: alo-shy-turn 3s ease-in-out infinite;
+}
+
+.mascot-password .mascot-left-arm,
+.mascot-password .mascot-right-arm {
+  animation-play-state: paused;
+}
+
+/* Peeking: hands move away slightly. */
+.mascot-peeking .mascot-cover-left {
+  transform: translate(-9px, 8px) rotate(-13deg);
+  opacity: 1;
+}
+
+.mascot-peeking .mascot-cover-right {
+  transform: translate(9px, 8px) rotate(13deg);
+  opacity: 1;
+}
+
+.mascot-peeking .mascot-closed-eyes {
+  opacity: 0;
+}
+
+/* Registration personality. */
+.mascot-register .mascot-character {
+  animation: alo-welcome-dance 6s ease-in-out infinite;
+}
+
+.mascot-register .mascot-right-arm {
+  animation: alo-wave 1.8s ease-in-out infinite;
+}
+
+/* Error and success reactions. */
+.mascot-error .alo-mascot-character {
+  animation: alo-error-reaction 500ms ease-in-out;
+}
+
+.mascot-success .alo-mascot-character {
+  animation: alo-success-dance 900ms ease-in-out infinite;
+}
+
+/* Email focus: small curious lean. */
+.mascot-looking .alo-mascot-character {
+  animation: alo-curious-look 2.2s ease-in-out infinite;
+}
+
+/* Speech bubble. */
+.alo-mascot-speech {
+  position: absolute;
+  z-index: 4;
+  top: 22px;
+  right: 0;
+  max-width: 190px;
+  padding: 12px 16px;
+  border: 1px solid #e2e8d9;
+  border-radius: 17px 17px 5px 17px;
+  background: #fffdf5;
+  color: #315b43;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 9px 24px rgba(35, 70, 49, 0.09);
+  animation: alo-speech-float 3s ease-in-out infinite;
+}
+
+/* =========================================================
+   CHARACTER KEYFRAMES
+   ========================================================= */
+
+/* A planted, slow turn from one side to the other. */
+@keyframes alo-character-dance {
+  0%, 12%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  22% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  32% {
+    transform: translateY(0) rotate(4deg);
+  }
+  43% {
+    transform: translateY(0) rotate(0deg);
+  }
+  57% {
+    transform: translateY(-2px) rotate(5deg);
+  }
+  68% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  80% {
+    transform: translateY(0) rotate(2deg);
+  }
+}
+
+@keyframes alo-torso-turn {
+  0%, 12%, 100% {
+    transform: rotateY(0deg) rotateZ(0deg);
+  }
+  23% {
+    transform: rotateY(-9deg) rotateZ(-2deg);
+  }
+  34% {
+    transform: rotateY(8deg) rotateZ(2deg);
+  }
+  48% {
+    transform: rotateY(0deg) rotateZ(0deg);
+  }
+  62% {
+    transform: rotateY(10deg) rotateZ(2deg);
+  }
+  76% {
+    transform: rotateY(-7deg) rotateZ(-2deg);
+  }
+}
+
+@keyframes alo-face-turn {
+  0%, 100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-3px) rotate(-2deg);
+  }
+  38% {
+    transform: translateX(3px) rotate(2deg);
+  }
+  65% {
+    transform: translateX(3px) rotate(2deg);
+  }
+  80% {
+    transform: translateX(-2px) rotate(-1deg);
+  }
+}
+
+@keyframes alo-left-arm {
+  0%, 100% { transform: rotate(0deg); }
+  24% { transform: rotate(-12deg); }
+  38% { transform: rotate(8deg); }
+  65% { transform: rotate(5deg); }
+  80% { transform: rotate(-8deg); }
+}
+
+@keyframes alo-right-arm {
+  0%, 100% { transform: rotate(0deg); }
+  24% { transform: rotate(8deg); }
+  38% { transform: rotate(-12deg); }
+  65% { transform: rotate(-8deg); }
+  80% { transform: rotate(10deg); }
+}
+
+@keyframes alo-left-foot {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  28% { transform: rotate(-5deg) translateY(0); }
+  38% { transform: rotate(4deg) translateY(-3px); }
+  65% { transform: rotate(0deg) translateY(0); }
+}
+
+@keyframes alo-right-foot {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  28% { transform: rotate(4deg) translateY(-3px); }
+  38% { transform: rotate(-5deg) translateY(0); }
+  65% { transform: rotate(0deg) translateY(0); }
+}
+
+@keyframes alo-shadow-dance {
+  0%, 100% { transform: translateX(-50%) scaleX(1); }
+  30%, 70% { transform: translateX(-50%) scaleX(.94); }
+}
+
+@keyframes alo-natural-blink {
+  0%, 42%, 46%, 78%, 82%, 100% { transform: scaleY(1); }
+  44%, 80% { transform: scaleY(.08); }
+}
+
+@keyframes alo-smile {
+  0%, 100% { transform: scaleY(1); }
+  35% { transform: scaleY(.9); }
+  60% { transform: scaleY(1.08); }
+}
+
+@keyframes alo-brow-expression {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-2px); }
+  65% { transform: translateY(1px); }
+}
+
+@keyframes alo-shy-turn {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes alo-welcome-dance {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-4deg); }
+  50% { transform: rotate(3deg); }
+  75% { transform: rotate(-2deg); }
+}
+
+@keyframes alo-wave {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-20deg); }
+}
+
+@keyframes alo-curious-look {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-4deg) translateX(-3px); }
+}
+
+@keyframes alo-error-reaction {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  20% { transform: translateX(-7px) rotate(-3deg); }
+  40% { transform: translateX(7px) rotate(3deg); }
+  60% { transform: translateX(-4px) rotate(-2deg); }
+  80% { transform: translateX(4px) rotate(2deg); }
+}
+
+@keyframes alo-success-dance {
+  0%, 100% { transform: rotate(0) translateY(0); }
+  25% { transform: rotate(-7deg) translateY(-5px); }
+  50% { transform: rotate(7deg) translateY(0); }
+  75% { transform: rotate(-4deg) translateY(-3px); }
+}
+
+@keyframes alo-speech-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* =========================================================
+   LOGIN PORTAL OPTIONS
+   ========================================================= */
+
+.alo-login-portals {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 6px;
+  margin: 0 0 22px;
+  border-radius: 13px;
+  background: #f0eee5;
+}
+
+.alo-portal-option {
+  min-height: 43px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #7c8076;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: default;
+}
+
+.alo-portal-option:first-child {
+  background: #244c3b;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(36, 76, 59, .16);
+}
+
+/* =========================================================
+   REGISTRATION PAGE CHARACTER LAYOUT
+   ========================================================= */
+
+.alo-register-welcome {
+  display: flex;
+  flex-direction: column;
+}
+
+.alo-register-mascot {
+  flex: 1;
+  min-height: 300px;
+  margin-top: 10px;
+}
+
+.alo-register-mascot .alo-mascot-stage {
+  height: clamp(300px, 40vh, 400px);
+  width: min(440px, 100%);
+}
+
+.alo-register-inner {
+  max-width: 460px;
+}
+
+.alo-register-form {
+  gap: 13px;
+}
+
+.alo-register-form .alo-input-wrap {
+  min-height: 49px;
+}
+
+.alo-register-form .alo-input-wrap input {
+  height: 47px;
+}
+
+.alo-register-success {
+  margin: -5px 0 0;
+  padding: 11px 13px;
+  border: 1px solid #cfe4d0;
+  border-radius: 9px;
+  background: #f2faf0;
+  color: #28663b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Keep the two-panel layout compact on desktop. */
+@media (min-width: 701px) {
+  .alo-auth-page {
+    min-height: 100vh;
+    padding: 16px 24px;
+  }
+
+  .alo-auth-shell {
+    min-height: min(760px, calc(100vh - 32px));
+  }
+
+  .alo-auth-welcome {
+    padding: 30px 42px 22px;
+  }
+
+  .alo-welcome-copy {
+    margin-top: 35px;
+  }
+
+  .alo-auth-form-section {
+    padding: 30px 48px;
+  }
+
+  .alo-form-heading {
+    margin-bottom: 23px;
+  }
+
+  .alo-register-inner .alo-form-heading {
+    margin-bottom: 20px;
+  }
+
+  .alo-register-form {
+    gap: 11px;
+  }
+
+  .alo-register-form .alo-field label {
+    margin-bottom: 6px;
+  }
+
+  .alo-register-inner .alo-form-footer {
+    margin-top: 20px;
+  }
+}
+
+/* Smaller screens */
+@media (max-width: 700px) {
+  .alo-mascot-stage {
+    width: min(390px, 100%);
+    height: 300px;
+  }
+
+  .alo-register-mascot {
+    min-height: 260px;
+  }
+
+  .alo-register-mascot .alo-mascot-stage {
+    height: 270px;
+  }
+
+  .alo-mascot-speech {
+    top: 5px;
+    right: 0;
+    max-width: 145px;
+    padding: 9px 11px;
+    font-size: 11px;
+  }
+
+  .alo-login-portals {
+    margin-bottom: 19px;
+  }
+
+  .alo-register-welcome {
+    min-height: 460px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alo-mascot-character,
+  .alo-mascot-shadow,
+  .alo-mascot-speech,
+  .mascot-left-leg,
+  .mascot-right-leg,
+  .mascot-left-arm,
+  .mascot-right-arm,
+  .mascot-torso,
+  .mascot-face,
+  .mascot-brows,
+  .mascot-eyes,
+  .mascot-mouth {
+    animation: none !important;
+  }
+
+  .alo-mascot-character {
+    transform: none !important;
+  }
+}
+/* ==========================================
+   ALOHOMORA — FINAL MASCOT AND PORTAL UPDATE
+   Append at the bottom of login.css
+   ========================================== */
+
+/* Keep the character grounded and gently animated */
+.alo-mascot-character {
+  transform-origin: 50% 85%;
+  animation: alo-character-turn 6s ease-in-out infinite;
+}
+
+@keyframes alo-character-turn {
+  0%, 100% {
+    transform: rotate(0deg) translateX(0);
+  }
+  25% {
+    transform: rotate(-1.2deg) translateX(-2px);
+  }
+  50% {
+    transform: rotate(0.8deg) translateX(1px);
+  }
+  75% {
+    transform: rotate(-0.5deg) translateX(-1px);
+  }
+}
+
+/* Smooth cursor-following pupils */
+.mascot-pupil {
+  transform: translate(var(--eye-x, 0px), var(--eye-y, 0px));
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 180ms ease-out;
+}
+
+/* Password focus: closed eyes, no pupil tracking */
+.mascot-password .mascot-eyes {
+  opacity: 0 !important;
+}
+
+.mascot-password .mascot-eyelids {
+  opacity: 1 !important;
+}
+
+.mascot-password .mascot-pupil {
+  transform: translate(0, 0) !important;
+}
+
+/* Password visible: eyes open */
+.mascot-peeking .mascot-eyes {
+  opacity: 1 !important;
+}
+
+.mascot-peeking .mascot-eyelids {
+  opacity: 0 !important;
+}
+
+/* Customer / Vendor / Admin portal choices */
+.alo-login-portals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.alo-portal-option {
+  min-width: 0;
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 5px;
+  border: 1px solid #e3e8df;
+  border-radius: 10px;
+  background: #fffefa;
+  color: #65766b;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: default;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.alo-portal-option.is-active {
+  border-color: #78977d;
+  background: #edf3e9;
+  color: #244c3b;
+  box-shadow: 0 0 0 2px rgba(120, 151, 125, 0.1);
+}
+
+/* Register page mascot */
+.alo-register-mascot {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.alo-register-mascot .alo-mascot-stage {
+  width: min(390px, 100%);
+  height: clamp(260px, 34vh, 360px);
+}
+
+.alo-register-page .alo-auth-shell {
+  height: min(860px, calc(100vh - 32px));
+  min-height: 620px;
+}
+
+.alo-register-page .alo-register-welcome {
+  min-height: 0;
+}
+
+@media (max-height: 760px) and (min-width: 701px) {
+  .alo-auth-page {
+    padding: 10px;
+  }
+
+  .alo-auth-shell,
+  .alo-register-page .alo-auth-shell {
+    height: calc(100vh - 20px);
+    min-height: 0;
+  }
+
+  .alo-mascot-stage {
+    height: min(36vh, 310px);
+  }
+
+  .alo-welcome-copy {
+    margin-top: 24px;
+  }
+
+  .alo-form-heading {
+    margin-bottom: 20px;
+  }
+
+  .alo-login-form {
+    gap: 14px;
+  }
+
+  .alo-form-footer {
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: 700px) {
+  .alo-login-portals {
+    gap: 6px;
+  }
+
+  .alo-portal-option {
+    font-size: 11px;
+  }
+
+  .alo-register-mascot .alo-mascot-stage {
+    height: 230px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alo-mascot-character,
+  .mascot-pupil {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================================
+   ALOHOMORA — FINAL MASCOT AND AUTH PAGE OVERRIDES
+   Add this block at the VERY BOTTOM of login.css
+   ========================================================= */
+
+/* Keep the mascot inside its stage */
+.alo-mascot-stage {
+  position: relative;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+/* Character stays grounded; only subtle body movement */
+.alo-mascot-character {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: 50% 85%;
+  animation: alo-mascot-natural-turn 6s ease-in-out infinite;
+}
+
+.alo-mascot-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  animation: none !important;
+}
+
+/* Keep feet planted */
+.alo-mascot-svg .mascot-left-leg,
+.alo-mascot-svg .mascot-right-leg {
+  transform: none !important;
+  animation: none !important;
+}
+
+/* Gentle arm movement */
+.alo-mascot-svg .mascot-left-arm {
+  transform-box: view-box;
+  transform-origin: 100px 250px;
+  animation: alo-mascot-left-arm 5s ease-in-out infinite;
+}
+
+.alo-mascot-svg .mascot-right-arm {
+  transform-box: view-box;
+  transform-origin: 310px 250px;
+  animation: alo-mascot-right-arm 5s ease-in-out infinite;
+}
+
+/* Pupils follow the pointer */
+.alo-mascot-svg .mascot-pupil {
+  transform: translate(var(--eye-x, 0px), var(--eye-y, 0px));
+  transform-box: view-box;
+  transition: transform 120ms ease-out;
+}
+
+/* Eyes stay visible during normal interaction */
+.alo-mascot-svg .mascot-eyes {
+  opacity: 1 !important;
+  animation: none !important;
+}
+
+/* Your SVG uses mascot-closed-eyes, not mascot-eyelids */
+.alo-mascot-svg .mascot-closed-eyes {
+  opacity: 0;
+  visibility: hidden;
+  transform: none;
+  animation: none !important;
+  transition: opacity 160ms ease;
+}
+
+/* Password hidden: close eyes */
+.mascot-password .mascot-eyes {
+  opacity: 0 !important;
+}
+
+.mascot-password .mascot-closed-eyes {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Password shown: open eyes and let pupils look around */
+.mascot-peeking .mascot-eyes {
+  opacity: 1 !important;
+}
+
+.mascot-peeking .mascot-closed-eyes {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Do not let the old hand-cover animation hide the closed eyes */
+.mascot-password .mascot-cover-left,
+.mascot-password .mascot-cover-right,
+.mascot-peeking .mascot-cover-left,
+.mascot-peeking .mascot-cover-right,
+.alo-mascot-svg .mascot-cover-left,
+.alo-mascot-svg .mascot-cover-right {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transform: translateY(65px) !important;
+  transition: none !important;
+}
+
+/* Stop pupil movement while password is hidden */
+.mascot-password .mascot-pupil {
+  transform: translate(0, 0) !important;
+  transition: none !important;
+}
+
+/* Slight shy expression */
+.mascot-password .mascot-mouth {
+  transform: scaleY(.86);
+  transform-origin: center;
+}
+
+/* Mascot reacts to errors */
+.mascot-error .alo-mascot-character {
+  animation: alo-mascot-error 450ms ease-in-out;
+}
+
+/* Small happy reaction after successful action */
+.mascot-success .alo-mascot-character {
+  animation: alo-mascot-success 650ms ease-in-out;
+}
+
+/* Register expression */
+.mascot-register .mascot-mouth {
+  transform: scaleY(1.04);
+  transform-origin: center;
+}
+
+/* Stable shadow below the character */
+.alo-mascot-shadow {
+  animation: none !important;
+  transform: translateX(-50%);
+  transition: opacity 300ms ease, width 300ms ease;
+}
+
+/* Speech bubble */
+.alo-mascot-speech {
+  animation: none !important;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+/* Cursor interaction wrapper */
+.alo-mascot-interaction,
+.alo-register-mascot {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Three portal options */
+.alo-login-portals {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  margin: 0 0 20px;
+  border: 1px solid #e8e4d9;
+  border-radius: 12px;
+  background: #f0eee5;
+}
+
+.alo-login-portals .alo-portal-option {
+  min-width: 0;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 4px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #777b70;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: default;
+  box-shadow: none;
+}
+
+.alo-login-portals .alo-portal-option span {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.alo-login-portals .alo-portal-option.is-active {
+  background: #244c3b;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(36, 76, 59, .18);
+}
+
+/* Register page: allow the taller form to scroll naturally */
+.alo-register-page {
+  overflow-x: hidden;
+}
+
+.alo-register-page .alo-auth-shell {
+  height: auto;
+  min-height: min(820px, calc(100vh - 32px));
+}
+
+.alo-register-page .alo-auth-form-section {
+  overflow-y: auto;
+}
+
+.alo-register-page .alo-register-inner {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.alo-register-page .alo-register-form {
+  gap: 12px;
+}
+
+.alo-register-page .alo-register-mascot {
+  flex: 1;
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.alo-register-page .alo-register-mascot .alo-mascot-stage {
+  height: clamp(270px, 36vh, 340px);
+  min-height: 250px;
+}
+
+/* Register success message */
+.alo-register-success {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #cfe2c9;
+  border-radius: 9px;
+  background: #f0f7ec;
+  color: #315e43;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Natural movement: no floating feet */
+@keyframes alo-mascot-natural-turn {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(.8deg);
+  }
+  55% {
+    transform: rotate(-.8deg);
+  }
+  75% {
+    transform: rotate(.4deg);
+  }
+}
+
+@keyframes alo-mascot-left-arm {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes alo-mascot-right-arm {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes alo-mascot-error {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+  75% {
+    transform: rotate(-1deg);
+  }
+}
+
+@keyframes alo-mascot-success {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  35% {
+    transform: rotate(-2deg) scale(1.015);
+  }
+  70% {
+    transform: rotate(2deg) scale(1.01);
+  }
+}
+
+/* Smaller screens */
+@media (max-width: 700px) {
+  .alo-login-portals {
+    gap: 4px;
+    margin-bottom: 18px;
+  }
+
+  .alo-login-portals .alo-portal-option {
+    min-height: 39px;
+    gap: 3px;
+    padding-inline: 2px;
+    font-size: 10px;
+  }
+
+  .alo-login-portals .alo-portal-option span {
+    font-size: 12px;
+  }
+
+  .alo-register-page .alo-register-mascot {
+    min-height: 220px;
+  }
+
+  .alo-register-page .alo-register-mascot .alo-mascot-stage {
+    height: 230px;
+    min-height: 210px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alo-mascot-character,
+  .alo-mascot-svg,
+  .alo-mascot-shadow,
+  .alo-mascot-speech,
+  .alo-mascot-svg .mascot-left-arm,
+  .alo-mascot-svg .mascot-right-arm {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* GLOBAL CURSOR TRACKING — SMOOTH PUPIL MOVEMENT */
+
+.alo-mascot-svg .mascot-pupil {
+  transform: translate(var(--eye-x, 0px), var(--eye-y, 0px));
+  transform-box: view-box;
+  transition: transform 180ms cubic-bezier(.2, .75, .3, 1);
+  will-change: transform;
+}
+
+.mascot-password .mascot-pupil {
+  transform: translate(0, 0) !important;
+  transition: none !important;
+}
+
+.mascot-password .mascot-eyes {
+  opacity: 0 !important;
+}
+
+.mascot-password .mascot-closed-eyes {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.mascot-peeking .mascot-eyes {
+  opacity: 1 !important;
+}
+
+.mascot-peeking .mascot-closed-eyes {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* ==========================================
+   FINAL MASCOT SIZE + EMAIL REACTION UPDATE
+   ========================================== */
+
+/* Larger mascot on the login page */
+.alo-mascot-interaction .alo-mascot-stage {
+  width: min(540px, 100%);
+  height: clamp(380px, 48vh, 460px);
+}
+
+/* Larger mascot on the registration page */
+.alo-register-mascot .alo-mascot-stage {
+  width: min(540px, 100%);
+  height: clamp(380px, 48vh, 460px);
+}
+
+/* Email focus: curious lean and attention */
+.mascot-email .alo-mascot-character {
+  animation: alo-curious-look 2.2s ease-in-out infinite;
+}
+
+.mascot-email .mascot-brows {
+  transform: translateY(-3px);
+}
+
+/* Smooth transition for the email expression */
+.mascot-email .mascot-pupil {
+  transition: transform 300ms ease;
+}
+
+/* Responsive mascot sizing */
+@media (max-width: 1000px) {
+  .alo-mascot-interaction .alo-mascot-stage,
+  .alo-register-mascot .alo-mascot-stage {
+    width: min(470px, 100%);
+    height: clamp(320px, 42vh, 390px);
+  }
+}
+
+@media (max-width: 700px) {
+  .alo-mascot-interaction .alo-mascot-stage,
+  .alo-register-mascot .alo-mascot-stage {
+    width: min(370px, 100%);
+    height: 300px;
+  }
+}
+
+@media (max-width: 380px) {
+  .alo-mascot-interaction .alo-mascot-stage,
+  .alo-register-mascot .alo-mascot-stage {
+    height: 270px;
+  }
+}
+
+/* ==========================================
+   ALOHOMORA FORGOT PASSWORD PAGE
+   ========================================== */
+
+.alo-forgot-page .alo-forgot-welcome {
+  position: relative;
+}
+
+.alo-forgot-page .alo-forgot-mascot {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.alo-forgot-page .alo-forgot-mascot .alo-mascot-stage {
+  width: min(540px, 100%);
+  height: clamp(360px, 45vh, 450px);
+}
+
+/* Email typing reaction */
+.alo-forgot-page .mascot-forgot-email .mascot-brows,
+.alo-forgot-page .mascot-forgot-typing .mascot-brows {
+  transform: translateY(-3px);
+  transition: transform 200ms ease;
+}
+
+/* Gentle curious movement */
+.alo-forgot-page .mascot-forgot-email .alo-mascot-svg,
+.alo-forgot-page .mascot-forgot-typing .alo-mascot-svg {
+  animation: forgot-curious 2s ease-in-out infinite;
+}
+
+@keyframes forgot-curious {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-5px) rotate(-1deg);
+  }
+}
+
+/* Success message */
+.alo-forgot-success {
+  padding: 12px 14px;
+  border: 1px solid #c8dfca;
+  border-radius: 12px;
+  background: #eff8ef;
+  color: #27643d;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Forgot password spacing */
+.alo-forgot-inner {
+  max-width: 470px;
+}
+
+.alo-forgot-form {
+  margin-top: 34px;
+}
+
+.alo-forgot-back {
+  margin-top: 28px;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .alo-forgot-page .alo-forgot-mascot .alo-mascot-stage {
+    height: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alo-forgot-page .alo-mascot-svg {
+    animation: none !important;
+  }
+}
+
+/* =====================================
+   OFFICIAL ALOHOMORA LOGO
+   Authentication Pages
+===================================== */
+
+.alo-auth-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.alo-auth-logo-image {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  border-radius: 13px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.alo-mobile-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+}
+
+.alo-mobile-brand-image {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 10px;
+  flex-shrink: 0;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .alo-auth-logo-image {
+    width: 48px;
+    height: 48px;
+  }
+
+  .alo-mobile-brand-image {
+    width: 40px;
+    height: 40px;
+  }
+}
+/* Actual Alohomora brand logo */
+.alo-logo-mark {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: transparent;
+}
+
+.alo-logo-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  border-radius: inherit;
+}
+
+.alo-mobile-brand .alo-logo-mark {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+}
+
+/* =========================================
+   ALOHOMORA ACTUAL BRAND LOGO
+========================================= */
+
+.alo-logo-mark {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: transparent;
+}
+
+.alo-logo-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  border-radius: inherit;
+}
+
+.alo-mobile-brand .alo-logo-mark {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+}
+
+/* =========================================================
+   ALOHOMORA AUTHENTICATION THEME
+   Sage Green | Beige | Ivory White
+   Applies to Login, Register and Forgot Password
+   ========================================================= */
+
+:root {
+  --alo-sage: #9caf88;
+  --alo-sage-light: #dce5d2;
+  --alo-sage-pale: #eaf0e4;
+  --alo-sage-dark: #45634d;
+
+  --alo-beige: #eee4d2;
+  --alo-beige-light: #f5efe4;
+  --alo-ivory: #fffdf7;
+  --alo-white: #ffffff;
+
+  --alo-text: #304a38;
+  --alo-muted: #788477;
+  --alo-border: #e4e4d8;
+}
+
+/* MAIN PAGE BACKGROUND */
+
+.alo-auth-page {
+  background: var(--alo-beige-light) !important;
+  color: var(--alo-text);
+}
+
+/* MAIN AUTHENTICATION CARD */
+
+.alo-auth-shell {
+  background: var(--alo-ivory) !important;
+  border: 1px solid #e5e2d5 !important;
+  box-shadow: 0 24px 65px rgba(65, 83, 58, 0.12) !important;
+}
+
+/* LEFT PANEL - SAGE GREEN */
+
+.alo-auth-welcome {
+  background:
+    radial-gradient(
+      ellipse at 75% 78%,
+      rgba(255, 255, 255, 0.24),
+      transparent 48%
+    ),
+    linear-gradient(
+      145deg,
+      #b5c5a4 0%,
+      #a5b994 48%,
+      #91a982 100%
+    ) !important;
+}
+
+/* LEFT LOGO */
+
+.alo-auth-logo {
+  color: #294534 !important;
+}
+
+.alo-logo-mark {
+  background: #345a43 !important;
+  color: #ffffff !important;
+  box-shadow: 0 7px 18px rgba(39, 76, 52, 0.2) !important;
+}
+
+/* LEFT SIDE TEXT */
+
+.alo-auth-logo small {
+  color: #49634e !important;
+}
+
+.alo-welcome-eyebrow {
+  color: #45634b !important;
+}
+
+.alo-eyebrow-dot {
+  background: #557a59 !important;
+  box-shadow: 0 0 0 4px rgba(85, 122, 89, 0.15) !important;
+}
+
+.alo-welcome-copy h1 {
+  color: #294534 !important;
+}
+
+.alo-welcome-copy h1 em {
+  color: #f8f5e9 !important;
+}
+
+.alo-welcome-copy p {
+  color: #405d47 !important;
+}
+
+.alo-welcome-bottom {
+  color: #405d47 !important;
+}
+
+.alo-welcome-bottom svg {
+  color: #365b43 !important;
+}
+
+/* RIGHT SIDE - IVORY WHITE */
+
+.alo-auth-form-section {
+  background: var(--alo-ivory) !important;
+}
+
+.alo-form-heading h2 {
+  color: #304c39 !important;
+}
+
+.alo-form-heading p {
+  color: #858d80 !important;
+}
+
+.alo-form-kicker {
+  color: #718b70 !important;
+}
+
+/* FORM LABELS */
+
+.alo-field label {
+  color: #455d49 !important;
+}
+
+/* INPUT FIELDS */
+
+.alo-input-wrap {
+  background: #ffffff !important;
+  border: 1px solid #dfe5d8 !important;
+  border-radius: 12px !important;
+}
+
+.alo-input-wrap:focus-within {
+  border-color: #91aa87 !important;
+  box-shadow: 0 0 0 4px rgba(145, 170, 135, 0.16) !important;
+}
+
+.alo-input-icon {
+  color: #819a7c !important;
+}
+
+.alo-input-wrap input {
+  color: #304a38 !important;
+}
+
+.alo-input-wrap input::placeholder {
+  color: #a3aa9e !important;
+}
+
+.alo-password-toggle {
+  color: #718b70 !important;
+}
+
+.alo-password-toggle:hover {
+  color: #3f6447 !important;
+}
+
+/* PRIMARY BUTTON */
+
+.alo-login-submit {
+  background: #547454 !important;
+  color: #ffffff !important;
+  border-radius: 11px !important;
+  box-shadow: 0 7px 18px rgba(75, 112, 76, 0.18) !important;
+}
+
+.alo-login-submit:hover:not(:disabled) {
+  background: #405f43 !important;
+  box-shadow: 0 10px 22px rgba(75, 112, 76, 0.24) !important;
+}
+
+/* LINKS */
+
+.alo-forgot-row a,
+.alo-signup-prompt a {
+  color: #567653 !important;
+}
+
+.alo-forgot-row a:hover,
+.alo-signup-prompt a:hover {
+  color: #344f38 !important;
+}
+
+/* SOCIAL LOGIN BUTTONS */
+
+.alo-social-buttons button {
+  background: #ffffff !important;
+  border: 1px solid #e2e5da !important;
+  color: #485c4b !important;
+}
+
+.alo-social-buttons button:hover {
+  background: #edf2e8 !important;
+  border-color: #a8b99e !important;
+}
+
+/* DIVIDER AND FOOTER */
+
+.alo-login-divider span {
+  background: #e6e5d9 !important;
+}
+
+.alo-login-divider p {
+  color: #939b8d !important;
+}
+
+.alo-signup-prompt {
+  color: #808b7f !important;
+}
+
+.alo-form-footer {
+  color: #9a9f93 !important;
+}
+
+/* LOGIN PORTAL SELECTOR */
+
+.alo-login-portals {
+  background: #f0ecdf !important;
+  border: 1px solid #e5e1d3 !important;
+}
+
+.alo-portal-option {
+  color: #637361 !important;
+}
+
+.alo-portal-option.is-active {
+  background: #547454 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(67, 100, 68, 0.17) !important;
+}
+
+/* ERROR AND SUCCESS MESSAGES */
+
+.alo-login-error {
+  background: #fff3ef !important;
+  border-color: #efd2c8 !important;
+  color: #a34c3f !important;
+}
+
+.alo-register-success,
+.alo-forgot-success {
+  background: #edf4e9 !important;
+  border: 1px solid #d5e3ce !important;
+  border-radius: 9px;
+  color: #456a48 !important;
+  padding: 11px 13px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* MASCOT SPEECH BUBBLE */
+
+.alo-mascot-speech {
+  background: #fffdf7 !important;
+  border-color: #e1e8d9 !important;
+  color: #3c6245 !important;
+}
+
+/* REGISTRATION PAGE */
+
+.alo-register-welcome {
+  background:
+    radial-gradient(
+      ellipse at 75% 78%,
+      rgba(255, 255, 255, 0.24),
+      transparent 48%
+    ),
+    linear-gradient(
+      145deg,
+      #b5c5a4 0%,
+      #a5b994 48%,
+      #91a982 100%
+    ) !important;
+}
+
+.alo-register-inner {
+  background: transparent !important;
+}
+
+.alo-register-form {
+  gap: 16px !important;
+}
+
+/* FORGOT PASSWORD PAGE */
+
+.alo-forgot-welcome {
+  background:
+    radial-gradient(
+      ellipse at 75% 78%,
+      rgba(255, 255, 255, 0.24),
+      transparent 48%
+    ),
+    linear-gradient(
+      145deg,
+      #b5c5a4 0%,
+      #a5b994 48%,
+      #91a982 100%
+    ) !important;
+}
+
+.alo-forgot-inner {
+  background: transparent !important;
+}
+
+/* MOBILE BRAND */
+
+.alo-mobile-brand {
+  color: #3f6045 !important;
+}
+
+.alo-mobile-brand .alo-logo-mark {
+  background: #547454 !important;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+  .alo-auth-page {
+    background: var(--alo-beige-light) !important;
+  }
+
+  .alo-auth-shell {
+    background: var(--alo-ivory) !important;
+  }
+
+  .alo-auth-welcome {
+    background:
+      linear-gradient(
+        145deg,
+        #b5c5a4,
+        #91a982
+      ) !important;
+  }
+
+  .alo-auth-form-section {
+    background: var(--alo-ivory) !important;
+  }
+}
