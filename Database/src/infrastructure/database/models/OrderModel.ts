@@ -12,6 +12,7 @@ const orderItemSchema = new Schema(
   { _id: false }
 );
 
+
 const addressSchema = new Schema(
   {
     fullName: { type: String, required: true, trim: true },
@@ -26,6 +27,7 @@ const addressSchema = new Schema(
   { _id: false }
 );
 
+// Funda fiun
 const orderSchema = new Schema(
   {
     customerId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
