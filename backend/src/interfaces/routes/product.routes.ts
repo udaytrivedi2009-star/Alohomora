@@ -4,6 +4,7 @@ import { ProductService } from '../../application/services/ProductService';
 import { MongoProductRepository } from '../../infrastructure/repositories/MongoProductRepository';
 import { ProductController } from '../controllers/ProductController';
 import { auth } from '../middleware/auth';
+import { authenticate } from '../middleware/auth';
 import { rbac } from '../middleware/rbac';
 import { validate } from '../middleware/validate';
 
@@ -84,6 +85,15 @@ router.get('/', productController.getAll);
 router.get('/:id', productController.getById);
 router.put('/:id', auth, rbac('vendor'), validate(updateProductSchema), productController.update);
 router.delete('/:id', auth, rbac('vendor'), productController.delete);
+router.get('/vendor/me', authenticate, rbac('vendor'), productController.getMyListings);
+
+// General product routes
+router.post('/', authenticate, rbac('vendor'), validate(createProductSchema), productController.create);
+router.get('/categories', productController.getCategories);
+router.get('/', productController.getAll);
+router.get('/:id', productController.getById);
+router.put('/:id', authenticate, rbac('vendor'), validate(updateProductSchema), productController.update);
+router.delete('/:id', authenticate, rbac('vendor'), productController.delete);
 
 export default router;
 

@@ -104,6 +104,8 @@ if (
 ) {
   throw new AppError(400, 'Invalid vendor ID');
 }
+      const parsedMinPrice = typeof minPrice === 'string' ? Number(minPrice) : undefined;
+      const parsedMaxPrice = typeof maxPrice === 'string' ? Number(maxPrice) : undefined;
       const parsedPage = typeof page === 'string' ? Math.max(1, parseInt(page, 10)) : undefined;
       const parsedLimit =
         typeof limit === 'string' ? Math.min(100, Math.max(1, parseInt(limit, 10))) : undefined;
