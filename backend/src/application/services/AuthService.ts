@@ -1,252 +1,164 @@
-// Application service for handling authentication business logic
-
-import bcrypt from 'bcrypt';
+import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-
-import { IUserRepository } from '../../domain/repositories/IUserRepository';
 import { env } from '../../config/env';
-
-export class AuthService {
-  constructor(
-    private readonly userRepository: IUserRepository
-  ) {}
-
-  // User Registration
-  async register(data: {
-    name: string;
-    email: string;
-    password: string;
-    role?: 'admin' | 'vendor' | 'customer';
-  }) {
-    const existingUser = await this.userRepository.findByEmail(
-      data.email
-    );
-
-    if (existingUser) {
-      throw new Error('User already exists with this email');
-    }
-
-    // Hash password
-    const hashedPassword = await bcrypt.hash(data.password, 10);
-
-    // Create user
-    const user = await this.userRepository.create({
-      name: data.name,
-      email: data.email,
-      password: hashedPassword,
-      role: data.role || 'customer',
-    });
-
-    // Generate JWT
-    const token = jwt.sign(
-      {
-        id: user._id,
-        role: user.role,
-      },
-      env.JWT_SECRET,
-      {
-        expiresIn: env.JWT_EXPIRES_IN as jwt.SignOptions['expiresIn'],
-      }
-    );
-
-    return {
-      message: 'Registration successful',
-      token,
-      user: {
-        id: user._id,
-        name: user.name,
-        email: user.email,
-        role: user.role,
-      },
-    };
-  }
-
-  // User Login
-  async login(email: string, password: string) {
-    const user = await this.userRepository.findByEmail(email);
-
-    if (!user) {
-      throw new Error('Invalid email or password');
-    }
-
-    // Compare password
-    const isPasswordValid = await bcrypt.compare(
-      password,
-      user.password
-    );
-
-    if (!isPasswordValid) {
-      throw new Error('Invalid email or password');
-    }
-
-    // Generate JWT
-    const token = jwt.sign(
-      {
-        id: user._id,
-        role: user.role,
-      },
-      env.JWT_SECRET,
-      {
-        expiresIn: env.JWT_EXPIRES_IN as jwt.SignOptions['expiresIn'],
-      }
-    );
-
-    return {
-      message: 'Login successful',
-      token,
-      user: {
-        id: user._id,
-        name: user.name,
-        email: user.email,
-        role: user.role,
-      },
-    };
-  }
-}
-
-import bcrypt from 'bcrypt';
-import jwt from 'jsonwebtoken';
+import { User, UserRecord } from '../../domain/entities/User';
+import { VendorProfileRecord } from '../../domain/entities/VendorProfile';
 import { IUserRepository } from '../../domain/repositories/IUserRepository';
-import { SafeUser, UserRole } from '../../domain/entities/User';
-import { AppError } from '../errors/AppError';
-import { env } from '../../config/env';
-import { verifyFirebaseIdToken } from '../../config/firebase';
+import { IVendorProfileRepository } from '../../domain/repositories/IVendorProfileRepository';
+import { BadRequestError, ConflictError, ForbiddenError, NotFoundError, UnauthorizedError } from '../errors/AppError';
 
-export interface RegisterDTO {
+export interface RegisterInput {
   name: string;
   email: string;
   password: string;
   role?: 'customer' | 'vendor';
+  storeName?: string;
+  description?: string;
+  phone?: string;
+  address?: string;
+  logoUrl?: string;
 }
 
-export interface LoginDTO {
+export interface AuthTokenPayload {
+  sub: string;
   email: string;
-  password: string;
-}
-
-export interface AuthResponse {
-  user: SafeUser;
-  token: string;
+  role: 'admin' | 'vendor' | 'customer';
 }
 
 export class AuthService {
-  private readonly saltRounds = 10;
+  constructor(
+    private readonly users: IUserRepository,
+    private readonly vendors: IVendorProfileRepository
+  ) {}
 
-  constructor(private readonly userRepository: IUserRepository) {}
-
-  private generateToken(userId: string, role: UserRole): string {
-    const payload = {
-      sub: userId,
-      role,
+  private signToken(user: UserRecord): string {
+    const payload: AuthTokenPayload = {
+      sub: user.id,
+      email: user.email,
+      role: user.role,
     };
-    const options: jwt.SignOptions = {
-      expiresIn: env.JWT_EXPIRES_IN as jwt.SignOptions['expiresIn'],
-    };
-    return jwt.sign(payload, env.JWT_SECRET, options);
+    return jwt.sign(payload, env.jwtSecret, { expiresIn: env.jwtExpiresIn as jwt.SignOptions['expiresIn'] });
   }
 
-  async register(dto: RegisterDTO): Promise<AuthResponse> {
-    const normalizedEmail = dto.email.toLowerCase().trim();
-    const role: UserRole = dto.role ?? 'customer';
-
-    const existingUser = await this.userRepository.findByEmail(normalizedEmail);
-    if (existingUser) {
-      throw new AppError(409, 'Email is already registered');
-    }
-
-    const passwordHash = await bcrypt.hash(dto.password, this.saltRounds);
-
-    const user = await this.userRepository.create({
-      name: dto.name.trim(),
-      email: normalizedEmail,
-      passwordHash,
-      role,
-      authProvider: 'local',
-    });
-
-    const token = this.generateToken(user.id, user.role);
-
-    return {
-      user: user.toSafeObject(),
-      token,
-    };
+  private sanitizeUser(user: UserRecord): Omit<UserRecord, 'passwordHash'> {
+    const { passwordHash: _removed, ...rest } = user;
+    return rest;
   }
 
-  async login(dto: LoginDTO): Promise<AuthResponse> {
-    const normalizedEmail = dto.email.toLowerCase().trim();
-
-    const user = await this.userRepository.findByEmail(normalizedEmail);
-    if (!user || !user.passwordHash) {
-      throw new AppError(401, 'Invalid email or password');
+  async register(input: RegisterInput): Promise<{
+    token: string;
+    user: Omit<UserRecord, 'passwordHash'>;
+    vendorProfile: VendorProfileRecord | null;
+  }> {
+    if (!input.password || input.password.length < 6) {
+      throw new BadRequestError('Password must be at least 6 characters');
     }
 
-    const isPasswordValid = await bcrypt.compare(dto.password, user.passwordHash);
-    if (!isPasswordValid) {
-      throw new AppError(401, 'Invalid email or password');
+    const role = input.role ?? 'customer';
+    if (role !== 'customer' && role !== 'vendor') {
+      throw new BadRequestError('Registration role must be customer or vendor');
     }
 
-    const token = this.generateToken(user.id, user.role);
-
-    return {
-      user: user.toSafeObject(),
-      token,
-    };
-  }
-
-  async firebaseLogin(idToken: string): Promise<AuthResponse> {
-    const decoded = await verifyFirebaseIdToken(idToken);
-
-    if (!decoded.email) {
-      throw new AppError(400, 'Email permission is required for social login');
+    if (role === 'vendor' && (!input.storeName || input.storeName.trim().length < 2)) {
+      throw new BadRequestError('storeName (2-80 chars) is required for vendor registration');
     }
 
-    const normalizedEmail = decoded.email.toLowerCase().trim();
-    let user = await this.userRepository.findByFirebaseUid(decoded.uid);
-
-    if (!user) {
-      user = await this.userRepository.findByEmail(normalizedEmail);
+    const existing = await this.users.findByEmail(input.email);
+    if (existing) {
+      throw new ConflictError('An account with this email already exists');
     }
 
-    if (user) {
-      if (user.role !== 'customer') {
-        throw new AppError(403, 'Social login is only supported for customer accounts');
-      }
+    const passwordHash = await bcrypt.hash(input.password, 10);
+    let userEntity: User;
+    try {
+      userEntity = new User({
+        name: input.name,
+        email: input.email,
+        passwordHash,
+        role,
+      });
+    } catch (err) {
+      throw new BadRequestError((err as Error).message);
+    }
 
-      if (!user.firebaseUid) {
-        const linked = await this.userRepository.linkFirebaseAccount(user.id, decoded.uid);
-        if (linked) {
-          user = linked;
-        }
-      }
-    } else {
-      const displayName =
-        typeof decoded.name === 'string' && decoded.name.trim().length > 0
-          ? decoded.name.trim()
-          : normalizedEmail.split('@')[0];
+    const createdUser = await this.users.create(userEntity);
+    let vendorProfile: VendorProfileRecord | null = null;
 
-      user = await this.userRepository.create({
-        name: displayName,
-        email: normalizedEmail,
-        role: 'customer',
-        firebaseUid: decoded.uid,
-        authProvider: 'firebase',
+    if (role === 'vendor') {
+      vendorProfile = await this.vendors.create({
+        userId: createdUser.id,
+        storeName: input.storeName!.trim(),
+        description: input.description?.trim(),
+        phone: input.phone?.trim(),
+        address: input.address?.trim(),
+        logoUrl: input.logoUrl?.trim() || undefined,
       });
     }
 
-    const token = this.generateToken(user.id, user.role);
-
-    return {
-      token,
-      user: user.toSafeObject(),
-    };
+    const token = this.signToken(createdUser);
+    return { token, user: this.sanitizeUser(createdUser), vendorProfile };
   }
 
-  async getMe(userId: string): Promise<SafeUser> {
-    const user = await this.userRepository.findById(userId);
-    if (!user) {
-      throw new AppError(404, 'User not found');
+  async login(email: string, password: string): Promise<{
+    token: string;
+    user: Omit<UserRecord, 'passwordHash'>;
+    vendorProfile: VendorProfileRecord | null;
+  }> {
+    if (!email || !password) {
+      throw new BadRequestError('Email and password are required');
     }
 
-    return user.toSafeObject();
+    const user = await this.users.findByEmail(email, true);
+    if (!user || !user.passwordHash) {
+      throw new UnauthorizedError('Invalid email or password');
+    }
+    if (!user.isActive) {
+      throw new ForbiddenError('Your account has been deactivated. Contact support.');
+    }
+
+    const isMatch = await bcrypt.compare(password, user.passwordHash);
+    if (!isMatch) {
+      throw new UnauthorizedError('Invalid email or password');
+    }
+
+    const vendorProfile = user.role === 'vendor' ? await this.vendors.findByUserId(user.id) : null;
+    const token = this.signToken(user);
+    return { token, user: this.sanitizeUser(user), vendorProfile };
+  }
+
+  async getProfile(userId: string) {
+    const user = await this.users.findById(userId);
+    if (!user) throw new NotFoundError('User not found');
+    const vendorProfile = user.role === 'vendor' ? await this.vendors.findByUserId(user.id) : null;
+    return { user: this.sanitizeUser(user), vendorProfile };
+  }
+
+  async updateProfile(userId: string, patch: { name?: string }) {
+    if (patch.name !== undefined) {
+      const trimmed = patch.name.trim();
+      if (trimmed.length < 2 || trimmed.length > 60) {
+        throw new BadRequestError('Name must be 2-60 characters');
+      }
+    }
+    const updated = await this.users.updateProfile(userId, patch);
+    if (!updated) throw new NotFoundError('User not found');
+    return this.sanitizeUser(updated);
+  }
+
+  async changePassword(userId: string, currentPassword: string, newPassword: string): Promise<void> {
+    if (!newPassword || newPassword.length < 6) {
+      throw new BadRequestError('New password must be at least 6 characters');
+    }
+    const user = await this.users.findById(userId);
+    if (!user) throw new NotFoundError('User not found');
+
+    const withHash = await this.users.findByEmail(user.email, true);
+    if (!withHash || !withHash.passwordHash) throw new NotFoundError('User not found');
+
+    const ok = await bcrypt.compare(currentPassword, withHash.passwordHash);
+    if (!ok) throw new UnauthorizedError('Current password is incorrect');
+
+    const nextHash = await bcrypt.hash(newPassword, 10);
+    await this.users.updatePassword(userId, nextHash);
   }
 }

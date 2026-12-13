@@ -1,0 +1,25 @@
+{
+  "name": "multivendor-backend-database",
+  "version": "1.0.0",
+  "description": "Member 3 - Database & Models (Weeks 1-3)",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/User.test.ts tests/Product.test.ts tests/Review.test.ts tests/MongoProductRepository.test.ts",
+    
+    "db:ping": "tsx src/config/ping.ts",
+    "seed": "tsx src/seed/seed.ts"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "mongoose": "^8.5.0"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^20.14.0",
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.0"
+  }
+}

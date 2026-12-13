@@ -1,118 +1,34 @@
+import { Product, ProductRecord, ProductStatus } from '../entities/Product';
 
-import { Product, ProductStatus } from '../entities/Product';
+export type ProductSort = 'newest' | 'price_asc' | 'price_desc' | 'rating';
 
-import { Product, ProductStatus } from '../entities/Product';
-
-export interface CreateProductDTO {
-  name: string;
-  description: string;
-  price: number;
-  category: string;
-  stock: number;
-  vendorId: string;
-  images?: string[];
-  status?: ProductStatus;
-}
-
-export interface UpdateProductDTO {
-  name?: string;
-  description?: string;
-  price?: number;
-  category?: string;
-  stock?: number;
-  images?: string[];
-  status?: ProductStatus;
-}
-
-export type SortableField =
-  | 'price'
-  | 'createdAt'
-  | 'name'
-  | 'stock';
-
-export type SortOrder = 'asc' | 'desc';
-
-export interface ProductFilter {
-// ─── Advanced Filter Options ──────────────────────────────────────────────────
-// Senior Dev note: Every new filter option goes here first. This interface is
-// the single source of truth for what filtering is supported across the whole
-// system. The repository, service, and controller all derive from this.
-export type SortableField = 'price' | 'createdAt' | 'name' | 'stock';
-export type SortOrder = 'asc' | 'desc';
-
-export interface ProductFilter {
-  // Basic filters (already existed)
-  category?: string;
+export interface ProductFilters {
+  q?: string;
+  categoryId?: string;
   vendorId?: string;
+  minPrice?: number;
+  maxPrice?: number;
   status?: ProductStatus;
-  search?: string;
-
-  minPrice?: number;
-  maxPrice?: number;
-
-  sortBy?: SortableField;
-  order?: SortOrder;
-
-  // Price range filters
-  minPrice?: number;
-  maxPrice?: number;
-
-  // Sorting
-  sortBy?: SortableField;
-  order?: SortOrder;
-
-  // Pagination
+  sort?: ProductSort;
   page?: number;
   limit?: number;
 }
 
-// ─── Paginated Result Wrapper ─────────────────────────────────────────────────
-// Senior Dev note: Never just return an array for a paginated endpoint. Always
-// wrap it with metadata so the frontend knows total pages, current page etc.
-export interface PaginatedProducts {
-  products: Product[];
-  total: number;
-  page: number;
-  limit: number;
-  totalPages: number;
-}
+export type ProductPatch = Partial<Pick<ProductRecord,
+  'name' | 'description' | 'price' | 'stock' | 'categoryId' | 'images' | 'status'>>;
 
 export interface IProductRepository {
-  create(data: CreateProductDTO): Promise<Product>;
-
-  findById(id: string): Promise<Product | null>;
-
-  findByVendorId(vendorId: string): Promise<Product[]>;
-
-  findAll(filter?: ProductFilter): Promise<PaginatedProducts>;
-
-  update(
-    id: string,
-    data: UpdateProductDTO
-  ): Promise<Product | null>;
-
-  delete(id: string): Promise<boolean>;
-
-  getCategories(): Promise<string[]>;
-
-  // Week 2: Update only vendor-owned products
-  updateOwned(
-    id: string,
-    vendorId: string,
-    data: UpdateProductDTO
-  ): Promise<Product | null>;
-
-  // Week 2: Delete only vendor-owned products
-  deleteOwned(
-    id: string,
-    vendorId: string
-  ): Promise<boolean>;
-  findById(id: string): Promise<Product | null>;
-  findByVendorId(vendorId: string): Promise<Product[]>;
-  findAll(filter?: ProductFilter): Promise<PaginatedProducts>;
-  update(id: string, data: UpdateProductDTO): Promise<Product | null>;
-  delete(id: string): Promise<boolean>;
-  getCategories(): Promise<string[]>;
-  decrementStock(id: string, quantity: number): Promise<boolean>;
-  incrementStock(id: string, quantity: number): Promise<void>;
+  create(product: Product): Promise<ProductRecord>;
+  findById(id: string): Promise<ProductRecord | null>;
+  findByIds(ids: string[]): Promise<ProductRecord[]>;
+  /** Public catalogue search/filter (Week 3 uses this). */
+  search(filters: ProductFilters): Promise<{ items: ProductRecord[]; total: number }>;
+  /** Vendor dashboard list. */
+  findByVendor(vendorId: string, page?: number, limit?: number): Promise<{ items: ProductRecord[]; total: number }>;
+  /** Ownership-scoped reads/writes: return null/false when the product is not owned by vendorId. */
+  findByIdAndVendor(id: string, vendorId: string): Promise<ProductRecord | null>;
+  update(id: string, vendorId: string, patch: ProductPatch): Promise<ProductRecord | null>;
+  delete(id: string, vendorId: string): Promise<boolean>;
+  decrementStock(id: string, qty: number): Promise<boolean>;
+  incrementStock(id: string, qty: number): Promise<boolean>;
 }

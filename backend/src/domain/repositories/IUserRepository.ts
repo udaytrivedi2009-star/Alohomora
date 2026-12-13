@@ -1,28 +1,13 @@
-// Repository interface for User domain operations
-
-import { User } from '../entities/User';
+import { User, UserRecord } from '../entities/User';
 
 export interface IUserRepository {
-  findByEmail(email: string): Promise<User | null>;
-
-  findById(id: string): Promise<User | null>;
-
-  create(user: Partial<User>): Promise<User>;
-import { AuthProvider, User, UserRole } from '../entities/User';
-
-export interface CreateUserDTO {
-  name: string;
-  email: string;
-  passwordHash?: string;
-  role: UserRole;
-  firebaseUid?: string;
-  authProvider?: AuthProvider;
-}
-
-export interface IUserRepository {
-  findByEmail(email: string): Promise<User | null>;
-  findById(id: string): Promise<User | null>;
-  findByFirebaseUid(firebaseUid: string): Promise<User | null>;
-  create(user: CreateUserDTO): Promise<User>;
-  linkFirebaseAccount(userId: string, firebaseUid: string): Promise<User | null>;
+  create(user: User): Promise<UserRecord>;
+  findById(id: string): Promise<UserRecord | null>;
+  findByIds(ids: string[]): Promise<UserRecord[]>;
+  /** includePassword = true is for login only. */
+  findByEmail(email: string, includePassword?: boolean): Promise<UserRecord | null>;
+  list(page?: number, limit?: number): Promise<{ items: UserRecord[]; total: number }>;
+  updateProfile(id: string, patch: { name?: string }): Promise<UserRecord | null>;
+  updatePassword(id: string, passwordHash: string): Promise<boolean>;
+  setActive(id: string, isActive: boolean): Promise<UserRecord | null>;
 }
