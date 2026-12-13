@@ -1,70 +1,38 @@
-// Domain entity representing a User in the marketplace
+export type Role = 'admin' | 'vendor' | 'customer';
+export const ROLES: Role[] = ['admin', 'vendor', 'customer'];
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export interface User {
-  _id?: string;
-  name: string;
-  email: string;
-  password: string;
-  role: 'admin' | 'vendor' | 'customer';
-  createdAt?: Date;
-  updatedAt?: Date;
-}
-
-export type UserRole = 'admin' | 'vendor' | 'customer';
-export type AuthProvider = 'local' | 'firebase';
-
-export interface UserProps {
+export interface UserRecord {
   id: string;
   name: string;
   email: string;
-  passwordHash?: string;
-  role: UserRole;
-  firebaseUid?: string;
-  authProvider?: AuthProvider;
+  passwordHash?: string; // only present when explicitly requested
+  role: Role;
+  isActive: boolean;
   createdAt?: Date;
   updatedAt?: Date;
 }
 
-export interface SafeUser {
-  id: string;
-  name: string;
-  email: string;
-  role: UserRole;
-  createdAt?: Date;
-  updatedAt?: Date;
-}
-
+/** Pure domain entity: no Mongoose / Express imports. */
 export class User {
-  readonly id: string;
-  readonly name: string;
-  readonly email: string;
-  readonly passwordHash?: string;
-  readonly role: UserRole;
-  readonly firebaseUid?: string;
-  readonly authProvider: AuthProvider;
-  readonly createdAt?: Date;
-  readonly updatedAt?: Date;
+  public readonly name: string;
+  public readonly email: string;
+  public readonly passwordHash: string;
+  public readonly role: Role;
+  public readonly isActive: boolean;
 
-  constructor(props: UserProps) {
-    this.id = props.id;
-    this.name = props.name;
-    this.email = props.email;
+  constructor(props: { name: string; email: string; passwordHash: string; role?: Role; isActive?: boolean }) {
+    const name = (props.name ?? '').trim();
+    const email = (props.email ?? '').trim().toLowerCase();
+    const role = props.role ?? 'customer';
+    if (name.length < 2 || name.length > 60) throw new Error('User name must be 2-60 characters');
+    if (!EMAIL_RE.test(email)) throw new Error('Invalid email format');
+    if (!props.passwordHash) throw new Error('passwordHash is required (hash before creating a User)');
+    if (!ROLES.includes(role)) throw new Error(`Invalid role: ${role}`);
+    this.name = name;
+    this.email = email;
     this.passwordHash = props.passwordHash;
-    this.role = props.role;
-    this.firebaseUid = props.firebaseUid;
-    this.authProvider = props.authProvider ?? 'local';
-    this.createdAt = props.createdAt;
-    this.updatedAt = props.updatedAt;
-  }
-
-  toSafeObject(): SafeUser {
-    return {
-      id: this.id,
-      name: this.name,
-      email: this.email,
-      role: this.role,
-      createdAt: this.createdAt,
-      updatedAt: this.updatedAt,
-    };
+    this.role = role;
+    this.isActive = props.isActive ?? true;
   }
 }

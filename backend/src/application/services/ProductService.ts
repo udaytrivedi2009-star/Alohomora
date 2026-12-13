@@ -1,279 +1,128 @@
-
-
-import {
-  IProductRepository,
-  CreateProductDTO,
-  UpdateProductDTO,
-  ProductFilter,
-  PaginatedProducts,
-} from '../../domain/repositories/IProductRepository';
-
-import { Product, ProductStatus } from '../../domain/entities/Product';
-import { AppError } from '../errors/AppError';
-
-import {
-  IProductRepository,
-  CreateProductDTO,
-  UpdateProductDTO,
-  ProductFilter,
-  PaginatedProducts,
-} from '../../domain/repositories/IProductRepository';
-import { Product, ProductStatus } from '../../domain/entities/Product';
-import { AppError } from '../errors/AppError';
+import { Product, ProductImage, ProductRecord, ProductStatus } from '../../domain/entities/Product';
+import { ICategoryRepository } from '../../domain/repositories/ICategoryRepository';
+import { IProductRepository, ProductFilters, ProductPatch } from '../../domain/repositories/IProductRepository';
+import { IVendorProfileRepository } from '../../domain/repositories/IVendorProfileRepository';
+import { BadRequestError, ForbiddenError, NotFoundError } from '../errors/AppError';
 
 export interface CreateProductInput {
+  categoryId: string;
   name: string;
-  description: string;
-  price: number;
-  category: string;
-  stock: number;
-  images?: string[];
-  status?: ProductStatus;
-}
-
-export interface UpdateProductInput {
-  name?: string;
   description?: string;
-  price?: number;
-  category?: string;
-  stock?: number;
-  images?: string[];
+  price: number;
+  stock: number;
+  images?: ProductImage[];
   status?: ProductStatus;
 }
 
 export class ProductService {
   constructor(
-    private readonly productRepository: IProductRepository
+    private readonly products: IProductRepository,
+    private readonly vendors: IVendorProfileRepository,
+    private readonly categories: ICategoryRepository
   ) {}
 
-  /**
-   * Create a product for the authenticated vendor.
-   */
-  async createProduct(
-    vendorId: string,
-    input: CreateProductInput
-  ): Promise<Product> {
-  constructor(private readonly productRepository: IProductRepository) {}
+  async searchPublic(filters: ProductFilters) {
+    const res = await this.products.search({ ...filters, status: 'active' });
+    const vendorIds = Array.from(new Set(res.items.map((p) => p.vendorId)));
+    const [vendorProfiles, allCategories] = await Promise.all([
+      this.vendors.findByUserIds(vendorIds),
+      this.categories.findAll(false),
+    ]);
+    const vendorMap = new Map(vendorProfiles.map((v) => [v.userId, v]));
+    const catMap = new Map(allCategories.map((c) => [c.id, c]));
 
-  /**
-   * Creates a new product listing specifically associated with the authenticated vendor.
-   */
-  async createProduct(vendorId: string, input: CreateProductInput): Promise<Product> {
-    if (!vendorId) {
-      throw new AppError(400, 'Vendor ID is required');
-    }
-
-    const newProductData: CreateProductDTO = {
-      name: input.name.trim(),
-      description: input.description.trim(),
-      price: input.price,
-      category: input.category.trim(),
-      stock: input.stock,
-      vendorId,
-      images: input.images ?? [],
-      status: input.status ?? 'active',
+    return {
+      total: res.total,
+      page: filters.page ?? 1,
+      limit: Math.min(Math.max(filters.limit ?? 20, 1), 100),
+      items: res.items.map((p) => ({
+        ...p,
+        vendor: vendorMap.get(p.vendorId)
+          ? { userId: p.vendorId, storeName: vendorMap.get(p.vendorId)!.storeName, logoUrl: vendorMap.get(p.vendorId)!.logoUrl }
+          : null,
+        category: catMap.get(p.categoryId)
+          ? { id: catMap.get(p.categoryId)!.id, name: catMap.get(p.categoryId)!.name, slug: catMap.get(p.categoryId)!.slug }
+          : null,
+      })),
     };
-
-    return this.productRepository.create(newProductData);
   }
 
-  /**
-   * Get all products belonging to a vendor.
-   */
-  async getVendorProducts(
-    vendorId: string
-  ): Promise<Product[]> {
-    if (!vendorId) {
-      throw new AppError(400, 'Vendor ID is required');
+  async getPublicById(id: string) {
+    const product = await this.products.findById(id);
+    if (!product || product.status === 'archived') {
+      throw new NotFoundError('Product not found');
     }
+    const [vendor, category] = await Promise.all([
+      this.vendors.findByUserId(product.vendorId),
+      this.categories.findById(product.categoryId),
+    ]);
 
-   * Retrieves all product listings belonging to a specific vendor.
-   */
-  async getVendorProducts(vendorId: string): Promise<Product[]> {
-    if (!vendorId) {
-      throw new AppError(400, 'Vendor ID is required');
-    }
-    return this.productRepository.findByVendorId(vendorId);
+    return {
+      ...product,
+      vendor: vendor ? { userId: vendor.userId, storeName: vendor.storeName, description: vendor.description, logoUrl: vendor.logoUrl } : null,
+      category: category ? { id: category.id, name: category.name, slug: category.slug } : null,
+    };
   }
 
-  /**
-   * Get a product by ID.
-   */
-  async getProductById(id: string): Promise<Product> {
-    const product = await this.productRepository.findById(id);
-
-    if (!product) {
-      throw new AppError(404, 'Product not found');
-    }
-
-   * Retrieves a single product by its unique ID.
-   */
-  async getProductById(id: string): Promise<Product> {
-    const product = await this.productRepository.findById(id);
-    if (!product) {
-      throw new AppError(404, 'Product not found');
-    }
-    return product;
+  async listVendorProducts(vendorId: string, page?: number, limit?: number) {
+    const res = await this.products.findByVendor(vendorId, page, limit);
+    return {
+      ...res,
+      page: page ?? 1,
+      limit: Math.min(Math.max(limit ?? 20, 1), 100),
+    };
   }
 
-  /**
-   * Update a product only if it belongs to the vendor.
-   */
-  async updateProduct(
-    id: string,
-    vendorId: string,
-    input: UpdateProductInput
-  ): Promise<Product> {
-    const product = await this.productRepository.findById(id);
-
-   * Updates a product listing, enforcing strict vendor ownership.
-   * If the product does not belong to the requesting vendor, an authorization error is thrown.
-   */
-  async updateProduct(id: string, vendorId: string, input: UpdateProductInput): Promise<Product> {
-    const product = await this.productRepository.findById(id);
-    if (!product) {
-      throw new AppError(404, 'Product not found');
+  async createForVendor(vendorId: string, input: CreateProductInput): Promise<ProductRecord> {
+    const approved = await this.vendors.isApproved(vendorId);
+    if (!approved) {
+      throw new ForbiddenError('Vendor store must be approved by an admin before adding products');
     }
 
-    // Week 2: Verify vendor ownership
-    if (product.vendorId !== vendorId) {
-      throw new AppError(
-        403,
-        'Forbidden: You can only update your own product listings'
-      );
+    const category = await this.categories.findById(input.categoryId);
+    if (!category) throw new BadRequestError('Invalid categoryId');
+
+    let entity: Product;
+    try {
+      entity = new Product({
+        vendorId,
+        categoryId: input.categoryId,
+        name: input.name,
+        description: input.description,
+        price: input.price,
+        stock: input.stock,
+        images: input.images,
+        status: input.status,
+      });
+    } catch (err) {
+      throw new BadRequestError((err as Error).message);
     }
 
-    const updateData: UpdateProductDTO = {};
+    return this.products.create(entity);
+  }
 
-    if (input.name !== undefined) {
-      updateData.name = input.name.trim();
+  async updateForVendor(id: string, vendorId: string, patch: ProductPatch): Promise<ProductRecord> {
+    const existing = await this.products.findById(id);
+    if (!existing) throw new NotFoundError('Product not found');
+    if (existing.vendorId !== vendorId) {
+      throw new ForbiddenError('You can only update your own products');
     }
-
-    if (input.description !== undefined) {
-      updateData.description = input.description.trim();
+    if (patch.categoryId) {
+      const cat = await this.categories.findById(patch.categoryId);
+      if (!cat) throw new BadRequestError('Invalid categoryId');
     }
-
-    if (input.price !== undefined) {
-      updateData.price = input.price;
-    }
-
-    if (input.category !== undefined) {
-      updateData.category = input.category.trim();
-    }
-
-    if (input.stock !== undefined) {
-      updateData.stock = input.stock;
-    }
-
-    if (input.images !== undefined) {
-      updateData.images = input.images;
-    }
-
-    if (input.status !== undefined) {
-      updateData.status = input.status;
-    }
-
-    // Week 2: Secure database-level ownership check
-    const updated = await this.productRepository.updateOwned(
-      id,
-      vendorId,
-      updateData
-    );
-
-    if (!updated) {
-      throw new AppError(
-        404,
-        'Product not found or ownership changed'
-      );
-    if (product.vendorId !== vendorId) {
-      throw new AppError(403, 'Forbidden: You can only update your own product listings');
-    }
-
-    const updateData: UpdateProductDTO = {};
-    if (input.name !== undefined) updateData.name = input.name.trim();
-    if (input.description !== undefined) updateData.description = input.description.trim();
-    if (input.price !== undefined) updateData.price = input.price;
-    if (input.category !== undefined) updateData.category = input.category.trim();
-    if (input.stock !== undefined) updateData.stock = input.stock;
-    if (input.images !== undefined) updateData.images = input.images;
-    if (input.status !== undefined) updateData.status = input.status;
-
-    const updated = await this.productRepository.update(id, updateData);
-    if (!updated) {
-      throw new AppError(500, 'Failed to update product');
-    }
-
+    const updated = await this.products.update(id, vendorId, patch);
+    if (!updated) throw new NotFoundError('Product not found');
     return updated;
   }
 
-  /**
-   * Delete a product only if it belongs to the vendor.
-   */
-  async deleteProduct(
-    id: string,
-    vendorId: string
-  ): Promise<void> {
-    const product = await this.productRepository.findById(id);
-
-   * Deletes a product listing, enforcing strict vendor ownership.
-   * If the product does not belong to the requesting vendor, an authorization error is thrown.
-   */
-  async deleteProduct(id: string, vendorId: string): Promise<void> {
-    const product = await this.productRepository.findById(id);
-    if (!product) {
-      throw new AppError(404, 'Product not found');
+  async deleteForVendor(id: string, vendorId: string): Promise<void> {
+    const existing = await this.products.findById(id);
+    if (!existing) throw new NotFoundError('Product not found');
+    if (existing.vendorId !== vendorId) {
+      throw new ForbiddenError('You can only delete your own products');
     }
-
-    // Week 2: Verify vendor ownership
-    if (product.vendorId !== vendorId) {
-      throw new AppError(
-        403,
-        'Forbidden: You can only delete your own product listings'
-      );
-    }
-
-    // Week 2: Secure database-level ownership check
-    const deleted = await this.productRepository.deleteOwned(
-      id,
-      vendorId
-    );
-
-    if (!deleted) {
-      throw new AppError(
-        404,
-        'Product not found or ownership changed'
-      );
-    }
-  }
-
-  /**
-   * Get all products with optional filters.
-   */
-  async getAllProducts(
-    filter?: ProductFilter
-  ): Promise<PaginatedProducts> {
-    if (product.vendorId !== vendorId) {
-      throw new AppError(403, 'Forbidden: You can only delete your own product listings');
-    }
-
-    const deleted = await this.productRepository.delete(id);
-    if (!deleted) {
-      throw new AppError(500, 'Failed to delete product');
-    }
-  }
-
-  /**
-   * Retrieves all products with optional filters (e.g. for customer storefront / marketplace).
-   */
-  async getAllProducts(filter?: ProductFilter): Promise<PaginatedProducts> {
-    return this.productRepository.findAll(filter);
-  }
-
-  /**
-   * Get all distinct product categories.
-   * Returns all distinct category names that exist across all products.
-   */
-  async getCategories(): Promise<string[]> {
-    return this.productRepository.getCategories();
+    const deleted = await this.products.delete(id, vendorId);
+    if (!deleted) throw new NotFoundError('Product not found');
   }
 }

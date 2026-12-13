@@ -1,22 +1,24 @@
-import { Order, OrderItem, OrderStatus } from '../entities/Order';
+import { ItemStatus, NewOrder, OrderRecord, OrderStatus, PaymentMethod, PaymentStatus } from '../entities/Order';
 
-export interface CreateOrderDTO {
-  orderGroupId: string;
-  customerId: string;
-  vendorId: string;
-  items: OrderItem[];
-  totalAmount: number;
-  shippingAddress: string;
+export interface PaymentUpdatePatch {
+  paymentStatus: PaymentStatus;
+  paymentMethod?: PaymentMethod;
+  transactionId?: string;
+  paidAt?: Date;
   status?: OrderStatus;
+  note?: string;
 }
 
 export interface IOrderRepository {
-  createMany(orders: CreateOrderDTO[]): Promise<Order[]>;
-  findById(id: string): Promise<Order | null>;
-  findByCustomerId(customerId: string): Promise<Order[]>;
-  findByVendorId(vendorId: string): Promise<Order[]>;
-  findByOrderGroupId(orderGroupId: string): Promise<Order[]>;
-  findAll(): Promise<Order[]>;
-  updateStatus(id: string, status: OrderStatus): Promise<Order | null>;
+  create(order: NewOrder): Promise<OrderRecord>;
+  findById(id: string): Promise<OrderRecord | null>;
+  findByCustomer(customerId: string, page?: number, limit?: number): Promise<{ items: OrderRecord[]; total: number }>;
+  /** Orders containing this vendor's items; items are filtered to the vendor's own only. */
+  findByVendor(vendorId: string, page?: number, limit?: number): Promise<{ items: OrderRecord[]; total: number }>;
+  listAll(page?: number, limit?: number): Promise<{ items: OrderRecord[]; total: number }>;
+  updateItemStatus(orderId: string, vendorId: string, status: ItemStatus): Promise<boolean>;
+  updateStatus(orderId: string, status: OrderStatus, note?: string): Promise<OrderRecord | null>;
+  updatePayment(orderId: string, paymentStatus: PaymentStatus): Promise<OrderRecord | null>;
+  updatePaymentDetails(orderId: string, patch: PaymentUpdatePatch): Promise<OrderRecord | null>;
+  hasCustomerPurchasedProduct(customerId: string, productId: string): Promise<boolean>;
 }
-

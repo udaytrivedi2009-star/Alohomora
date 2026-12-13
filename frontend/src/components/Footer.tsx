@@ -1,118 +1,23 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { ShoppingBag } from 'lucide-react';
 
-import { Link } from "react-router-dom";
-
-import BrandLogo from "./BrandLogo";
-import "../styles/home-additions.css";
-
-export default function Footer() {
+export const Footer: React.FC = () => {
   return (
-    <footer className="alo-footer">
-      <div className="alo-footer-grid">
-
-        <div className="alo-footer-brand">
-          <Link to="/" className="alo-footer-logo" aria-label="Alohomora home">
-            <BrandLogo />
-          </Link>
-
-          <p>
-            Discover thoughtful finds from trusted sellers.
-            A little joy in every order.
-          </p>
-
-          <div className="alo-footer-socials">
-            <a
-              href="https://www.facebook.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Facebook"
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                <path
-                  fill="currentColor"
-                  d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v1.8H7V13h2.8v8z"
-                />
-              </svg>
-            </a>
-
-            <a
-              href="https://www.instagram.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                <rect
-                  x="3"
-                  y="3"
-                  width="18"
-                  height="18"
-                  rx="5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                />
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="4"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                />
-                <circle cx="17.5" cy="6.8" r="1.2" fill="currentColor" />
-              </svg>
-            </a>
-
-            <a
-              href="https://www.youtube.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="YouTube"
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                <path
-                  fill="currentColor"
-                  d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15.5v-7l6 3.5z"
-                />
-              </svg>
-            </a>
-          </div>
+    <footer className="mt-16 border-t border-slate-200 bg-white">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:px-6">
+        <div className="flex items-center gap-2 font-semibold text-slate-800">
+          <ShoppingBag className="h-5 w-5 text-indigo-600" />
+          <span>AxleroMart — Multi-Vendor E-Commerce Platform</span>
         </div>
-
-        <div className="alo-footer-column">
-          <h3>Shop</h3>
-          <Link to="/">Home</Link>
-          <Link to="/shop">Shop</Link>
-          <Link to="/vendors">Vendors</Link>
-          <Link to="/deals">Deals</Link>
-          <Link to="/new-arrivals">New Arrivals</Link>
-        </div>
-
-        <div className="alo-footer-column">
-          <h3>Customer Care</h3>
-          <Link to="/orders">My Orders</Link>
-          <Link to="/wishlist">Wishlist</Link>
-          <Link to="/shipping-returns">Shipping &amp; Returns</Link>
-          <Link to="/contact">Contact Us</Link>
-        </div>
-
-        <div className="alo-footer-column">
-          <h3>Sell With Us</h3>
-          <Link to="/become-seller">Become a Seller</Link>
-          <Link to="/vendor/login">Vendor Login</Link>
-          <Link to="/seller-guide">Seller Guide</Link>
-        </div>
-
-      </div>
-
-      <div className="alo-footer-bottom">
-        <p>© 2026 Alohomora. All rights reserved.</p>
-
-        <div>
-          <Link to="/privacy-policy">Privacy Policy</Link>
-          <Link to="/terms">Terms &amp; Conditions</Link>
+        <div className="flex items-center gap-6">
+          <Link to="/products" className="hover:text-indigo-600">Browse Products</Link>
+          <Link to="/register" className="hover:text-indigo-600">Become a Vendor</Link>
+          <a href="/api-docs" target="_blank" rel="noreferrer" className="hover:text-indigo-600">
+            Swagger API Docs
+          </a>
         </div>
       </div>
     </footer>
   );
-}
+};

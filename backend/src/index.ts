@@ -1,0 +1,21 @@
+// Barrel export so Member 2 / others can import the DB layer from one place.
+export { connectDB, disconnectDB } from './config/db';
+export { env } from './config/env';
+export * from './domain/entities/User';
+export * from './domain/entities/Product';
+export * from './domain/entities/Category';
+export * from './domain/entities/VendorProfile';
+export * from './domain/entities/Order';
+export * from './domain/entities/Review';
+export * from './domain/entities/Cart';
+export * from './domain/entities/Wishlist';
+export * from './domain/repositories/IUserRepository';
+export * from './domain/repositories/IProductRepository';
+export * from './domain/repositories/ICategoryRepository';
+export * from './domain/repositories/IVendorProfileRepository';
+export * from './domain/repositories/IOrderRepository';
+export * from './domain/repositories/IReviewRepository';
+export * from './domain/repositories/ICartRepository';
+export * from './domain/repositories/IWishlistRepository';
+export * from './infrastructure/repositories';
+export * from './infrastructure/database/models';

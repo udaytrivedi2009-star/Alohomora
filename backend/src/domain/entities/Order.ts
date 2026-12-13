@@ -1,48 +1,54 @@
-export type OrderStatus = 'pending' | 'processing' | 'shipped' | 'delivered' | 'cancelled';
+export type ItemStatus = 'pending' | 'processing' | 'shipped' | 'delivered' | 'cancelled';
+export type OrderStatus = 'pending' | 'confirmed' | 'shipped' | 'delivered' | 'cancelled';
+export type PaymentStatus = 'pending' | 'paid' | 'failed' | 'refunded';
+export type PaymentMethod = 'card' | 'upi' | 'cod';
 
 export interface OrderItem {
   productId: string;
-  name: string;
-  price: number;
+  vendorId: string;
+  name: string;            // snapshot at purchase time
+  priceAtPurchase: number; // snapshot at purchase time
   quantity: number;
-  subtotal: number;
+  itemStatus: ItemStatus;
 }
 
-export interface OrderProps {
+export interface ShippingAddress {
+  fullName: string;
+  phone: string;
+  line1: string;
+  line2?: string;
+  city: string;
+  state: string;
+  postalCode: string;
+  country: string;
+}
+
+export interface StatusHistoryEntry {
+  status: OrderStatus;
+  note?: string;
+  updatedAt: Date;
+}
+
+export interface OrderRecord {
   id: string;
-  orderGroupId: string;
   customerId: string;
-  vendorId: string;
   items: OrderItem[];
+  shippingAddress: ShippingAddress;
   totalAmount: number;
-  status?: OrderStatus;
-  shippingAddress: string;
+  paymentStatus: PaymentStatus;
+  paymentMethod?: PaymentMethod;
+  transactionId?: string;
+  paidAt?: Date;
+  status: OrderStatus;
+  statusHistory?: StatusHistoryEntry[];
   createdAt?: Date;
   updatedAt?: Date;
 }
 
-export class Order {
-  readonly id: string;
-  readonly orderGroupId: string;
-  readonly customerId: string;
-  readonly vendorId: string;
-  readonly items: OrderItem[];
-  readonly totalAmount: number;
-  readonly status: OrderStatus;
-  readonly shippingAddress: string;
-  readonly createdAt?: Date;
-  readonly updatedAt?: Date;
-
-  constructor(props: OrderProps) {
-    this.id = props.id;
-    this.orderGroupId = props.orderGroupId;
-    this.customerId = props.customerId;
-    this.vendorId = props.vendorId;
-    this.items = props.items;
-    this.totalAmount = props.totalAmount;
-    this.status = props.status ?? 'pending';
-    this.shippingAddress = props.shippingAddress;
-    this.createdAt = props.createdAt;
-    this.updatedAt = props.updatedAt;
-  }
+export interface NewOrder {
+  customerId: string;
+  items: Omit<OrderItem, 'itemStatus'>[];
+  shippingAddress: ShippingAddress;
+  paymentStatus?: PaymentStatus;
+  paymentMethod?: PaymentMethod;
 }
