@@ -11,4 +11,5 @@ export interface IReviewRepository {
   /** Has this customer already reviewed this product? */
   existsByCustomerAndProduct(customerId: string, productId: string): Promise<boolean>;
   delete(id: string): Promise<boolean>;
+  
 }
