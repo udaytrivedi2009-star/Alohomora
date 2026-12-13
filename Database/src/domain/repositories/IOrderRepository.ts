@@ -1,5 +1,6 @@
 import { ItemStatus, NewOrder, OrderRecord, OrderStatus, PaymentStatus } from '../entities/Order';
 
+
 export interface IOrderRepository {
   create(order: NewOrder): Promise<OrderRecord>;
   findById(id: string): Promise<OrderRecord | null>;
