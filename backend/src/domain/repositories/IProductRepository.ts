@@ -1,3 +1,6 @@
+
+import { Product, ProductStatus } from '../entities/Product';
+
 import { Product, ProductStatus } from '../entities/Product';
 
 export interface CreateProductDTO {
@@ -21,6 +24,15 @@ export interface UpdateProductDTO {
   status?: ProductStatus;
 }
 
+export type SortableField =
+  | 'price'
+  | 'createdAt'
+  | 'name'
+  | 'stock';
+
+export type SortOrder = 'asc' | 'desc';
+
+export interface ProductFilter {
 // ─── Advanced Filter Options ──────────────────────────────────────────────────
 // Senior Dev note: Every new filter option goes here first. This interface is
 // the single source of truth for what filtering is supported across the whole
@@ -34,6 +46,12 @@ export interface ProductFilter {
   vendorId?: string;
   status?: ProductStatus;
   search?: string;
+
+  minPrice?: number;
+  maxPrice?: number;
+
+  sortBy?: SortableField;
+  order?: SortOrder;
 
   // Price range filters
   minPrice?: number;
@@ -61,6 +79,34 @@ export interface PaginatedProducts {
 
 export interface IProductRepository {
   create(data: CreateProductDTO): Promise<Product>;
+
+  findById(id: string): Promise<Product | null>;
+
+  findByVendorId(vendorId: string): Promise<Product[]>;
+
+  findAll(filter?: ProductFilter): Promise<PaginatedProducts>;
+
+  update(
+    id: string,
+    data: UpdateProductDTO
+  ): Promise<Product | null>;
+
+  delete(id: string): Promise<boolean>;
+
+  getCategories(): Promise<string[]>;
+
+  // Week 2: Update only vendor-owned products
+  updateOwned(
+    id: string,
+    vendorId: string,
+    data: UpdateProductDTO
+  ): Promise<Product | null>;
+
+  // Week 2: Delete only vendor-owned products
+  deleteOwned(
+    id: string,
+    vendorId: string
+  ): Promise<boolean>;
   findById(id: string): Promise<Product | null>;
   findByVendorId(vendorId: string): Promise<Product[]>;
   findAll(filter?: ProductFilter): Promise<PaginatedProducts>;

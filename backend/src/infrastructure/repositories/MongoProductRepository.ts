@@ -135,6 +135,51 @@ export class MongoProductRepository implements IProductRepository {
     return result !== null;
   }
 
+  // Week 2: Update only the vendor's own product
+  async updateOwned(
+    id: string,
+    vendorId: string,
+    data: UpdateProductDTO
+  ): Promise<Product | null> {
+    if (
+      !mongoose.Types.ObjectId.isValid(id) ||
+      !mongoose.Types.ObjectId.isValid(vendorId)
+    ) {
+      return null;
+    }
+
+    const doc = await ProductModel.findOneAndUpdate(
+      {
+        _id: new mongoose.Types.ObjectId(id),
+        vendorId: new mongoose.Types.ObjectId(vendorId),
+      },
+      { $set: data },
+      { new: true, runValidators: true }
+    ).exec();
+
+    return doc ? this.mapToEntity(doc) : null;
+  }
+
+  // Week 2: Delete only the vendor's own product
+  async deleteOwned(
+    id: string,
+    vendorId: string
+  ): Promise<boolean> {
+    if (
+      !mongoose.Types.ObjectId.isValid(id) ||
+      !mongoose.Types.ObjectId.isValid(vendorId)
+    ) {
+      return false;
+    }
+
+    const deleted = await ProductModel.findOneAndDelete({
+      _id: new mongoose.Types.ObjectId(id),
+      vendorId: new mongoose.Types.ObjectId(vendorId),
+    }).exec();
+
+    return deleted !== null;
+  }
+
   async decrementStock(id: string, quantity: number): Promise<boolean> {
     if (!mongoose.Types.ObjectId.isValid(id) || quantity <= 0) {
       return false;
