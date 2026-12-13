@@ -1,6 +1,8 @@
 import { Schema, model } from 'mongoose';
 
+
 export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 
 const userSchema = new Schema(
   {
@@ -15,7 +17,9 @@ const userSchema = new Schema(
   },
   { timestamps: true }
 );
+
 // Indexes: email unique (declared above). Role index helps admin user lists.
 userSchema.index({ role: 1 });
+
 
 export const UserModel = model('User', userSchema);
