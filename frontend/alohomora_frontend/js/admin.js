@@ -1,5 +1,12 @@
 // Alohomora Admin Control Center — Interactive Frontend State
-const ADMIN_STATE_KEY = 'alohomora_admin_data_v1';
+const ADMIN_STATE_KEY = 'alohomora_admin_data_v2';
+
+const DEFAULT_PRODUCT_IMAGES = {
+  'ALO-001': 'assets/products/bamboo-tray.jpg',
+  'ALO-002': 'assets/products/matcha-set.jpg',
+  'ALO-003': 'assets/products/terracotta-carafe.jpg',
+  'ALO-004': 'assets/products/linen-tote.jpg'
+};
 
 const INITIAL_ADMIN_DATA = {
   vendors: [
@@ -10,10 +17,10 @@ const INITIAL_ADMIN_DATA = {
     { id: 'V-105', store: 'Zari Craft Collective', owner: 'Fatima Sheikh', products: 9, sales: '$4,290', status: 'pending' }
   ],
   products: [
-    { sku: 'ALO-001', name: 'Handwoven Bamboo Tea Tray', vendor: 'Alohomora Botanicals', category: 'Home & Decor', price: 42.00, stock: 38, status: 'in-stock' },
-    { sku: 'ALO-002', name: 'Himalayan Matcha Reserve', vendor: 'Nilgiri Heritage Teas', category: 'Wellness & Tea', price: 29.50, stock: 7, status: 'low-stock' },
-    { sku: 'ALO-003', name: 'Terracotta Pour-Over Carafe', vendor: 'Kala Terracotta Studio', category: 'Home & Decor', price: 54.00, stock: 19, status: 'in-stock' },
-    { sku: 'ALO-004', name: 'Organic Linen Market Tote', vendor: 'Saffron & Loom', category: 'Apparel', price: 36.00, stock: 0, status: 'out-of-stock' }
+    { sku: 'ALO-001', name: 'Handwoven Bamboo Tea Tray', vendor: 'Alohomora Botanicals', category: 'Home & Decor', price: 42.00, stock: 38, status: 'in-stock', image: 'assets/products/bamboo-tray.jpg' },
+    { sku: 'ALO-002', name: 'Himalayan Matcha Reserve', vendor: 'Nilgiri Heritage Teas', category: 'Wellness & Tea', price: 29.50, stock: 7, status: 'low-stock', image: 'assets/products/matcha-set.jpg' },
+    { sku: 'ALO-003', name: 'Terracotta Pour-Over Carafe', vendor: 'Kala Terracotta Studio', category: 'Home & Decor', price: 54.00, stock: 19, status: 'in-stock', image: 'assets/products/terracotta-carafe.jpg' },
+    { sku: 'ALO-004', name: 'Organic Linen Market Tote', vendor: 'Saffron & Loom', category: 'Apparel', price: 36.00, stock: 0, status: 'out-of-stock', image: 'assets/products/linen-tote.jpg' }
   ],
   orders: [
     { id: '#ORD-8841', customer: 'Neha Kulkarni', vendor: 'Alohomora Botanicals', date: 'Nov 26, 2026', total: '$84.00', status: 'processing' },
@@ -32,7 +39,13 @@ const INITIAL_ADMIN_DATA = {
 function loadAdminData() {
   try {
     const saved = localStorage.getItem(ADMIN_STATE_KEY);
-    return saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(INITIAL_ADMIN_DATA));
+    if (!saved) return JSON.parse(JSON.stringify(INITIAL_ADMIN_DATA));
+    const parsed = JSON.parse(saved);
+    parsed.products = (parsed.products || []).map(p => ({
+      ...p,
+      image: p.image || DEFAULT_PRODUCT_IMAGES[p.sku] || 'assets/products/bamboo-tray.jpg'
+    }));
+    return parsed;
   } catch {
     return JSON.parse(JSON.stringify(INITIAL_ADMIN_DATA));
   }
@@ -54,27 +67,26 @@ function showAdminToast(text) {
   setTimeout(() => toast.remove(), 3000);
 }
 
-function openModal(id) {
+window.openModal = function(id) {
   const el = document.getElementById(id);
   if (el) el.classList.add('open');
-}
+};
 
-function closeModal(id) {
+window.closeModal = function(id) {
   const el = document.getElementById(id);
   if (el) el.classList.remove('open');
-}
+};
 
-function navigateAdmin(section) {
-  document.querySelectorAll('.admin-sidebar .nav-link[data-section]').forEach(link => {
+window.navigateAdmin = function(section) {
+  document.querySelectorAll('.portal-sidebar .nav-link[data-section]').forEach(link => {
     link.classList.toggle('active', link.dataset.section === section);
   });
-  document.querySelectorAll('.view-section').forEach(sec => {
+  document.querySelectorAll('.portal-view').forEach(sec => {
     sec.classList.toggle('active', sec.id === `sec-${section}`);
   });
-}
+};
 
 function renderAllAdmin() {
-  // Session user badge
   try {
     const sess = JSON.parse(localStorage.getItem('alohomora_session_v1') || '{}');
     if (sess.name) {
@@ -88,15 +100,15 @@ function renderAllAdmin() {
   const alertsList = document.getElementById('overviewAlertsList');
   alertsList.innerHTML = pendingVendors.length
     ? pendingVendors.map(v => `
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid #edf0eb;border-radius:6px;background:#fbfcfa;">
-        <div>
-          <strong style="font-size:11px;">${v.store}</strong>
-          <div style="font-size:9px;color:#788174;">Owner: ${v.owner} • Application pending</div>
+      <div class="recent-item">
+        <div class="recent-item-info">
+          <div class="recent-item-title">${v.store}</div>
+          <div class="item-meta-sub">Owner: ${v.owner} &middot; Application pending</div>
         </div>
-        <button type="button" class="btn-primary" onclick="approveVendor('${v.id}')">Approve</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="approveVendor('${v.id}')">Approve</button>
       </div>
     `).join('')
-    : '<p class="muted" style="margin:8px 0;">All vendor applications are reviewed and up to date.</p>';
+    : '<p class="page-subtitle" style="margin:8px 0;">All vendor applications are reviewed and up to date.</p>';
 
   // Overview Orders
   document.getElementById('overviewOrdersBody').innerHTML = adminData.orders.slice(0, 4).map(o => `
@@ -104,7 +116,7 @@ function renderAllAdmin() {
       <td><strong>${o.id}</strong></td>
       <td>${o.customer}</td>
       <td>${o.vendor}</td>
-      <td>${o.total}</td>
+      <td><strong>${o.total}</strong></td>
       <td><span class="status ${o.status}">${o.status.toUpperCase()}</span></td>
     </tr>
   `).join('');
@@ -123,14 +135,16 @@ function renderAllAdmin() {
       <td>${v.products}</td>
       <td>${v.sales}</td>
       <td><span class="status ${v.status}">${v.status.toUpperCase()}</span></td>
-      <td class="table-actions">
-        ${v.status !== 'approved' ? `<button type="button" class="btn-primary" onclick="approveVendor('${v.id}')">Approve</button>` : ''}
-        <button type="button" onclick="toggleVendorSuspend('${v.id}')">${v.status === 'inactive' ? 'Activate' : 'Suspend'}</button>
+      <td>
+        <div style="display:flex;gap:6px;">
+          ${v.status !== 'approved' ? `<button type="button" class="btn btn-primary btn-sm" onclick="approveVendor('${v.id}')">Approve</button>` : ''}
+          <button type="button" class="btn btn-sm" onclick="toggleVendorSuspend('${v.id}')">${v.status === 'inactive' ? 'Activate' : 'Suspend'}</button>
+        </div>
       </td>
     </tr>
   `).join('');
 
-  // Products Table
+  // Products Table with Images
   const pQuery = (document.getElementById('adminProductSearch')?.value || '').toLowerCase();
   const pFilter = document.getElementById('adminProductStockFilter')?.value || 'all';
   const filteredProds = adminData.products.filter(p =>
@@ -139,13 +153,21 @@ function renderAllAdmin() {
   );
   document.getElementById('adminProductsBody').innerHTML = filteredProds.map(p => `
     <tr>
-      <td><strong>${p.name}</strong><div style="font-size:9px;color:#788174;">${p.sku}</div></td>
+      <td>
+        <div class="item-cell">
+          <img class="item-thumb" src="${p.image}" alt="${p.name}">
+          <div>
+            <strong>${p.name}</strong>
+            <div class="item-meta-sub">${p.sku}</div>
+          </div>
+        </div>
+      </td>
       <td>${p.vendor}</td>
       <td>${p.category}</td>
-      <td>$${Number(p.price).toFixed(2)}</td>
+      <td><strong>$${Number(p.price).toFixed(2)}</strong></td>
       <td>${p.stock}</td>
       <td><span class="status ${p.status}">${p.status.replace('-', ' ').toUpperCase()}</span></td>
-      <td><button type="button" onclick="deleteAdminProduct('${p.sku}')">Remove</button></td>
+      <td><button type="button" class="btn btn-danger btn-sm" onclick="deleteAdminProduct('${p.sku}')">Remove</button></td>
     </tr>
   `).join('');
 
@@ -162,10 +184,10 @@ function renderAllAdmin() {
       <td>${o.customer}</td>
       <td>${o.vendor}</td>
       <td>${o.date}</td>
-      <td>${o.total}</td>
+      <td><strong>${o.total}</strong></td>
       <td><span class="status ${o.status}">${o.status.toUpperCase()}</span></td>
       <td>
-        <select onchange="updateAdminOrderStatus('${o.id}', this.value)">
+        <select style="height:32px;font-size:12px;" onchange="updateAdminOrderStatus('${o.id}', this.value)">
           <option value="processing" ${o.status === 'processing' ? 'selected' : ''}>Processing</option>
           <option value="delivered" ${o.status === 'delivered' ? 'selected' : ''}>Delivered</option>
           <option value="cancelled" ${o.status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
@@ -180,13 +202,13 @@ function renderAllAdmin() {
       <td><strong>${c.name}</strong></td>
       <td>${c.email}</td>
       <td>${c.orders}</td>
-      <td>${c.spend}</td>
+      <td><strong>${c.spend}</strong></td>
       <td><span class="status active">ACTIVE</span></td>
     </tr>
   `).join('');
 
-  document.getElementById('kpiVendors').innerHTML = `${adminData.vendors.filter(v => v.status === 'approved').length} <span class="positive">active</span>`;
-  document.getElementById('kpiProducts').innerHTML = `${adminData.products.length + 644} <span class="positive">+live</span>`;
+  document.getElementById('kpiVendors').innerHTML = `${adminData.vendors.filter(v => v.status === 'approved').length} <span class="stat-badge">active</span>`;
+  document.getElementById('kpiProducts').innerHTML = `${adminData.products.length + 644} <span class="stat-badge">+live</span>`;
 }
 
 window.approveVendor = function(id) {
@@ -227,7 +249,7 @@ window.updateAdminOrderStatus = function(id, status) {
 };
 
 // Navigation listeners
-document.querySelectorAll('.admin-sidebar .nav-link[data-section]').forEach(link => {
+document.querySelectorAll('.portal-sidebar .nav-link[data-section]').forEach(link => {
   link.addEventListener('click', () => navigateAdmin(link.dataset.section));
 });
 
@@ -236,6 +258,18 @@ document.querySelectorAll('.admin-sidebar .nav-link[data-section]').forEach(link
   const el = document.getElementById(id);
   if (el) el.addEventListener('input', renderAllAdmin);
 });
+
+// Quick header search routes to products
+const globalSearch = document.getElementById('globalAdminSearch');
+if (globalSearch) {
+  globalSearch.addEventListener('input', e => {
+    const prodSearch = document.getElementById('adminProductSearch');
+    if (prodSearch) {
+      prodSearch.value = e.target.value;
+      renderAllAdmin();
+    }
+  });
+}
 
 // Modals & Forms
 document.getElementById('openAddVendorBtn').addEventListener('click', () => openModal('addVendorModal'));
@@ -262,9 +296,10 @@ document.getElementById('addProductAdminForm').addEventListener('submit', e => {
   const vendor = document.getElementById('newProdVendor').value.trim();
   const category = document.getElementById('newProdCat').value.trim();
   const price = parseFloat(document.getElementById('newProdPrice').value) || 25;
+  const image = document.getElementById('newProdImage').value || 'assets/products/bamboo-tray.jpg';
   adminData.products.unshift({
     sku: 'ALO-' + Math.floor(100 + Math.random() * 899),
-    name, vendor, category, price, stock: 20, status: 'in-stock'
+    name, vendor, category, price, stock: 20, status: 'in-stock', image
   });
   saveAdminData(adminData);
   renderAllAdmin();
@@ -285,7 +320,7 @@ document.querySelectorAll('.settings-tabs a').forEach(tab => {
 
 document.getElementById('adminSettingsForm').addEventListener('submit', e => {
   e.preventDefault();
-  showAdminToast('Platform settings saved!');
+  showAdminToast('Platform settings saved.');
 });
 
 // CSV Export

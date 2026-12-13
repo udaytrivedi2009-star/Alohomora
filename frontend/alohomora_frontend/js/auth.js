@@ -1,4 +1,4 @@
-// Alohomora Client-Side Authentication (Admin + Vendor + Google & Facebook OAuth)
+// Alohomora Authentication (Admin + Vendor + Google & Facebook OAuth)
 const STORAGE_USERS_KEY = 'alohomora_users_v1';
 const STORAGE_SESSION_KEY = 'alohomora_session_v1';
 
@@ -6,6 +6,19 @@ const DEFAULT_USERS = [
   { name: 'Aarav Mehta', email: 'admin@alohomora.shop', password: 'password123', role: 'admin', provider: 'Email' },
   { name: 'Riya Sharma', email: 'vendor@alohomora.shop', password: 'password123', role: 'vendor', storeName: 'Alohomora Botanicals', provider: 'Email' }
 ];
+
+const ROLE_SPEECH_PHRASES = {
+  admin: [
+    'Overseeing 42 verified stores and marketplace growth.',
+    'Reviewing pending vendor applications and global orders.',
+    'Tracking platform commissions, analytics, and payouts.'
+  ],
+  vendor: [
+    'Manage your storefront catalog, pricing, and orders.',
+    'Track inventory levels and restock items in one click.',
+    'Monitor store analytics and withdraw earnings anytime.'
+  ]
+};
 
 function getUsers() {
   try {
@@ -47,6 +60,36 @@ function showMessage(message, isError = false) {
 }
 
 let activeRole = 'admin';
+let speechIndex = 0;
+let speechTimer = null;
+
+function updateMascotSpeech(immediate = false) {
+  const speechEl = byId('mascotSpeechText');
+  if (!speechEl) return;
+  const phrases = ROLE_SPEECH_PHRASES[activeRole] || ROLE_SPEECH_PHRASES.admin;
+  const nextText = phrases[speechIndex % phrases.length];
+
+  if (immediate) {
+    speechEl.textContent = nextText;
+    return;
+  }
+
+  speechEl.classList.add('fading');
+  setTimeout(() => {
+    speechEl.textContent = nextText;
+    speechEl.classList.remove('fading');
+  }, 220);
+}
+
+function startMascotSpeechCycle() {
+  if (speechTimer) clearInterval(speechTimer);
+  speechIndex = 0;
+  updateMascotSpeech(true);
+  speechTimer = setInterval(() => {
+    speechIndex = (speechIndex + 1) % ROLE_SPEECH_PHRASES[activeRole].length;
+    updateMascotSpeech(false);
+  }, 3600);
+}
 
 function setRole(role) {
   activeRole = role === 'vendor' ? 'vendor' : 'admin';
@@ -69,11 +112,12 @@ function setRole(role) {
       ? 'Login to Admin Dashboard'
       : 'Login to Vendor Studio';
   }
-  if (byId('demoFillBtn')) {
-    byId('demoFillBtn').textContent = activeRole === 'admin'
-      ? '⚡ One-Click Demo Login (Admin)'
-      : '⚡ One-Click Demo Login (Vendor)';
-  }
+  startMascotSpeechCycle();
+}
+
+// Initialize mascot speech on login page
+if (byId('mascotSpeechText')) {
+  startMascotSpeechCycle();
 }
 
 // Role switcher listeners
@@ -88,21 +132,6 @@ if (byId('togglePassword')) {
   });
 }
 
-// One-click demo fill & enter
-if (byId('demoFillBtn')) {
-  byId('demoFillBtn').addEventListener('click', () => {
-    const users = getUsers();
-    const demo = users.find(u => u.role === activeRole) || DEFAULT_USERS[activeRole === 'admin' ? 0 : 1];
-    byId('email').value = demo.email;
-    byId('password').value = demo.password;
-    showMessage(`Signed in as ${demo.name} (${activeRole.toUpperCase()}). Redirecting...`);
-    createSession(demo);
-    setTimeout(() => {
-      window.location.href = activeRole === 'admin' ? 'admin-dashboard.html' : 'vendor-dashboard.html';
-    }, 550);
-  });
-}
-
 // Login Form Submit
 if (byId('loginForm')) {
   byId('loginForm').addEventListener('submit', e => {
@@ -112,12 +141,12 @@ if (byId('loginForm')) {
     const users = getUsers();
     const match = users.find(u => u.email.toLowerCase() === email && u.password === password);
     if (!match) {
-      showMessage('Invalid email or password. Tip: use admin@alohomora.shop / password123 or click One-Click Demo Login.', true);
+      showMessage('Invalid email or password. Please check your credentials and try again.', true);
       return;
     }
     const targetRole = activeRole || match.role;
     createSession({ ...match, role: targetRole });
-    showMessage(`Welcome back, ${match.name}! Unlocking ${targetRole} portal...`);
+    showMessage(`Welcome back, ${match.name}. Redirecting to ${targetRole} portal...`);
     setTimeout(() => {
       window.location.href = targetRole === 'admin' ? 'admin-dashboard.html' : 'vendor-dashboard.html';
     }, 550);
@@ -165,7 +194,7 @@ if (byId('signupForm')) {
     users.push(newUser);
     saveUsers(users);
     createSession(newUser);
-    showMessage('Account created! Entering portal...');
+    showMessage('Account created. Entering portal...');
     setTimeout(() => {
       window.location.href = role === 'admin' ? 'admin-dashboard.html' : 'vendor-dashboard.html';
     }, 600);
@@ -179,9 +208,9 @@ if (byId('forgotForm')) {
     const email = byId('email').value.trim().toLowerCase();
     const token = btoa(email + ':' + Date.now());
     localStorage.setItem('alohomora_reset_target', email);
-    showMessage('Password reset link generated!');
+    showMessage('Password reset link generated.');
     if (byId('resetLinkBox')) {
-      byId('resetLinkBox').innerHTML = `<a href="reset-password.html?token=${encodeURIComponent(token)}" style="display:inline-block;padding:10px 16px;background:#e8f0df;color:#1f3f25;border-radius:10px;font-weight:700;text-decoration:none;">🔑 Open Password Reset Page →</a>`;
+      byId('resetLinkBox').innerHTML = `<a href="reset-password.html?token=${encodeURIComponent(token)}" style="display:inline-block;padding:10px 16px;background:#e8f0df;color:#1f3f25;border-radius:10px;font-weight:700;text-decoration:none;">Open Password Reset Page</a>`;
     }
   });
 }
@@ -203,83 +232,9 @@ if (byId('resetForm')) {
       users[idx].password = pw;
       saveUsers(users);
     }
-    showMessage('Password updated successfully! Redirecting to login...');
+    showMessage('Password updated successfully. Redirecting to login...');
     setTimeout(() => { window.location.href = 'index.html'; }, 900);
   });
 }
 
-// Interactive Google & Facebook OAuth Modal
-let currentOAuthProvider = 'Google';
-
-function openOAuthModal(provider) {
-  currentOAuthProvider = provider;
-  const role = byId('roleSelect') ? byId('roleSelect').value : activeRole;
-  const modal = byId('oauthModal');
-  if (!modal) return;
-
-  const badge = provider === 'Google'
-    ? '<span class="google-mark" style="border:1px solid #ddd;">G</span>'
-    : '<span class="facebook-mark">f</span>';
-  byId('oauthModalTitle').innerHTML = `${badge} Continue with ${provider}`;
-  if (byId('oauthTargetPortal')) {
-    byId('oauthTargetPortal').textContent = role === 'admin' ? 'Admin Dashboard' : 'Vendor Studio';
-  }
-
-  const presetAccounts = [
-    { name: 'Aarav Mehta', email: 'aarav.mehta@gmail.com', role },
-    { name: 'Riya Sharma', email: 'riya.vendor@alohomora.shop', role }
-  ];
-
-  const list = byId('oauthAccountsList');
-  list.innerHTML = presetAccounts.map(acc => `
-    <div class="oauth-account-item" data-name="${acc.name}" data-email="${acc.email}">
-      <div class="oauth-avatar">${acc.name.charAt(0)}</div>
-      <div>
-        <div style="font-weight:700;font-size:0.94rem;">${acc.name}</div>
-        <div style="font-size:0.8rem;color:#666;">${acc.email} • ${provider} OAuth</div>
-      </div>
-    </div>
-  `).join('');
-
-  list.querySelectorAll('.oauth-account-item').forEach(el => {
-    el.addEventListener('click', () => {
-      completeOAuthLogin(el.dataset.name, el.dataset.email, provider, role);
-    });
-  });
-
-  modal.classList.add('open');
-}
-
-function completeOAuthLogin(name, email, provider, role) {
-  const users = getUsers();
-  let user = users.find(u => u.email.toLowerCase() === email.toLowerCase());
-  if (!user) {
-    user = { name, email, password: 'oauth_user', role, storeName: `${name}'s Store`, provider };
-    users.push(user);
-    saveUsers(users);
-  }
-  createSession({ ...user, role, provider });
-  if (byId('oauthModal')) byId('oauthModal').classList.remove('open');
-  showMessage(`Authenticated via ${provider} as ${name}. Redirecting...`);
-  setTimeout(() => {
-    window.location.href = role === 'admin' ? 'admin-dashboard.html' : 'vendor-dashboard.html';
-  }, 500);
-}
-
-if (byId('googleOAuthBtn')) byId('googleOAuthBtn').addEventListener('click', () => openOAuthModal('Google'));
-if (byId('facebookOAuthBtn')) byId('facebookOAuthBtn').addEventListener('click', () => openOAuthModal('Facebook'));
-if (byId('closeOAuthModal')) byId('closeOAuthModal').addEventListener('click', () => byId('oauthModal').classList.remove('open'));
-if (byId('oauthModal')) {
-  byId('oauthModal').addEventListener('click', e => {
-    if (e.target === byId('oauthModal')) byId('oauthModal').classList.remove('open');
-  });
-}
-if (byId('oauthCustomForm')) {
-  byId('oauthCustomForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const name = byId('oauthCustomName').value.trim();
-    const email = byId('oauthCustomEmail').value.trim();
-    const role = byId('roleSelect') ? byId('roleSelect').value : activeRole;
-    completeOAuthLogin(name, email, currentOAuthProvider, role);
-  });
-}
+// Social authentication is implemented in js/firebase-auth.js using Firebase Authentication.

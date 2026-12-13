@@ -7,6 +7,7 @@
   <link rel="icon" href="assets/alohomora-logo.jpg">
   <link rel="stylesheet" href="css/auth.css">
   <script defer src="js/auth.js"></script>
+  <script type="module" src="js/firebase-auth.js"></script>
 </head>
 <body>
 <main class="login-layout">
@@ -15,17 +16,14 @@
       <img src="assets/alohomora-logo.jpg" alt="Alohomora Logo">
       <span>ALOHOMORA</span>
     </div>
+
     <div class="promo-copy">
-      <h1>Unlock effortless<br>commerce management</h1>
+      <h1>Unlock effortless<br>e commerce management</h1>
       <p>Seamlessly oversee store operations, vendor catalogs, orders, and payouts from one unified platform.</p>
     </div>
-    <div class="mascot-showcase">
-      <img src="assets/mascot-animation.gif" alt="Alohomora Animated Shopping Mascot">
-    </div>
-    <div class="promo-footer-tags">
-      <span class="promo-tag">✨ Admin &amp; Vendor Unified</span>
-      <span class="promo-tag">🔐 Instant OAuth Sign-In</span>
-      <span class="promo-tag">📊 Real-Time Store Analytics</span>
+
+    <div class="mascot-stage">
+      <img class="mascot-bag-only" src="assets/mascot-animation.gif" alt="Alohomora Shopping Bag Mascot">
     </div>
   </section>
 
@@ -39,38 +37,53 @@
       <p class="subtitle" id="loginSubtitle">Sign in to manage platform operations &amp; vendors</p>
 
       <div class="role-switcher" role="tablist" aria-label="Portal Role">
-        <button type="button" class="role-tab active" data-role="admin" id="tabAdmin">🛡️ Admin Portal</button>
-        <button type="button" class="role-tab" data-role="vendor" id="tabVendor">🏪 Vendor Portal</button>
+        <button type="button" class="role-tab active" data-role="admin" id="tabAdmin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Admin Portal
+        </button>
+        <button type="button" class="role-tab" data-role="vendor" id="tabVendor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Vendor Portal
+        </button>
       </div>
 
       <div id="message" class="form-message" role="status"></div>
 
       <form id="loginForm">
         <label class="input-box">
-          <span class="field-icon">✉</span>
+          <span class="field-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </span>
           <input id="email" type="email" placeholder="Email Address" autocomplete="username" required>
         </label>
         <label class="input-box password-box">
-          <span class="field-icon">🔒</span>
+          <span class="field-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </span>
           <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
-          <button class="show-password" type="button" id="togglePassword" aria-label="Show password">◉</button>
+          <button class="show-password" type="button" id="togglePassword" aria-label="Show password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
         </label>
         <div class="auth-helpers">
           <label class="remember-check"><input type="checkbox" id="rememberMe" checked> Remember session</label>
           <a class="forgot-link" href="forgot-password.html">Forgot password?</a>
         </div>
         <button class="login-button" type="submit" id="loginSubmitBtn">Login to Admin Dashboard</button>
-        <button type="button" class="demo-fill-btn" id="demoFillBtn">⚡ One-Click Demo Login (Admin)</button>
       </form>
 
       <div class="divider"><span></span><b>OR Continue With</b><span></span></div>
 
       <div class="social-row">
         <button type="button" class="social-button" id="googleOAuthBtn">
-          <span class="google-mark">G</span>Google
+          <span class="google-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-8.97z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/></svg>
+          </span>
+          Google
         </button>
         <button type="button" class="social-button" id="facebookOAuthBtn">
-          <span class="facebook-mark">f</span>Facebook
+          <span class="facebook-mark" aria-hidden="true">f</span>
+          Facebook
         </button>
       </div>
 
@@ -79,22 +92,5 @@
   </section>
 </main>
 
-<!-- Interactive Google & Facebook OAuth Modal -->
-<div class="oauth-modal-backdrop" id="oauthModal">
-  <div class="oauth-modal-box">
-    <div class="oauth-modal-header">
-      <div class="oauth-provider-title" id="oauthModalTitle">Sign in with Google</div>
-      <button type="button" class="oauth-close" id="closeOAuthModal" aria-label="Close">✕</button>
-    </div>
-    <p style="font-size:0.86rem;color:#666;margin-bottom:12px;">Choose an account to continue to <strong id="oauthTargetPortal">Admin Dashboard</strong>:</p>
-    <div id="oauthAccountsList"></div>
-    <form class="oauth-custom-form" id="oauthCustomForm">
-      <span style="font-size:0.82rem;font-weight:700;color:#444;">Or sign in with another social email:</span>
-      <input type="text" id="oauthCustomName" placeholder="Full Name (e.g., Riya Sharma)" required>
-      <input type="email" id="oauthCustomEmail" placeholder="Email (e.g., riya@alohomora.shop)" required>
-      <button type="submit" class="login-button" style="height:42px;font-size:0.92rem;border-radius:10px;">Continue with Account</button>
-    </form>
-  </div>
-</div>
 </body>
 </html>

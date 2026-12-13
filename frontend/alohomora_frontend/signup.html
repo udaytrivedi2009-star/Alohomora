@@ -7,6 +7,7 @@
   <link rel="icon" href="assets/alohomora-logo.jpg">
   <link rel="stylesheet" href="css/auth.css">
   <script defer src="js/auth.js"></script>
+  <script type="module" src="js/firebase-auth.js"></script>
 </head>
 <body>
 <main class="simple-page">
@@ -16,42 +17,35 @@
       <span>Alohomora</span>
     </div>
     <h2>Create Account</h2>
-    <p class="subtitle">Register as an Admin or Vendor on Alohomora</p>
+    <p class="subtitle">Create your Vendor account on Alohomora</p>
     <div id="message" class="form-message"></div>
     <form id="signupForm">
       <select id="roleSelect" required>
-        <option value="admin">🛡️ Admin Account</option>
-        <option value="vendor">🏪 Vendor Store Account</option>
+        <option value="vendor" selected>Vendor Store Account</option>
       </select>
       <input id="name" type="text" placeholder="Full name" required>
       <input id="storeName" type="text" placeholder="Store name (for Vendors)" style="display:none;">
       <input id="email" type="email" placeholder="Email address" required>
       <input id="password" type="password" placeholder="Password (at least 8 characters)" minlength="8" required>
-      <input id="setupKey" type="password" placeholder="Admin setup key (Default: ALOHOMORA2026)" value="ALOHOMORA2026">
+
       <button class="login-button" type="submit">Create Account &amp; Enter Portal</button>
     </form>
     <div class="divider"><span></span><b>OR Sign Up With</b><span></span></div>
     <div class="social-row">
-      <button type="button" class="social-button" id="googleOAuthBtn"><span class="google-mark">G</span>Google</button>
-      <button type="button" class="social-button" id="facebookOAuthBtn"><span class="facebook-mark">f</span>Facebook</button>
+      <button type="button" class="social-button" id="googleOAuthBtn">
+        <span class="google-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-8.97z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/></svg>
+        </span>
+        Google
+      </button>
+      <button type="button" class="social-button" id="facebookOAuthBtn">
+        <span class="facebook-mark" aria-hidden="true">f</span>
+        Facebook
+      </button>
     </div>
-    <p class="signup-text"><a href="index.html">← Back to login</a></p>
+    <p class="signup-text"><a href="index.html">Back to login</a></p>
   </section>
 </main>
 
-<div class="oauth-modal-backdrop" id="oauthModal">
-  <div class="oauth-modal-box">
-    <div class="oauth-modal-header">
-      <div class="oauth-provider-title" id="oauthModalTitle">Sign up with Google</div>
-      <button type="button" class="oauth-close" id="closeOAuthModal">✕</button>
-    </div>
-    <div id="oauthAccountsList"></div>
-    <form class="oauth-custom-form" id="oauthCustomForm">
-      <input type="text" id="oauthCustomName" placeholder="Full Name" required>
-      <input type="email" id="oauthCustomEmail" placeholder="Email Address" required>
-      <button type="submit" class="login-button" style="height:42px;font-size:0.92rem;border-radius:10px;">Continue</button>
-    </form>
-  </div>
-</div>
 </body>
 </html>
