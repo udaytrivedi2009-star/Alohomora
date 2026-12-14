@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { AuthService } from '../../../application/services/AuthService';
 import { authenticate, AuthenticatedRequest } from '../middleware/authMiddleware';
 import { asyncHandler } from '../middleware/errorHandler';
-import { changePasswordSchema, loginSchema, registerSchema, updateProfileSchema, validateBody } from '../validators/schemas';
+import { changePasswordSchema, firebaseLoginSchema, loginSchema, registerSchema, updateProfileSchema, validateBody } from '../validators/schemas';
 
 export function createAuthRouter(authService: AuthService): Router {
   const router = Router();
@@ -21,6 +21,15 @@ export function createAuthRouter(authService: AuthService): Router {
     validateBody(loginSchema),
     asyncHandler(async (req, res) => {
       const result = await authService.login(req.body.email, req.body.password);
+      res.json({ success: true, data: result });
+    })
+  );
+
+  router.post(
+    '/firebase',
+    validateBody(firebaseLoginSchema),
+    asyncHandler(async (req, res) => {
+      const result = await authService.firebaseLogin(req.body.idToken);
       res.json({ success: true, data: result });
     })
   );

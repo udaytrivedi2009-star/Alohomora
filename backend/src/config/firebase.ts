@@ -1,22 +1,22 @@
 import { App, cert, getApp, getApps, initializeApp } from 'firebase-admin/app';
 import { DecodedIdToken, getAuth } from 'firebase-admin/auth';
 import { env } from './env';
-import { AppError } from '../application/errors/AppError';
+import { AppError, UnauthorizedError } from '../application/errors/AppError';
 
 function getFirebaseApp(): App {
   if (getApps().length > 0) {
     return getApp();
   }
 
-  if (!env.FIREBASE_PROJECT_ID || !env.FIREBASE_CLIENT_EMAIL || !env.FIREBASE_PRIVATE_KEY) {
-    throw new AppError(500, 'Firebase Admin SDK is not configured on the server');
+  if (!env.firebaseProjectId || !env.firebaseClientEmail || !env.firebasePrivateKey) {
+    throw new AppError('Firebase Admin SDK is not configured on the server', 500);
   }
 
   return initializeApp({
     credential: cert({
-      projectId: env.FIREBASE_PROJECT_ID,
-      clientEmail: env.FIREBASE_CLIENT_EMAIL,
-      privateKey: env.FIREBASE_PRIVATE_KEY.replace(/\\n/g, '\n'),
+      projectId: env.firebaseProjectId,
+      clientEmail: env.firebaseClientEmail,
+      privateKey: env.firebasePrivateKey.replace(/\\n/g, '\n'),
     }),
   });
 }
@@ -30,6 +30,6 @@ export async function verifyFirebaseIdToken(idToken: string): Promise<DecodedIdT
     if (error instanceof AppError) {
       throw error;
     }
-    throw new AppError(401, 'Invalid or expired Firebase ID token');
+    throw new UnauthorizedError('Invalid or expired Firebase ID token');
   }
 }

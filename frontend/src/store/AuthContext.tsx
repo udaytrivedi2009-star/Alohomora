@@ -1,30 +1,21 @@
-
 import {
   createContext,
   useContext,
   useEffect,
   useState,
 } from "react";
-
+import {
+  FacebookAuthProvider,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+} from "firebase/auth";
 import type { ReactNode } from "react";
-
 import {
   getCurrentCustomer,
   loginCustomer,
   loginWithFirebase,
 } from "../api/authApi";
-
-import {
-  GoogleAuthProvider,
-  FacebookAuthProvider,
-  signInWithPopup,
-  signOut,
-  onAuthStateChanged,
-  linkWithCredential,
-} from "firebase/auth";
-
-import type { OAuthCredential, User } from "firebase/auth";
-
 import { auth } from "../firebase";
 
 export interface AuthUser {
@@ -35,14 +26,12 @@ export interface AuthUser {
   role?: string;
 }
 
-type SocialProvider = "google" | "facebook";
-
 interface AuthContextType {
   user: AuthUser | null;
   isAuthenticated: boolean;
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
-  socialLogin: (provider: SocialProvider) => Promise<void>;
+  socialLogin: (provider: "google" | "facebook") => Promise<void>;
   logout: () => void;
   refreshUser: () => Promise<void>;
 }
@@ -51,10 +40,10 @@ const AuthContext = createContext<AuthContextType | null>(null);
 
 function normalizeUser(raw: any): AuthUser {
   return {
-    id: raw?.id || raw?._id || raw?.uid,
-    name: raw?.name || raw?.displayName || "",
+    id: raw?.id || raw?._id,
+    name: raw?.name || "",
     email: raw?.email || "",
-    phone: raw?.phone || raw?.phoneNumber || "",
+    phone: raw?.phone || "",
     role: raw?.role || "customer",
   };
 }
@@ -72,34 +61,10 @@ function saveUser(user: AuthUser) {
   );
 }
 
-function saveBackendSession(response: any) {
-  if (!response?.token || !response?.user) {
-    throw new Error("The backend returned an incomplete login response.");
-  }
-
-  if (response.user.role !== "customer") {
-    throw new Error("This account is not authorised for customer access.");
-  }
-
-  const normalized = normalizeUser(response.user);
-
-  localStorage.setItem("customer-token", response.token);
-  saveUser(normalized);
-
-  return normalized;
-}
-
 function clearAuth() {
   localStorage.removeItem("customer-token");
   localStorage.removeItem("customer-user");
   localStorage.removeItem("customer-profile");
-}
-
-async function completeFirebaseLogin(firebaseUser: User) {
-  const idToken = await firebaseUser.getIdToken();
-  const response = await loginWithFirebase(idToken);
-
-  return saveBackendSession(response);
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -126,15 +91,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const response = await getCurrentCustomer();
       const normalized = normalizeUser(response.user);
 
-      if (normalized.role !== "customer") {
-        throw new Error("This account is not authorised for customer access.");
-      }
-
       setUser(normalized);
       saveUser(normalized);
     } catch (error: any) {
-      if (error?.response?.status === 401 ||
-          error?.response?.status === 403) {
+      if (error?.response?.status === 401) {
         clearAuth();
         setUser(null);
       }
@@ -143,102 +103,58 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  // Restore the backend session when the application starts.
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async () => {
-      try {
-        if (localStorage.getItem("customer-token")) {
-          await refreshUser();
-        } else {
-          setUser(null);
-        }
-      } catch (error) {
-        console.error("Unable to restore customer session:", error);
-      } finally {
+    refreshUser()
+      .catch((error) => {
+        console.error("Unable to refresh customer session:", error);
+      })
+      .finally(() => {
         setLoading(false);
-      }
-    });
-
-    return unsubscribe;
+      });
   }, []);
 
-  // Email and password login through the backend.
   const login = async (email: string, password: string) => {
     const response = await loginCustomer({ email, password });
-    const normalized = saveBackendSession(response);
 
+    if (!response.token || !response.user) {
+      throw new Error("The backend returned an incomplete login response.");
+    }
+
+    const normalized = normalizeUser(response.user);
+
+    localStorage.setItem("customer-token", response.token);
     setUser(normalized);
+    saveUser(normalized);
   };
 
-  // Google and Facebook login through Firebase and backend.
-  const socialLogin = async (provider: SocialProvider) => {
-    let authProvider;
+  const socialLogin = async (providerName: "google" | "facebook") => {
+    const provider =
+      providerName === "google"
+        ? new GoogleAuthProvider()
+        : new FacebookAuthProvider();
 
-    if (provider === "google") {
-      authProvider = new GoogleAuthProvider();
-    } else {
-      authProvider = new FacebookAuthProvider();
-      authProvider.addScope("email");
+    if (providerName === "facebook") {
+      provider.addScope("email");
     }
 
-    try {
-      const result = await signInWithPopup(auth, authProvider);
-      const normalized = await completeFirebaseLogin(result.user);
+    const credential = await signInWithPopup(auth, provider);
+    const idToken = await credential.user.getIdToken();
+    const response = await loginWithFirebase(idToken);
 
-      setUser(normalized);
-    } catch (error: any) {
-      if (
-        provider === "facebook" &&
-        error?.code === "auth/account-exists-with-different-credential"
-      ) {
-        const pendingCredential: OAuthCredential | null =
-          FacebookAuthProvider.credentialFromError(error);
-
-        if (!pendingCredential) {
-          throw new Error("Unable to retrieve Facebook credentials.");
-        }
-
-        const googleResult = await signInWithPopup(
-          auth,
-          new GoogleAuthProvider()
-        );
-
-        const existingEmail = googleResult.user.email?.toLowerCase();
-        const facebookEmail = error.customData?.email?.toLowerCase();
-
-        if (
-          existingEmail &&
-          facebookEmail &&
-          existingEmail !== facebookEmail
-        ) {
-          await signOut(auth);
-          throw new Error(
-            "Please use the same email address for Google and Facebook."
-          );
-        }
-
-        const linkedResult = await linkWithCredential(
-          googleResult.user,
-          pendingCredential
-        );
-
-        const normalized = await completeFirebaseLogin(linkedResult.user);
-
-        setUser(normalized);
-        return;
-      }
-
-      throw error;
+    if (!response.token || !response.user) {
+      throw new Error("The backend returned an incomplete social login response.");
     }
+
+    const normalized = normalizeUser(response.user);
+    localStorage.setItem("customer-token", response.token);
+    setUser(normalized);
+    saveUser(normalized);
   };
 
   const logout = () => {
     clearAuth();
     setUser(null);
-
-    signOut(auth).catch((error) => {
-      console.error("Firebase logout failed:", error);
-    });
+    signOut(auth).catch(() => {});
   };
 
   return (

@@ -3,9 +3,10 @@ import Navbar from "../../../components/Navbar";
 import Footer from "../../../components/Footer";
 import ProductCard from "../../../components/ProductCard";
 import PageBanner from "../../../components/PageBanner";
-import { products } from "../../../data/products";
+import { useShop } from "../../../store/ShopContext";
 
 export default function ArrivalsPage() {
+  const { catalogProducts: products } = useShop();
   const newProducts = products.filter((product) => product.isNew);
 
   return (

@@ -69,6 +69,18 @@ describe('User Entity', () => {
     );
   });
 
+  it('allows firebase users without passwordHash when firebaseUid is provided', () => {
+    const fbUser = new User({
+      name: 'Firebase User',
+      email: 'fb@example.com',
+      authProvider: 'firebase',
+      firebaseUid: 'uid_123',
+    });
+    assert.equal(fbUser.authProvider, 'firebase');
+    assert.equal(fbUser.firebaseUid, 'uid_123');
+    assert.equal(fbUser.passwordHash, undefined);
+  });
+
   it('rejects invalid roles', () => {
     assert.throws(
       () => new User({ ...validProps, role: 'superadmin' as any }),

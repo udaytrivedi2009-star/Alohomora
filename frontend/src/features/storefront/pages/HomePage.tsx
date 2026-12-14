@@ -17,7 +17,6 @@ import {
 import Navbar from "../../../components/Navbar";
 import Footer from "../../../components/Footer";
 import TrendingCarousel from "../../../components/TrendingCarousel";
-import { products } from "../../../data/products";
 import { dealsOfTheDay } from "../../../data/deals";
 import { customerTestimonials } from "../../../data/testimonials";
 import useCountdown from "../../../hooks/useCountdown";
@@ -112,7 +111,13 @@ const categories = [
 
 export default function HomePage() {
   const navigate = useNavigate();
-  const { addToCart, addToWishlist, removeFromWishlist, isWishlisted } = useShop();
+  const {
+    catalogProducts: products,
+    addToCart,
+    addToWishlist,
+    removeFromWishlist,
+    isWishlisted,
+  } = useShop();
 
   const [activeSlide, setActiveSlide] = useState(0);
   const [activeReview, setActiveReview] = useState(0);

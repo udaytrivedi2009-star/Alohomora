@@ -15,7 +15,7 @@ import {
 import Navbar from "../../../components/Navbar";
 import Footer from "../../../components/Footer";
 import PageBanner from "../../../components/PageBanner";
-import { products } from "../../../data/products";
+import { useShop } from "../../../store/ShopContext";
 
 const dealIcons = [Zap, Gift, Sparkles, Tag];
 
@@ -34,6 +34,7 @@ const dealSummaries = [
 ];
 
 export default function DealsPage() {
+  const { catalogProducts: products } = useShop();
   const deals = products.filter(
     (product) => product.oldPrice && product.oldPrice > product.price
   );

@@ -136,7 +136,7 @@ export default function CheckoutPage() {
     setError("");
   };
 
-  const handlePlaceOrder = (
+  const handlePlaceOrder = async (
     event: React.FormEvent<HTMLFormElement>
   ) => {
     event.preventDefault();
@@ -177,19 +177,22 @@ export default function CheckoutPage() {
       return;
     }
 
-    if (paymentMethod === "online") {
-      setError(
-        "Online payment is not connected yet. Please choose Cash on Delivery."
-      );
-      return;
-    }
-
     const deliveryAddress =
       `${name.trim()}, ${phone}, ${address.trim()}, ${city.trim()}, ${state.trim()} - ${pincode}`;
 
-    // Demo only: order is stored through the existing ShopContext.
-    // No backend order API or real payment is processed.
-    placeOrder(deliveryAddress);
+    await placeOrder(
+      deliveryAddress,
+      {
+        fullName: name.trim(),
+        phone,
+        line1: address.trim(),
+        city: city.trim(),
+        state: state.trim(),
+        postalCode: pincode,
+        country: "India",
+      },
+      paymentMethod === "online" ? "card" : "cod"
+    );
 
     // Save the latest customer contact details locally.
     localStorage.setItem(

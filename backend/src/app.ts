@@ -77,8 +77,16 @@ export function createApp(customRepos?: Partial<AppRepositories>): Express {
   const reviewService = new ReviewService(repos.reviews, repos.products, repos.orders, repos.users);
   const adminService = new AdminService(repos.users, repos.vendors, repos.products, repos.orders);
 
+  const allowedOrigins =
+    env.corsOrigin === '*'
+      ? true
+      : env.corsOrigin
+          .split(',')
+          .map((o) => o.trim())
+          .filter(Boolean);
+
   const app = express();
-  app.use(cors({ origin: env.corsOrigin === '*' ? true : env.corsOrigin, credentials: true }));
+  app.use(cors({ origin: allowedOrigins, credentials: true }));
   app.use(express.json({ limit: '1mb' }));
 
   app.get('/api/health', (_req, res) => {

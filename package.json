@@ -4,6 +4,7 @@
   "private": true,
   "description": "Project 1: Multi-Vendor E-Commerce Website (MERN Stack)",
   "scripts": {
+    "dev": "npm --prefix frontend run dev",
     "dev:backend": "npm --prefix backend run dev",
     "dev:frontend": "npm --prefix frontend run dev",
     "build:backend": "npm --prefix backend run build",

@@ -1,8 +1,7 @@
-
 import { initializeApp, getApps, getApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 
-// Firebase configuration from your Firebase Console
+// Firebase configuration for alohomora-28bc7
 const firebaseConfig = {
   apiKey: "AIzaSyCQk_3PkL2aWLGkfAipnLdGkCHyTA8C7xo",
   authDomain: "alohomora-28bc7.firebaseapp.com",
@@ -10,15 +9,12 @@ const firebaseConfig = {
   storageBucket: "alohomora-28bc7.firebasestorage.app",
   messagingSenderId: "811865446323",
   appId: "1:811865446323:web:0aeafa1a1eeda2781e1dc6",
-  measurementId: "G-BDXW10YPGY"
+  measurementId: "G-BDXW10YPGY",
 };
 
-// Initialize Firebase
-const app = getApps().length > 0
-  ? getApp()
-  : initializeApp(firebaseConfig);
+const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 
-// Initialize Firebase Authentication
 export const auth = getAuth(app);
 
 export default app;
+

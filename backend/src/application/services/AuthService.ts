@@ -1,6 +1,7 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { env } from '../../config/env';
+import { verifyFirebaseIdToken } from '../../config/firebase';
 import { User, UserRecord } from '../../domain/entities/User';
 import { VendorProfileRecord } from '../../domain/entities/VendorProfile';
 import { IUserRepository } from '../../domain/repositories/IUserRepository';
@@ -124,6 +125,66 @@ export class AuthService {
     const vendorProfile = user.role === 'vendor' ? await this.vendors.findByUserId(user.id) : null;
     const token = this.signToken(user);
     return { token, user: this.sanitizeUser(user), vendorProfile };
+  }
+
+  async firebaseLogin(idToken: string): Promise<{
+    token: string;
+    user: Omit<UserRecord, 'passwordHash'>;
+    vendorProfile: VendorProfileRecord | null;
+  }> {
+    if (!idToken || !idToken.trim()) {
+      throw new BadRequestError('Firebase ID token is required');
+    }
+
+    const decoded = await verifyFirebaseIdToken(idToken);
+    if (!decoded.email) {
+      throw new BadRequestError('Email permission is required for social login');
+    }
+
+    const normalizedEmail = decoded.email.toLowerCase().trim();
+    let user = await this.users.findByFirebaseUid(decoded.uid);
+    if (!user) {
+      user = await this.users.findByEmail(normalizedEmail);
+    }
+
+    if (user) {
+      if (!user.isActive) {
+        throw new ForbiddenError('Your account has been deactivated. Contact support.');
+      }
+      if (user.role !== 'customer') {
+        throw new ForbiddenError('Social login is only supported for customer accounts');
+      }
+      if (!user.firebaseUid) {
+        const linked = await this.users.linkFirebaseAccount(user.id, decoded.uid);
+        if (linked) {
+          user = linked;
+        }
+      }
+    } else {
+      const rawName =
+        typeof decoded.name === 'string' && decoded.name.trim().length >= 2
+          ? decoded.name.trim()
+          : normalizedEmail.split('@')[0];
+      const safeName = rawName.length >= 2 ? rawName.slice(0, 60) : 'Customer';
+
+      let userEntity: User;
+      try {
+        userEntity = new User({
+          name: safeName,
+          email: normalizedEmail,
+          role: 'customer',
+          authProvider: 'firebase',
+          firebaseUid: decoded.uid,
+        });
+      } catch (err) {
+        throw new BadRequestError((err as Error).message);
+      }
+
+      user = await this.users.create(userEntity);
+    }
+
+    const token = this.signToken(user);
+    return { token, user: this.sanitizeUser(user), vendorProfile: null };
   }
 
   async getProfile(userId: string) {

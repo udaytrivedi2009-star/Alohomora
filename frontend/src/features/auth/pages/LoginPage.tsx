@@ -81,26 +81,24 @@ export default function LoginPage() {
       setSubmitting(false);
     }
   };
+
   const handleSocialLogin = async (provider: "google" | "facebook") => {
-  setError("");
-
-  try {
-    setSubmitting(true);
-
-    await socialLogin(provider);
-
-    const destination = location.state?.from || "/";
-    navigate(destination, { replace: true });
-  } catch (err: unknown) {
-    setError(
-      err instanceof Error
-        ? err.message
-        : `Unable to sign in with ${provider}. Please try again.`
-    );
-  } finally {
-    setSubmitting(false);
-  }
-};
+    setError("");
+    try {
+      setSubmitting(true);
+      await socialLogin(provider);
+      const destination = location.state?.from || "/";
+      navigate(destination, { replace: true });
+    } catch (err: unknown) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : `Unable to sign in with ${provider}. Please try again.`
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
     <main className="alo-auth-page">
@@ -288,24 +286,24 @@ export default function LoginPage() {
             </div>
 
             <div className="alo-social-buttons">
-  <button
-    type="button"
-    onClick={() => handleSocialLogin("google")}
-    disabled={submitting}
-  >
-    <span className="alo-google-icon">G</span>
-    {submitting ? "Please wait..." : "Google"}
-  </button>
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={() => handleSocialLogin("google")}
+              >
+                <span className="alo-google-icon">G</span>
+                Google
+              </button>
 
-  <button
-    type="button"
-    onClick={() => handleSocialLogin("facebook")}
-    disabled={submitting}
-  >
-    <span className="alo-facebook-icon">f</span>
-    {submitting ? "Please wait..." : "Facebook"}
-  </button>
-</div>
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={() => handleSocialLogin("facebook")}
+              >
+                <span className="alo-facebook-icon">f</span>
+                Facebook
+              </button>
+            </div>
 
             <p className="alo-signup-prompt">
               New to Alohomora? <Link to="/register">Create an account</Link>

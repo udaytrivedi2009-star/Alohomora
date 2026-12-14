@@ -29,6 +29,10 @@ export const loginSchema = z.object({
   password: z.string().min(1),
 });
 
+export const firebaseLoginSchema = z.object({
+  idToken: z.string().trim().min(1, 'Firebase ID token is required'),
+});
+
 export const updateProfileSchema = z.object({
   name: z.string().trim().min(2).max(60),
 });

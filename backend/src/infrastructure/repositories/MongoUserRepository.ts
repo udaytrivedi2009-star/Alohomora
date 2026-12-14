@@ -6,7 +6,13 @@ import { pageArgs, toDomain, toDomainList } from './mapper';
 export class MongoUserRepository implements IUserRepository {
   async create(user: User): Promise<UserRecord> {
     const doc = await UserModel.create({
-      name: user.name, email: user.email, passwordHash: user.passwordHash, role: user.role, isActive: user.isActive,
+      name: user.name,
+      email: user.email,
+      ...(user.passwordHash ? { passwordHash: user.passwordHash } : {}),
+      role: user.role,
+      isActive: user.isActive,
+      ...(user.firebaseUid ? { firebaseUid: user.firebaseUid } : {}),
+      authProvider: user.authProvider,
     });
     const obj: any = doc.toObject();
     delete obj.passwordHash; // never leak the hash from create()
@@ -26,6 +32,16 @@ export class MongoUserRepository implements IUserRepository {
     const q = UserModel.findOne({ email: email.toLowerCase().trim() });
     if (includePassword) q.select('+passwordHash');
     return toDomain<UserRecord>(await q.lean());
+  }
+
+  async findByFirebaseUid(firebaseUid: string): Promise<UserRecord | null> {
+    return toDomain<UserRecord>(await UserModel.findOne({ firebaseUid }).lean());
+  }
+
+  async linkFirebaseAccount(id: string, firebaseUid: string): Promise<UserRecord | null> {
+    return toDomain<UserRecord>(
+      await UserModel.findByIdAndUpdate(id, { $set: { firebaseUid } }, { new: true }).lean()
+    );
   }
 
   async list(page?: number, limit?: number) {

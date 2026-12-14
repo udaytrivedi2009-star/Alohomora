@@ -4,9 +4,11 @@ import { SlidersHorizontal, LayoutGrid, List } from "lucide-react";
 import Navbar from "../../../components/Navbar";
 import Footer from "../../../components/Footer";
 import ProductCard from "../../../components/ProductCard";
-import { products, categories } from "../../../data/products";
+import { categories } from "../../../data/products";
+import { useShop } from "../../../store/ShopContext";
 
 export default function ShopPage() {
+  const { catalogProducts: products } = useShop();
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [sortBy, setSortBy] = useState("featured");
   const [search, setSearch] = useState("");
@@ -40,7 +42,7 @@ export default function ShopPage() {
     }
 
     return result;
-  }, [selectedCategory, sortBy, search]);
+  }, [products, selectedCategory, sortBy, search]);
 
   return (
     <div className="storefront-page">

@@ -13,11 +13,12 @@ import {
 import Navbar from "../../../components/Navbar";
 import Footer from "../../../components/Footer";
 import ProductCard from "../../../components/ProductCard";
-import { products } from "../../../data/products";
+import { useShop } from "../../../store/ShopContext";
 
 const PRODUCTS_PER_PAGE = 9;
 
 export default function ProductListingPage() {
+  const { catalogProducts: products } = useShop();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [search, setSearch] = useState(
@@ -107,7 +108,7 @@ export default function ProductListingPage() {
     }
 
     return result;
-  }, [search, category, minPrice, maxPrice, minRating, sort]);
+  }, [products, search, category, minPrice, maxPrice, minRating, sort]);
 
   const totalPages = Math.max(
     1,

@@ -39,7 +39,17 @@ function createInMemoryRepos(): AppRepositories {
 
   const users: IUserRepository = {
     async create(u: User) {
-      const rec: UserRecord = { id: nextId(), name: u.name, email: u.email, passwordHash: u.passwordHash, role: u.role, isActive: u.isActive, createdAt: new Date() };
+      const rec: UserRecord = {
+        id: nextId(),
+        name: u.name,
+        email: u.email,
+        passwordHash: u.passwordHash,
+        role: u.role,
+        isActive: u.isActive,
+        firebaseUid: u.firebaseUid,
+        authProvider: u.authProvider,
+        createdAt: new Date(),
+      };
       userStore.push(rec);
       const { passwordHash: _, ...clean } = rec;
       return clean;
@@ -57,6 +67,19 @@ function createInMemoryRepos(): AppRepositories {
       const u = userStore.find((x) => x.email === email.toLowerCase().trim());
       if (!u) return null;
       if (includePassword) return { ...u };
+      const { passwordHash: _, ...clean } = u;
+      return clean;
+    },
+    async findByFirebaseUid(firebaseUid) {
+      const u = userStore.find((x) => x.firebaseUid === firebaseUid);
+      if (!u) return null;
+      const { passwordHash: _, ...clean } = u;
+      return clean;
+    },
+    async linkFirebaseAccount(id, firebaseUid) {
+      const u = userStore.find((x) => x.id === id);
+      if (!u) return null;
+      u.firebaseUid = firebaseUid;
       const { passwordHash: _, ...clean } = u;
       return clean;
     },
@@ -744,5 +767,13 @@ describe('Multi-Vendor E-Commerce REST API Integration', () => {
       password: 'NewPassword@456',
     });
     assert.equal(suspendedLogin.status, 403);
+  });
+
+  it('validates POST /api/auth/firebase and documents it in OpenAPI spec', async () => {
+    const missingToken = await request(app).post('/api/auth/firebase').send({});
+    assert.equal(missingToken.status, 400);
+
+    const specRes = await request(app).get('/api-docs.json').expect(200);
+    assert.ok(specRes.body.paths['/api/auth/firebase']);
   });
 });

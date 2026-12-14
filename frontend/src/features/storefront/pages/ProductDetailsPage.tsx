@@ -19,19 +19,20 @@ import {
 import Navbar from "../../../components/Navbar";
 import Footer from "../../../components/Footer";
 import ProductCard from "../../../components/ProductCard";
-import { products } from "../../../data/products";
 import { useShop } from "../../../store/ShopContext";
 
 export default function ProductDetailsPage() {
   const { id } = useParams<{ id: string }>();
-  const product = products.find((item) => item.id === Number(id));
-
   const {
+    catalogProducts: products,
     addToCart,
     addToWishlist,
     removeFromWishlist,
     isWishlisted,
   } = useShop();
+  const product = products.find(
+    (item) => String(item.id) === String(id) || item.backendId === id
+  );
 
   const [quantity, setQuantity] = useState(1);
   const [message, setMessage] = useState("");

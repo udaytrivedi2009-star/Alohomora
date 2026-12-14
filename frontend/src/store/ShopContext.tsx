@@ -1,4 +1,3 @@
-
 import {
   createContext,
   useContext,
@@ -6,11 +5,26 @@ import {
   useMemo,
   useState,
 } from "react";
-
 import type { ReactNode } from "react";
 import type { CartItem, CustomerOrder, Product } from "../types";
+import { products as staticProducts } from "../data/products";
+import {
+  fetchLiveCart,
+  fetchLiveOrders,
+  fetchLiveProducts,
+  fetchLiveWishlist,
+  placeLiveOrder,
+  syncAddToCart,
+  syncAddToWishlist,
+  syncRemoveFromCart,
+  syncRemoveFromWishlist,
+  syncUpdateCartQty,
+  type ShippingDetailsInput,
+} from "../api/storeApi";
 
 interface ShopContextValue {
+  catalogProducts: Product[];
+  backendConnected: boolean;
   cart: CartItem[];
   orders: CustomerOrder[];
   wishlist: Product[];
@@ -18,7 +32,11 @@ interface ShopContextValue {
   addToCart: (product: Product) => void;
   updateQuantity: (productId: number, quantity: number) => void;
   removeFromCart: (productId: number) => void;
-  placeOrder: (address: string) => CustomerOrder | null;
+  placeOrder: (
+    address: string,
+    shippingDetails?: ShippingDetailsInput,
+    paymentMethod?: "card" | "upi" | "cod"
+  ) => Promise<CustomerOrder | null>;
 
   addToWishlist: (product: Product) => void;
   removeFromWishlist: (productId: number) => void;
@@ -40,6 +58,9 @@ function readStorage<T>(key: string, fallback: T): T {
 }
 
 export function ShopProvider({ children }: { children: ReactNode }) {
+  const [catalogProducts, setCatalogProducts] = useState<Product[]>(staticProducts);
+  const [backendConnected, setBackendConnected] = useState(false);
+
   const [cart, setCart] = useState<CartItem[]>(
     () => readStorage("eshop-cart", [])
   );
@@ -64,7 +85,32 @@ export function ShopProvider({ children }: { children: ReactNode }) {
     localStorage.setItem("customer-wishlist", JSON.stringify(wishlist));
   }, [wishlist]);
 
-  // CART FUNCTIONS
+  // Hydrate catalog + authenticated customer cart/wishlist/orders from backend API (with graceful local fallback)
+  useEffect(() => {
+    let cancelled = false;
+
+    fetchLiveProducts().then((live) => {
+      if (cancelled || !live || live.length === 0) return;
+      setCatalogProducts(live);
+      setBackendConnected(true);
+    });
+
+    const token = localStorage.getItem("customer-token");
+    if (token) {
+      Promise.all([fetchLiveCart(), fetchLiveWishlist(), fetchLiveOrders()]).then(
+        ([liveCart, liveWishlist, liveOrders]) => {
+          if (cancelled) return;
+          if (liveCart && liveCart.length > 0) setCart(liveCart);
+          if (liveWishlist && liveWishlist.length > 0) setWishlist(liveWishlist);
+          if (liveOrders && liveOrders.length > 0) setOrders(liveOrders);
+        }
+      );
+    }
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const addToCart = (product: Product) => {
     setCart((current) => {
@@ -82,11 +128,16 @@ export function ShopProvider({ children }: { children: ReactNode }) {
 
       return [...current, { product, quantity: 1 }];
     });
+
+    if (product.backendId && localStorage.getItem("customer-token")) {
+      syncAddToCart(product.backendId, 1).catch(() => {});
+    }
   };
 
   const updateQuantity = (productId: number, quantity: number) => {
     if (quantity < 1) return;
 
+    const target = cart.find((item) => item.product.id === productId);
     setCart((current) =>
       current.map((item) =>
         item.product.id === productId
@@ -94,18 +145,54 @@ export function ShopProvider({ children }: { children: ReactNode }) {
           : item
       )
     );
+
+    if (target?.product.backendId && localStorage.getItem("customer-token")) {
+      syncUpdateCartQty(target.product.backendId, quantity).catch(() => {});
+    }
   };
 
   const removeFromCart = (productId: number) => {
+    const target = cart.find((item) => item.product.id === productId);
     setCart((current) =>
       current.filter((item) => item.product.id !== productId)
     );
+
+    if (target?.product.backendId && localStorage.getItem("customer-token")) {
+      syncRemoveFromCart(target.product.backendId).catch(() => {});
+    }
   };
 
-  // ORDER FUNCTION
-
-  const placeOrder = (address: string): CustomerOrder | null => {
+  const placeOrder = async (
+    address: string,
+    shippingDetails?: ShippingDetailsInput,
+    paymentMethod: "card" | "upi" | "cod" = "cod"
+  ): Promise<CustomerOrder | null> => {
     if (cart.length === 0) return null;
+
+    const token = localStorage.getItem("customer-token");
+    const backendItems = cart
+      .filter((item) => Boolean(item.product.backendId))
+      .map((item) => ({
+        productId: item.product.backendId!,
+        quantity: item.quantity,
+      }));
+
+    if (token && shippingDetails && backendItems.length === cart.length) {
+      try {
+        const created = await placeLiveOrder({
+          items: backendItems,
+          shippingAddress: shippingDetails,
+          paymentMethod,
+        });
+        if (created) {
+          setOrders((current) => [created, ...current]);
+          setCart([]);
+          return created;
+        }
+      } catch {
+        // Fall back to local demo order if backend is unreachable
+      }
+    }
 
     const order: CustomerOrder = {
       id: `ESH${Date.now().toString().slice(-8)}`,
@@ -122,8 +209,6 @@ export function ShopProvider({ children }: { children: ReactNode }) {
     return order;
   };
 
-  // WISHLIST FUNCTIONS
-
   const addToWishlist = (product: Product) => {
     setWishlist((current) => {
       if (current.some((item) => item.id === product.id)) {
@@ -132,18 +217,25 @@ export function ShopProvider({ children }: { children: ReactNode }) {
 
       return [...current, product];
     });
+
+    if (product.backendId && localStorage.getItem("customer-token")) {
+      syncAddToWishlist(product.backendId).catch(() => {});
+    }
   };
 
   const removeFromWishlist = (productId: number) => {
+    const target = wishlist.find((item) => item.id === productId);
     setWishlist((current) =>
       current.filter((item) => item.id !== productId)
     );
+
+    if (target?.backendId && localStorage.getItem("customer-token")) {
+      syncRemoveFromWishlist(target.backendId).catch(() => {});
+    }
   };
 
   const isWishlisted = (productId: number) =>
     wishlist.some((item) => item.id === productId);
-
-  // CALCULATED VALUES
 
   const cartCount = cart.reduce(
     (total, item) => total + item.quantity,
@@ -157,6 +249,8 @@ export function ShopProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo(
     () => ({
+      catalogProducts,
+      backendConnected,
       cart,
       orders,
       wishlist,
@@ -170,7 +264,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
       cartCount,
       cartTotal,
     }),
-    [cart, orders, wishlist, cartCount, cartTotal]
+    [catalogProducts, backendConnected, cart, orders, wishlist, cartCount, cartTotal]
   );
 
   return (

@@ -87,6 +87,32 @@ export const openApiSpec = {
         responses: { 200: { description: 'Authenticated' }, 401: { description: 'Invalid credentials' } },
       },
     },
+    '/api/auth/firebase': {
+      post: {
+        tags: ['Auth'],
+        summary: 'Authenticate customer using Firebase ID token (Google / Facebook)',
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                required: ['idToken'],
+                properties: {
+                  idToken: { type: 'string', example: 'eyJhbGciOiJSUzI1NiIs...' },
+                },
+              },
+            },
+          },
+        },
+        responses: {
+          200: { description: 'Authenticated with JWT token' },
+          400: { description: 'Missing idToken or email claim' },
+          401: { description: 'Invalid or expired Firebase ID token' },
+          403: { description: 'Account deactivated or non-customer role' },
+        },
+      },
+    },
     '/api/auth/me': {
       get: {
         tags: ['Auth'],
