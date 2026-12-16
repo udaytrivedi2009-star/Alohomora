@@ -11,7 +11,6 @@ function mapWishlist(doc: any): WishlistRecord {
     updatedAt: doc.updatedAt,
   };
 }
-
 export class MongoWishlistRepository implements IWishlistRepository {
   async getByCustomerId(customerId: string): Promise<WishlistRecord> {
     let doc = await WishlistModel.findOne({ customerId }).lean();
@@ -20,7 +19,6 @@ export class MongoWishlistRepository implements IWishlistRepository {
     }
     return mapWishlist(doc);
   }
-
   async addProduct(customerId: string, productId: string): Promise<WishlistRecord> {
     const doc = await WishlistModel.findOneAndUpdate(
       { customerId },
@@ -29,7 +27,6 @@ export class MongoWishlistRepository implements IWishlistRepository {
     ).lean();
     return mapWishlist(doc);
   }
-
   async removeProduct(customerId: string, productId: string): Promise<WishlistRecord | null> {
     const doc = await WishlistModel.findOneAndUpdate(
       { customerId },
@@ -38,11 +35,9 @@ export class MongoWishlistRepository implements IWishlistRepository {
     ).lean();
     return doc ? mapWishlist(doc) : null;
   }
-
   async hasProduct(customerId: string, productId: string): Promise<boolean> {
     return (await WishlistModel.exists({ customerId, productIds: productId })) !== null;
   }
-
   async clear(customerId: string): Promise<WishlistRecord | null> {
     const doc = await WishlistModel.findOneAndUpdate(
       { customerId },
