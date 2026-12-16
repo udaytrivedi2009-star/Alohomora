@@ -11,11 +11,9 @@ export function toDomain<T>(doc: any): T | null {
   }
   return out as T;
 }
-
 export function toDomainList<T>(docs: any[]): T[] {
   return docs.map((d) => toDomain<T>(d) as T);
 }
-
 export function pageArgs(page = 1, limit = 20) {
   const l = Math.min(Math.max(limit, 1), 100);
   const p = Math.max(page, 1);
