@@ -7,8 +7,10 @@ const categorySchema = new Schema(
     parentId: { type: Schema.Types.ObjectId, ref: 'Category', default: null },
     isActive: { type: Boolean, default: true },
   },
+  
   { timestamps: true }
 );
+
 categorySchema.index({ parentId: 1 });
 
 export const CategoryModel = model('Category', categorySchema);
