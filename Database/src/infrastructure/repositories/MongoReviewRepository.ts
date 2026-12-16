@@ -4,6 +4,7 @@ import { ReviewModel } from '../database/models/ReviewModel';
 import { ProductModel } from '../database/models/ProductModel';
 import { pageArgs, toDomain, toDomainList } from './mapper';
 
+
 export class MongoReviewRepository implements IReviewRepository {
   async create(r: NewReview): Promise<ReviewRecord> {
     const doc = await ReviewModel.create({
@@ -13,13 +14,16 @@ export class MongoReviewRepository implements IReviewRepository {
       title: r.title ?? '',
       comment: r.comment ?? '',
       isVerifiedPurchase: r.isVerifiedPurchase ?? false,
+      
     });
 
     // Recalculate product rating aggregates
     const agg = await ReviewModel.aggregate([
       { $match: { productId: doc.productId } },
       { $group: { _id: null, avg: { $avg: '$rating' }, count: { $sum: 1 } } },
+      
     ]);
+    
     if (agg.length > 0) {
       await ProductModel.updateOne(
         { _id: doc.productId },
@@ -40,6 +44,7 @@ export class MongoReviewRepository implements IReviewRepository {
       ReviewModel.find({ productId }).sort({ createdAt: -1 }).skip(skip).limit(l).lean(),
       ReviewModel.countDocuments({ productId }),
     ]);
+    
     return { items: toDomainList<ReviewRecord>(items), total };
   }
 
@@ -49,13 +54,12 @@ export class MongoReviewRepository implements IReviewRepository {
       ReviewModel.find({ customerId }).sort({ createdAt: -1 }).skip(skip).limit(l).lean(),
       ReviewModel.countDocuments({ customerId }),
     ]);
+    
     return { items: toDomainList<ReviewRecord>(items), total };
   }
-
   async existsByCustomerAndProduct(customerId: string, productId: string) {
     return (await ReviewModel.exists({ customerId, productId })) !== null;
   }
-
   async delete(id: string) {
     const review = await ReviewModel.findById(id).lean();
     if (!review) return false;
